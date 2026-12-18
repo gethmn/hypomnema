@@ -1,0 +1,23 @@
+version: 1
+route: 438fcfc7c226a44758b0448802ac6a9689e6000fec6b98d8974198a293afdeb8
+targets:
+    engineering/implementation/planning-notes.md:
+        mapping: a909a265507175e590a7b6eb9c789a102c7a42cfca6c9171c8efeb59f449e888
+        sha256: 50b0aafd1b9d4b630b4760daaee0397470582b6b5d7c68c517851309132c7d75
+        origin: created
+    engineering/implementation/release-process.md:
+        mapping: 2e036dc921328d64793f85eec35a7d42491c313423c519687563176faf47b8c1
+        sha256: 50dd22cd4f98e7497bda67472674ac43fa7953cfd40bd7186f651e06c8a1bc2a
+        origin: created
+    engineering/other/documentation-tooling.md:
+        mapping: 3f8b592e6f5384be72aa7bb32d0bfd4b01f0df131613070f66a9038081c6907a
+        sha256: 5526f3565bc91cdd7ee351296d8a4c21a2bb0c3e64280e56ffbbf6ecc8ae0764
+        origin: created
+    engineering/other/explore.md:
+        mapping: fe6f57d955f4420c7b8ac237999d7285dcd0c394ee29477e57c7920b1d8f4c38
+        sha256: cb614ed7e2350d2ae8c2c0c0d03fc17eaa4d678ee7ed66aa15df90d4efd34415
+        origin: created
+    engineering/other/project-history.md:
+        mapping: dea45e8e84dcb055bd6ef66dc96a88becbfac14202d9ce0b7c5c9fe563eac3b2
+        sha256: 074d40425f7a72353da78eafe2be0197a9f1bc93b2bb3802dc0777c8f7dfd30d
+        origin: created

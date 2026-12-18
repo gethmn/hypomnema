@@ -35,7 +35,8 @@ files:
         - [Specs](specs/)
         - [Reference](reference/)
         - [Implementation](implementation/)
-    rendered: sha256:c7005bbe2cd69aa074caa3c78267bfa533b89037c3079a88e631e1f130e7caa9
+        - [Other files](other/)
+    rendered: sha256:05bff2454e19c0ffcaf30dbdd8eef0040b58e867e1e7d17efd8c54648c7539f8
   - path: engineering/architecture/README.md
     asset: templates/readme-architecture.md
     source: embedded
@@ -68,8 +69,21 @@ files:
     source: embedded
     template: sha256:7c653a9fe32a865b2bb09c15bb1456d3d126c79363db5f7d7ae0dd94fe1af1df
     vars:
-      index: '- [Implementation: Hypomnema Technology Stack](tech-stack.md)'
-    rendered: sha256:bb6044fc25894398d1384998ccb77a6c91448bf10c655ab79023e1b7574e86c4
+      index: |-
+        - [Notes & Proposals (outside LDS)](planning-notes.md)
+        - [Release process](release-process.md)
+        - [Implementation: Hypomnema Technology Stack](tech-stack.md)
+    rendered: sha256:5ea1c52d552eb2491603858754ef6bcd3e2b886a8c7f965d81613a3b0479ca5c
+  - path: engineering/other/README.md
+    asset: templates/readme-other.md
+    source: embedded
+    template: sha256:9e162d4a13487359cfc144ff2789437fb2a4eb5f0cdd736fc7f7cf77b46166dc
+    vars:
+      index: |-
+        - [Tooling (Tier 2: Recommended)](documentation-tooling.md)
+        - [Layered Documentation System (LDS) — Explore](explore.md)
+        - [Hypomnema project history](project-history.md)
+    rendered: sha256:17446a3f1e347e7e1016a27b4c1cfb005ae78c144e4af374ddbf2c5374d2fcb6
   - path: engineering/product/README.md
     asset: templates/readme-product.md
     source: embedded

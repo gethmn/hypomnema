@@ -6,4 +6,6 @@ phases. Engineers read them while they build. These pages have a short
 life: when the code exists, move what stays true into the code or into
 another layer, then remove the page.
 
+- [Notes & Proposals (outside LDS)](planning-notes.md)
+- [Release process](release-process.md)
 - [Implementation: Hypomnema Technology Stack](tech-stack.md)
