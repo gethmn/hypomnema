@@ -100,8 +100,8 @@ not bind any MCP transport itself until socket transport lands. The
 original "small subgraph (reqwest + serde + clap)" framing is
 superseded by "small subgraph + rmcp's stdio-server dep set."
 
-See [step-08 workplan § Resolution A](../roadmap/step-08-workplan.md#a-final-flag-shape-and-binary-placement-hmnd---mcp-stdio-vs-hmnd-mcp-stdio-vs-hmn-mcp-vs-env-var)
-and [§ Resolution F](../roadmap/step-08-workplan.md#f-tool-result-content-shape--structured_content-vs-content-vs-both-and-where-rmcp-lives-in-the-dep-graph)
+See [step-08 workplan § Resolution A](../../notes/roadmap/archive/step-08-workplan.md#a-final-flag-shape-and-binary-placement-hmnd---mcp-stdio-vs-hmnd-mcp-stdio-vs-hmn-mcp-vs-env-var)
+and [§ Resolution F](../../notes/roadmap/archive/step-08-workplan.md#f-tool-result-content-shape--structured_content-vs-content-vs-both)
 for the full reasoning, and [ADR-0012](./0012-mcp-transport-stdio-v0.md)
 for the formal record of stdio-shipped / socket-deferred. The
 two-binary shape and the "thin client" framing of the ADR are

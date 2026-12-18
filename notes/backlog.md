@@ -71,7 +71,7 @@ Captured from round-2 retros; apply when the next coordinator/orchestrator/task-
 
 - **Visual identity.** `notes/vibe/hypomnema-visual-identity.md` (drafted) + the generative-visual-identity workflow under `notes/vibe/`. Currently untracked.
 - **GitHub org branding, README hero, logo, favicon.** Not in any roadmap.
-- **Project website.** Hinted at in `docs/hypomnema-handoff.md` § Reference material. Not in any roadmap.
+- **Project website.** Hinted at in the original project handoff (removed in the lds setup). Not in any roadmap.
 
 Strong candidate for a small dedicated round or a continuous low-priority track. The MCP `serverInfo.name = "hypomnema"` brand-identity override (ADR-0012, shipped round 4) is the same theme — the project is now *named*, and the visible-look layer is the natural next ring out.
 

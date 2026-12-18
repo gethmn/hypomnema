@@ -226,7 +226,7 @@ For N=1 (single-vault), this is identical to legacy single-vault behavior — si
 
 #### Result ordering — semantic-search
 
-**Score-descending across all in-scope vaults.** Cosine similarity is bounded `[0.0, 1.0]` ([semantic-search.md § Score conversion](./semantic-search.md#score-conversion)) and comparable across same-model embeddings, so no cross-vault score normalization is needed. Identical scores break ties by `vault_id`.
+**Score-descending across all in-scope vaults.** Cosine similarity is bounded `[0.0, 1.0]` ([semantic-search.md § Response, Score conversion](./semantic-search.md#response)) and comparable across same-model embeddings, so no cross-vault score normalization is needed. Identical scores break ties by `vault_id`.
 
 **Same-embedding-model assumption**: all vaults use the daemon-wide embedding model and dimension. The embedding service is configured per-daemon, not per-vault, and `chunks_vec`'s dimension is migration-baked (see [ADR-0007](../decisions/0007-sqlite-vec-over-alternatives.md)). Multi-model-embedding-per-vault is round-4+; until then, cross-vault score comparison is sound by construction.
 

@@ -172,4 +172,4 @@ Live questions should be treated as normal future product work, not as v0 scope 
 - [Architecture Overview](../architecture/overview.md) — how the containers fit together
 - [Key Decisions](../decisions/) — the load-bearing choices
 - [Implementation: Tech Stack](../implementation/tech-stack.md) — crate list and original v0 step plan
-- [Project Handoff](../hypomnema-handoff.md) — full origin story and design-space context
+- [Project history](../other/project-history.md) — origin story and design-space context

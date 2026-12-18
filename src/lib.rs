@@ -1,7 +1,7 @@
 // Hypomnema — a local daemon that indexes a Markdown directory
 // and exposes search (filesystem, content, semantic) and change events.
 //
-// See AGENTS.md for orientation and docs/hypomnema-handoff.md for scope.
+// See AGENTS.md for orientation and engineering/product/vision.md for scope.
 
 pub mod api;
 pub mod chunk;

@@ -5,7 +5,7 @@
 
 ---
 
-> **Status**: Subcommand surface pinned in step 1 — see [step-01 workplan § CLI subcommand naming](../roadmap/step-01-workplan.md#1-cli-subcommand-naming). Hypomnema ships two binaries per [ADR-0008](../decisions/0008-two-binary-daemon-plus-cli.md): the daemon (`hmnd`) and the CLI client (`hmn`). Vault management lives on `hmn vault …` per [ADR-0011](../decisions/0011-vault-management-on-hmn.md).
+> **Status**: Subcommand surface pinned in step 1 — see [step-01 workplan § CLI subcommand naming](../../notes/roadmap/archive/step-01-workplan.md#1-cli-subcommand-naming). Hypomnema ships two binaries per [ADR-0008](../decisions/0008-two-binary-daemon-plus-cli.md): the daemon (`hmnd`) and the CLI client (`hmn`). Vault management lives on `hmn vault …` per [ADR-0011](../decisions/0011-vault-management-on-hmn.md).
 
 ---
 

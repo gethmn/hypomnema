@@ -60,4 +60,12 @@ Seed the layers from the existing `hypomnema-handoff.md`, which stays in place a
 
 ## Amendments
 
-<!-- None yet -->
+### 2026-12-17: Adopt the lds tool
+
+The project now runs LDS through the `lds` tool. The decision stays: the same six layers, with Behaviors still off. These parts changed:
+
+- The engineering track moved from `docs/` to [`engineering/`](../README.md). `docs/` is now the user track, which has no pages yet.
+- `.lds/config.yaml` holds the layers, the templates and the appendix thresholds. It replaces `docs/DOCUMENTATION-GUIDE.md`.
+- The lds skill and `lds check` replace the copied maintenance workflows (`audit`, `sync`, `update`, `refine`), the ADR template and the ADR policy file.
+- The handoff is no longer canonical history. Its facts live in their layers. Its origin story is in [`other/project-history.md`](../other/project-history.md).
+- The tooling-tier plan moved to [`other/documentation-tooling.md`](../other/documentation-tooling.md).

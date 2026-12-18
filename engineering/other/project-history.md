@@ -12,7 +12,7 @@ The CLI binary is `hmn`. The crate is `hypomnema`. Pronunciation: roughly *hi-PO
 
 ## What Hypomnema is not
 
-It is not Iris’s vault bridge. The original framing — “Iris projects its truths to a Markdown vault and reconciles user edits back into the database” — turned out to be a different and much harder problem (bidirectional sync, conflict resolution, last-known-synced tracking, ownership models). That problem belongs to a CRDT-based system (Hexist, in this author’s case), not to a daemon over a filesystem.
+It is not the vault bridge it started as. The original framing — “an application projects its truths to a Markdown vault and reconciles user edits back into its database” — turned out to be a different and much harder problem (bidirectional sync, conflict resolution, last-known-synced tracking, ownership models). That problem belongs to a CRDT-based system (Hexist, in this author’s case), not to a daemon over a filesystem.
 
 Hypomnema is the smaller, generic thing that fell out of asking “what would still be useful even without the bidirectional half?” The answer turned out to be: a lot. Probably enough to live as its own project with its own users.
 
@@ -20,14 +20,14 @@ Hypomnema is the smaller, generic thing that fell out of asking “what would st
 
 Five conceptual moves, each one narrowing the scope:
 
-**The full vault bridge** was sketched as a bidirectional sync between Iris’s database and an Obsidian vault — Iris’s truths projected as Markdown files, user edits to those files reconciled back into the database. The sibling docs (`iris-vault-bridge-*.md`) explored the hard parts: ownership boundaries, conflict resolution, atomic writes, change detection, decoupling from Iris.
+**The full vault bridge** was sketched as a bidirectional sync between an application’s database and an Obsidian vault — the application’s truths projected as Markdown files, user edits to those files reconciled back into the database. A series of sibling design docs explored the hard parts: ownership boundaries, conflict resolution, atomic writes, change detection, decoupling from the application.
 
 **The off-the-shelf experiment** showed that wiring up existing tools (obsidian-local-rest-api + an MCP wrapper + an agent framework) failed in recognizable, predictable ways — exactly the failure modes the sibling docs predicted. The diagnostic value was high; the result was unusable.
 
 **The PKB landscape survey** revealed that the Markdown-files-on-disk storage model is largely an Obsidian-and-friends thing. The dominant trend in new PKB tools is CRDT-based (AFFiNE, Anytype, Logseq’s transition). Markdown remains the lingua franca for *export*, even when it’s not the storage format. This made the bidirectional bridge feel even more like Obsidian-specific work that wouldn’t generalize.
 
-**The scope-down to read-only** asked: what does the bridge become if Iris doesn’t try to write back? The answer turned out to be cleaner than the full version — no conflict resolution, no manifest mapping, no atomic-write dance, no three-way merge. Just indexing and search.
+**The scope-down to read-only** asked: what does the bridge become if the application doesn’t try to write back? The answer turned out to be cleaner than the full version — no conflict resolution, no manifest mapping, no atomic-write dance, no three-way merge. Just indexing and search.
 
-**The bridge-as-service refinement** moved the indexing into the bridge itself rather than relying on Iris to chunk and embed via its own ContextRetriever. This made the bridge useful to consumers other than Iris (Claude Code, skills.sh packages, ad-hoc CLI use, possibly other Iris instances). It also made the bridge a long-running service rather than a library, which had real architectural implications.
+**The bridge-as-service refinement** moved the indexing into the bridge itself rather than relying on each consumer to chunk and embed via its own retriever. This made the bridge useful to any consumer (Claude Code, skills.sh packages, ad-hoc CLI use, other agent hosts). It also made the bridge a long-running service rather than a library, which had real architectural implications.
 
 Hypomnema is the artifact at the end of those five moves. The sibling docs that preceded it remain useful as historical context — they’re the design space that Hypomnema chose a small corner of.

@@ -58,7 +58,7 @@ Each chunk carries:
 Cross-vault execution semantics — vault scoping, ordering, partial-failure handling, paused/errored vault inclusion, fan-out model — are pinned in [vault-management.md § Cross-Vault Search Semantics](./vault-management.md#cross-vault-search-semantics) and apply uniformly across the three search modes. The summary that's semantic-search-specific:
 
 - **Default scope**: all currently active vaults; per-result `vault` + `vault_name` disambiguate origin.
-- **Ordering**: global score-descending across vaults. Cosine similarity is bounded `[0.0, 1.0]` (see § Score conversion) and comparable across same-model embeddings, so no cross-vault score normalization is needed. Identical scores break ties by `vault_id`.
+- **Ordering**: global score-descending across vaults. Cosine similarity is bounded `[0.0, 1.0]` (see § Response, Score conversion) and comparable across same-model embeddings, so no cross-vault score normalization is needed. Identical scores break ties by `vault_id`.
 - **`limit`**: each vault contributes up to `limit` results to the merge pool; the merged list is then truncated to `limit`. `truncated: true` is set if any per-vault search reported truncation **or** the merged list was capped.
 - **`vaults` filter**: `Some([...])` narrows to the named subset; `None` queries all active vaults; `Some([])` is a request validation error.
 - **Same-embedding-model assumption**: every active vault's `chunks_vec` is built with the daemon-wide embedding model and dimension. The embedding service is configured per-daemon, not per-vault, and `chunks_vec`'s dimension is migration-baked per [ADR-0007](../decisions/0007-sqlite-vec-over-alternatives.md). A multi-model-embedding deployment (different embedding models per vault) is round-4+; until then, cross-vault score comparison is sound by construction.
@@ -406,7 +406,7 @@ Markdown thematic breaks (`---`, `***`, `___`) are chunk boundaries. They close 
 
 - [ ] Reranking: should we rerank the top-N using a cross-encoder, or return raw cosine-similarity order?
 - [ ] Hybrid search: should semantic and content results be fused (e.g., RRF) into a single operation, or kept separate?
-- [ ] Chunk/section retrieval: is full-file content retrieval enough for follow-up workflows, or is a dedicated chunk/section retrieval operation needed? — deferred to the [content-retrieval proposal](../../notes/proposals/content-retrieval.md).
+- [ ] Chunk/section retrieval: is full-file content retrieval enough for follow-up workflows, or is a dedicated chunk/section retrieval operation needed? — deferred to the [content-retrieval proposal](../../notes/proposals/archive/content-retrieval.md).
 - [ ] Pagination / cursor across N independent indexes — deferred to round 4+ per [vault-management.md § Open Questions](./vault-management.md#open-questions). Round 3 ships `truncated: bool` only; no cursor.
 - [ ] Multi-model embeddings per vault — deferred to round 4+ per [vault-management.md § Open Questions](./vault-management.md#open-questions). The cross-vault score-desc ordering relies on the same-embedding-model assumption; relaxing it requires either score normalization or per-vault top-K with re-ranking.
 - [ ] Streaming response shapes (chunked HTTP / SSE / NDJSON) for high-vault-count deployments — deferred per [vault-management.md § Open Questions](./vault-management.md#open-questions).

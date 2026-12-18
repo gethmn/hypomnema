@@ -15,7 +15,7 @@ The primary motivation is correctness for Git-managed vaults: without VCS-aware 
 **Related Documents**:
 - [vault-management.md](./vault-management.md) — vault lifecycle, configuration, and control-plane API
 - [filesystem-search.md](./filesystem-search.md) — how filtered paths surface in search results
-- [ADR-0005: Watcher design](../decisions/0005-notify-debouncer-over-custom-watcher.md)
+- [Pitfall 2: watcher event storms](../implementation/appendices/tech-stack/pitfalls.md#2-watcher-event-storms-during-editor-saves-and-sync-operations)
 - Source: `src/watcher/inclusion.rs`, `src/watcher/vcs_ignore.rs`, `src/indexer/walk.rs`
 
 ---

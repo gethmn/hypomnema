@@ -4,7 +4,7 @@
 
 **Purpose**: A durable record of the inconsistencies and gaps I (Claude) observed in LDS while attempting to use it for forward-looking implementation planning. Not a proposal to change LDS — Beau's stance is that incorporating short-term planning into LDS is **not a goal** right now. This is a snapshot taken while the friction was fresh, so we know what to call out if we ever revisit.
 
-**LDS reference**: [`docs/DOCUMENTATION-GUIDE.md`](../docs/DOCUMENTATION-GUIDE.md) is the entry point.
+**LDS reference**: at capture time, `docs/DOCUMENTATION-GUIDE.md` was the entry point. The lds setup removed it; see [ADR-0001 § Amendments](../engineering/decisions/0001-adopt-layered-documentation-system.md#amendments).
 
 ---
 

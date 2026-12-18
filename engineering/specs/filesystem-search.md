@@ -140,7 +140,7 @@ Dotfiles are not filtered unconditionally. Common dotfile directories (`.obsidia
 
 ### Prefix semantics
 
-`prefix` is a path-prefix string match, not a glob. Trailing `/` is normalized — `notes` and `notes/` both match `notes/...` and exclude `notesarchive/...`. Empty `prefix` matches everything. Absolute paths and `..` segments are rejected with `invalid_prefix`. Resolved in step 5; see [step-5 workplan § Deferred decision 4](../roadmap/step-05-workplan.md#4-regex-vs-glob-behavior-boundaries).
+`prefix` is a path-prefix string match, not a glob. Trailing `/` is normalized — `notes` and `notes/` both match `notes/...` and exclude `notesarchive/...`. Empty `prefix` matches everything. Absolute paths and `..` segments are rejected with `invalid_prefix`. Resolved in step 5; see [step-5 workplan § Deferred decision 4](../../notes/roadmap/archive/step-05-workplan.md#4-regex-vs-glob-behavior-boundaries).
 
 ### Path collisions across vaults
 
@@ -155,7 +155,7 @@ A vault in `paused` or `errored` status is silently skipped; one entry per skipp
 ## Open Questions
 
 - [ ] Should symlinks inside the vault be indexed, or just followed for reads?
-- [ ] Do we need a `regex` alternative to `glob`? — current filesystem search ships glob-only; see [step-5 workplan § Deferred decision 5](../roadmap/step-05-workplan.md#5-regex-alternative-to-glob) — no field added, additive when needed.
+- [ ] Do we need a `regex` alternative to `glob`? — current filesystem search ships glob-only; see [step-5 workplan § Deferred decision 5](../../notes/roadmap/archive/step-05-workplan.md#5-regex-alternative-to-glob) — no field added, additive when needed.
 - [ ] Should results include a `frontmatter` summary (title, tags) for quick triage?
 - [ ] Pagination / cursor across N independent indexes — deferred to round 4+ per [vault-management.md § Open Questions](./vault-management.md#open-questions). Round 3 ships `truncated: bool` only; no cursor.
 - [ ] Streaming response shapes (chunked HTTP / SSE / NDJSON) for high-vault-count deployments — deferred per [vault-management.md § Open Questions](./vault-management.md#open-questions).

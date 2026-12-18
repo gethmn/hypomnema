@@ -118,4 +118,5 @@ Ask: scope changes (adding a dependency, splitting a module, introducing an abst
 
 ## Related design docs
 
-- `docs/hypomnema-handoff.md` — consolidated orientation and scope.
+- [`engineering/README.md`](engineering/README.md) — the engineering docs: layers, authority order and page indexes.
+- [`engineering/other/project-history.md`](engineering/other/project-history.md) — origin story and the name.

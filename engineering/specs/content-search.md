@@ -36,7 +36,7 @@ File text is stored inside each per-vault SQLite store as part of the indexer's 
 - Optional: case-sensitive mode
 - Optional: regex mode using the Rust `regex` crate's default Unicode flavor. The request's `case_sensitive` flag is ignored when `regex: true`; case-sensitivity is a property of the pattern (`(?i)foo`).
 - A file matches if it contains at least one occurrence of the query
-- Phrase searches span line boundaries — the matcher operates over the file's full byte content, not per-line. See [step-5 workplan § Deferred decision 3](../roadmap/step-05-workplan.md#3-phrase-search-across-line-boundaries).
+- Phrase searches span line boundaries — the matcher operates over the file's full byte content, not per-line. See [step-5 workplan § Deferred decision 3](../../notes/roadmap/archive/step-05-workplan.md#3-phrase-search-across-line-boundaries).
 
 ### Cross-Vault Behavior
 
@@ -158,7 +158,7 @@ A vault in `paused` or `errored` status is silently skipped; one entry per skipp
 
 ## Open Questions
 
-- [x] Should we support phrase search across line boundaries? (Probably yes — Markdown prose wraps.) — Resolved in step 5 as line-agnostic matching. See [step-5 workplan § Deferred decision 3](../roadmap/step-05-workplan.md#3-phrase-search-across-line-boundaries).
+- [x] Should we support phrase search across line boundaries? (Probably yes — Markdown prose wraps.) — Resolved in step 5 as line-agnostic matching. See [step-5 workplan § Deferred decision 3](../../notes/roadmap/archive/step-05-workplan.md#3-phrase-search-across-line-boundaries).
 - [ ] Should frontmatter-only matches be distinguishable from body matches?
 - [ ] Pagination / cursor across N independent indexes — deferred to round 4+ per [vault-management.md § Open Questions](./vault-management.md#open-questions). Round 3 ships `truncated: bool` only; no cursor.
 - [ ] Streaming response shapes (chunked HTTP / SSE / NDJSON) for high-vault-count deployments — deferred per [vault-management.md § Open Questions](./vault-management.md#open-questions).

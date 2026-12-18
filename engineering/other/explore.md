@@ -2,7 +2,7 @@
 
 **For AI Agents**: This document contains instructions for negotiating a proposed change against the existing LDS canon. Use this when a proposal (a feature idea, a refactor, a removal of a Non-Goal, an ADR amendment, anything) conflicts with one or more load-bearing canon items and the path forward is not obvious.
 
-**Terminology**: See the [Glossary](../../docs-original/DOCUMENTATION-GUIDE.md#glossary) for definitions of key terms.
+**Terminology**: See the [engineering README](../README.md) for the layers and the authority order.
 
 ---
 
@@ -18,10 +18,10 @@ Use this guide when:
 
 **Do NOT use this guide for**:
 - A proposal that fits inside existing canon — invoke `spec-generator` directly to produce a spec
-- Updating docs after code changes — use `update.md`
-- Periodic documentation audits — use `sync.md`
-- Quality improvements without proposed canon changes — use `refine.md`
-- Inventorying documentation — use `audit.md`
+- Updating docs after code changes — use the lds skill
+- Periodic documentation audits — use `lds check`
+- Quality improvements without proposed canon changes — use the lds skill
+- Inventorying documentation — use `lds survey`
 
 ---
 
@@ -252,9 +252,9 @@ The ADR draft should include:
 - **Context**: the proposal, the conflicting canon, the rationale for amending (from Step 2 + Step 3)
 - **Decision**: what is now true after this ADR
 - **Consequences** (Positive / Negative / Neutral): drawn from Step 3's impact map
-- **Notes**: relationships to other ADRs (Supersedes / Extends / Related to per `engineering/decisions/_adr-policy.md`)
+- **Notes**: relationships to other ADRs (Supersedes / Extends / Related to per the ADR change policy in `lds asset guide/create.md`)
 
-If the change *amends* an existing ADR rather than supersedes it, **do not draft a new ADR** — instead, draft an amendment entry to append to the existing ADR's Amendments section. Per `engineering/decisions/_adr-policy.md`: amend for clarifications / learnings / external changes; supersede for reversing the decision.
+If the change *amends* an existing ADR rather than supersedes it, **do not draft a new ADR** — instead, draft an amendment entry to append to the existing ADR's Amendments section. Per the ADR change policy in `lds asset guide/create.md`: amend for clarifications / learnings / external changes; supersede for reversing the decision.
 
 Present both artifacts (edit plan + draft ADRs) for user review:
 
@@ -407,7 +407,7 @@ Produce a structured report at the end of the session, regardless of which path 
 - **Status**: `proposed` for drafts; the user changes to `accepted` when they accept
 - **Decision-Makers**: the user, unless they name others
 - **Template**: `engineering/decisions/0000-template.md`
-- **Policy** (amend vs supersede vs extend): `engineering/decisions/_adr-policy.md`
+- **Policy** (amend vs supersede vs extend): the ADR change policy in `lds asset guide/create.md`
 - **Cross-references**: per the policy, reference Supersedes / Extends / Related-to in the Notes section
 
 ### What this prompt does NOT do
