@@ -9,7 +9,7 @@ pub fn register_sqlite_vec() {
     REGISTER.call_once(|| {
         // SAFETY: sqlite3_auto_extension records the init pointer for SQLite to
         // invoke on every newly opened connection. The transmute matches the
-        // upstream sqlite-vec 0.1.10-alpha.3 integration test: rusqlite's
+        // upstream sqlite-vec integration test (0.1.9): rusqlite's
         // binding expects `Option<unsafe extern "C" fn(...) -> c_int>` while
         // sqlite-vec's symbol is plain `extern "C" fn()`. The function pointer
         // remains valid for the entire process lifetime (static linkage).
