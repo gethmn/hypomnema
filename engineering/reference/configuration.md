@@ -21,7 +21,9 @@
 
 | File | Purpose | Location |
 |------|---------|----------|
-| `config.toml` | Main daemon configuration | `~/.config/hypomnema/config.toml` (Linux/macOS); `%APPDATA%\hypomnema\config.toml` (Windows). Respects `XDG_CONFIG_HOME`. |
+| `config.toml` | Main daemon configuration | The first of: the `--config` flag, `HYPOMNEMA_CONFIG`, `$XDG_CONFIG_HOME/hypomnema/config.toml`, `~/.config/hypomnema/config.toml`. |
+
+The file must exist: `hmnd` and `hmn` exit with code `3` when it is missing. An empty file is valid, and every option then takes its default.
 
 **Precedence** (highest to lowest):
 1. Command-line flags (`--config`, `--rescan`, etc.)
@@ -182,9 +184,9 @@ The migration is **idempotent and crash-safe**. Each rename is per-file atomic o
 
 | Option | Type | Required | Default | Description |
 |--------|------|----------|---------|-------------|
-| `endpoint` | URL | yes | — | OpenAI-compatible embeddings endpoint |
-| `model` | string | yes | — | Model name sent in the API request |
-| `dimension` | integer | yes | `768` | Must match the dimension baked into the schema. Mismatch → daemon fails at startup. |
+| `endpoint` | URL | no | `http://127.0.0.1:8080/v1/embeddings` | OpenAI-compatible embeddings endpoint |
+| `model` | string | no | `nomic-embed-text-v1.5` | Model name sent in the API request |
+| `dimension` | integer | no | `768` | Must match the dimension baked into the schema. Mismatch → daemon fails at startup. |
 | `api_key` | string | no | `""` | Sent as `Authorization: Bearer` if non-empty |
 | `timeout_ms` | integer | no | `30000` | Per-request timeout for the embed HTTP call, in milliseconds. |
 | `max_retries` | integer | no | `1` | Maximum retries on transport-level failures or HTTP `5xx`. Backoff before retry is 250ms. `4xx` responses are not retried by this mechanism (they signal a bug, not a transient condition). Note this is distinct from adaptive batch-size shrinking, which *does* reissue a request after a `400`/`413`/`422` on an over-large batch — see `batch_size` — so operators may see a few `4xx` during batch-size probing independent of `max_retries`. Set to `0` to disable retries. |
@@ -192,7 +194,7 @@ The migration is **idempotent and crash-safe**. Each rename is per-file atomic o
 
 Changing `dimension` after the index is built is not supported — the vec0 virtual table's dimension is fixed at creation time. A different embedding model with a different dimension requires a re-index (drop + rebuild).
 
-**Skip-and-log on embedding failure**: if the embedding service is unreachable (transport error), responds with HTTP `5xx`, or returns a vector whose length disagrees with `dimension`, the indexer logs an `ERROR` and skips that file's chunks — `chunks` and `chunks_vec` rows are left in their previous state, the file's `content_hash` is not advanced, and the daemon stays responsive. The next watcher event or rescan retries naturally. `4xx` responses and JSON parse failures propagate as bugs in the daemon — those classes are not the service's fault. Daemon startup separately fails loudly when `dimension` disagrees with the schema-baked value (a configuration error, not a runtime one). At startup, after the embedding client is built, the daemon also issues a one-token health probe: a successful probe logs `INFO`, and a failure (unreachable, wrong dimension, etc.) logs `WARN` with both numbers, the configured `endpoint`, and the configured `model` — but never fails the daemon. See [`engineering/specs/semantic-search.md`](../specs/semantic-search.md) § Edge Cases for the query-time complement.
+**Skip-and-log on embedding failure**: if the embedding service is unreachable (transport error), responds with HTTP `5xx`, or returns a vector whose length disagrees with `dimension`, the indexer logs an `ERROR` and skips the whole file write — the `files`, `chunks` and `chunks_vec` rows are left in their previous state, the file's `content_hash` is not advanced, and the daemon stays responsive. A file that was never indexed therefore has no `files` row, and it is absent from all three search modes (filesystem and content included) until a retry succeeds. The next watcher event or rescan retries naturally. `4xx` responses and JSON parse failures propagate as bugs in the daemon — those classes are not the service's fault. Daemon startup separately fails loudly when `dimension` disagrees with the schema-baked value (a configuration error, not a runtime one). At startup, after the embedding client is built, the daemon also issues a one-token health probe: a successful probe logs `INFO`, and a failure (unreachable, wrong dimension, etc.) logs `WARN` with both numbers, the configured `endpoint`, and the configured `model` — but never fails the daemon. See [`engineering/specs/semantic-search.md`](../specs/semantic-search.md) § Edge Cases for the query-time complement.
 
 See [ADR-0005: Local Everything](../decisions/0005-local-everything.md), [ADR-0007: sqlite-vec over Alternatives](../decisions/0007-sqlite-vec-over-alternatives.md).
 
@@ -240,7 +242,7 @@ Sync tools that burst-write across more than the debounce window may justify `de
 
 | Option | Type | Required | Default | Description |
 |--------|------|----------|---------|-------------|
-| `data_dir` | path | no | `~/.local/share/hypomnema` on Linux and macOS; `%APPDATA%\hypomnema` on Windows. Respects `XDG_DATA_HOME`. | Root for daemon-owned state. **Never inside any registered vault path** — see [ADR-0006](../decisions/0006-outbox-outside-watched-directory.md) (amended 2026-04-26 for multi-vault layout). |
+| `data_dir` | path | no | `~/.local/share/hypomnema` on every platform. `XDG_DATA_HOME` is not consulted. | Root for daemon-owned state. **Never inside any registered vault path** — see [ADR-0006](../decisions/0006-outbox-outside-watched-directory.md) (amended 2026-04-26 for multi-vault layout). |
 
 Layout under `data_dir`:
 

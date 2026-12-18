@@ -13,22 +13,16 @@ CLI, HTTP API, MCP surfaces, multi-vault lifecycle, live CLI/HTTP change
 events, content retrieval, and filesystem/content/semantic search over
 Markdown notes.
 
-## Build and run
+## Get started
 
-The development shell comes from the Nix flake (`nix develop`, or
-direnv with `use flake`). It pins the Rust toolchain in
-`rust-toolchain.toml`.
+To install Hypomnema and search your first folder of notes, follow
+[Install Hypomnema and search your first vault](./docs/getting-started/first-vault.md).
+To let an AI agent search your notes, read
+[Connect an MCP client](./docs/guides/connect-mcp-client.md).
 
-```bash
-just build      # release build of hmnd and hmn
-just install    # copy both binaries to ~/.local/bin
-just dev        # debug build, then install
-```
-
-Start the daemon with `hmnd`, then use `hmn` against it. The
-[CLI reference](./engineering/reference/cli.md) lists the commands, and the
-[configuration reference](./engineering/reference/configuration.md) lists the
-settings, including the embedding service that semantic search needs.
+To work on Hypomnema itself, use the Nix development shell
+(`nix develop`, or direnv with `use flake`) and the `just` recipes, and
+read [`AGENTS.md`](./AGENTS.md) first.
 
 ## Documentation
 

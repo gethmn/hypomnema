@@ -11,6 +11,10 @@ directory is its complement — what to run end-to-end when something
 feels off, when bringing the daemon up on a new machine, or when
 wiring in a new capability and you want to feel the surface.
 
+For a first install outside this runbook, use the user tutorial
+[`docs/getting-started/first-vault.md`](../../docs/getting-started/first-vault.md);
+it adapts the setup steps below without the fixture vaults.
+
 ## Reading order
 
 1. [`00-setup.md`](./00-setup.md) — build the binaries, bring up TEI,

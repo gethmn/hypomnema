@@ -52,10 +52,11 @@ cargo nextest run  # full test suite
 
 ## 3. Embedding service (TEI)
 
-Required for the indexing path that produces `chunks` rows and for
-`/search/semantic`. The daemon does **not** require it to start — see
-step 5 below for the boot path with TEI down — but search results that
-depend on embeddings will be empty or 503 until it's up.
+Required for indexing and for `/search/semantic`. The daemon does
+**not** require it to start — see step 5 below for the boot path with
+TEI down — but a file is indexed only when its embedding succeeds. A
+file first seen while TEI is down is absent from all three search modes
+until a watcher event or `hmn vault rescan` retries it with TEI up.
 
 ### Bring TEI up
 
