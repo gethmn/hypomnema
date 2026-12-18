@@ -11,13 +11,15 @@ the page here is wrong.
 These pages are the tutorials. Each one takes you through a first use,
 step by step.
 
-No pages yet.
+- [All pages](getting-started/)
+- [Install Hypomnema and search your first vault](getting-started/first-vault.md)
 
 ## Guides
 
 These pages are the how-to guides. Each one shows how to do one task.
 
-No pages yet.
+- [All pages](guides/)
+- [Connect an MCP client](guides/connect-mcp-client.md)
 
 ## Reference
 
