@@ -1,0 +1,66 @@
+version: 2
+sources:
+  docs-original/DOCUMENTATION-GUIDE.md: {sha256: "30deab1f7bf3f24ee6fb149ede8319d4792c7180148240304acc4b7513d6f5bb", lines: 342}
+  docs-original/hypomnema-handoff.md: {sha256: "ace1cfd5297f0f00a93df43c047de109fdc3937b5fb77279972ff3e4b05e07d3", lines: 199}
+  docs-original/maintenance/explore.md: {sha256: "484e1e16b7f4b9f48801be5e16d2cf94e0e90bf637cea416a326f04339df4088", lines: 430}
+  docs-original/releasing-changelog.md: {sha256: "b06877df3eb9ee42684c963a9fadd9c728e0185beea7555a3292125cc9aa3ab3", lines: 48}
+  notes/release-process.md: {sha256: "825d7c68ed76a05cc645e056fd0fcf68a9fb7a83251e29484b25df32f33e2663", lines: 40}
+route: "438fcfc7c226a44758b0448802ac6a9689e6000fec6b98d8974198a293afdeb8"
+entries:
+  - id: release-process
+    from:
+      - {file: notes/release-process.md, lines: 1-40}
+      - {file: docs-original/releasing-changelog.md, lines: 1-48}
+    to: engineering/implementation/release-process.md
+    title: Release process
+    confidence: high
+    reason: "build and release facts belong in implementation; the two sources describe one flow"
+  - id: planning-notes
+    from:
+      - {file: docs-original/DOCUMENTATION-GUIDE.md, lines: 335-342}
+    to: engineering/implementation/planning-notes.md
+    confidence: medium
+    reason: "project convention: plans and proposals live in notes/, outside the layers"
+  - id: documentation-tooling
+    from:
+      - {file: docs-original/DOCUMENTATION-GUIDE.md, lines: 296-308}
+    to: engineering/other/documentation-tooling.md
+    confidence: medium
+    reason: "tooling plan of the old LDS install that was never acted on; lds check now checks links and structure"
+  - id: project-history
+    from:
+      - {file: docs-original/hypomnema-handoff.md, lines: 22-36}
+      - {file: docs-original/hypomnema-handoff.md, lines: 40-54}
+    to: engineering/other/project-history.md
+    title: Hypomnema project history
+    confidence: medium
+    reason: "origin story and name; history with no other page"
+  - id: docs-original-maintenance-explore
+    from:
+      - {file: docs-original/maintenance/explore.md, lines: 1-430}
+    to: engineering/other/explore.md
+    confidence: high
+    reason: the survey sets the disposition move-other
+excluded:
+  - {file: docs-original/DOCUMENTATION-GUIDE.md, lines: 1-8, reason: "install header; ADR-0001 records the install date"}
+  - {file: docs-original/DOCUMENTATION-GUIDE.md, lines: 9-31, reason: "quick start; the lds track and layer READMEs replace it"}
+  - {file: docs-original/DOCUMENTATION-GUIDE.md, lines: 33-96, reason: "generic LDS glossary and authority order; engineering/README.md holds the authority order"}
+  - {file: docs-original/DOCUMENTATION-GUIDE.md, lines: 98-113, reason: "appendix thresholds; .lds/config.yaml holds them and lds rules forbid ADR appendices"}
+  - {file: docs-original/DOCUMENTATION-GUIDE.md, lines: 115-155, reason: "layer overview; .lds/config.yaml and the layer READMEs replace it"}
+  - {file: docs-original/DOCUMENTATION-GUIDE.md, lines: 157-234, reason: "generic classification and linking rules; the lds create guide replaces them"}
+  - {file: docs-original/DOCUMENTATION-GUIDE.md, lines: 236-283, reason: "obsolete directory tree of the old docs/ layout"}
+  - {file: docs-original/DOCUMENTATION-GUIDE.md, lines: 285-294, reason: "generic appendix rules; lds new appendix replaces them"}
+  - {file: docs-original/DOCUMENTATION-GUIDE.md, lines: 310-324, reason: "maintenance workflows that this setup removed; the lds skill replaces them"}
+  - {file: docs-original/DOCUMENTATION-GUIDE.md, lines: 326-333, reason: "AGENTS.md lists the skills and says to read it first"}
+  - {file: docs-original/hypomnema-handoff.md, lines: 1-8, reason: "handoff title, quote and purpose note; the origin line names Iris, which the user asked to drop"}
+  - {file: docs-original/hypomnema-handoff.md, lines: 10-20, reason: "duplicate of product/vision.md Product Vision and ADR-0006"}
+  - {file: docs-original/hypomnema-handoff.md, lines: 38, reason: "duplicate of product/vision.md Vaults"}
+  - {file: docs-original/hypomnema-handoff.md, lines: 56-70, reason: "duplicate of product/vision.md Current Product Boundaries and Original v0 Completion Record"}
+  - {file: docs-original/hypomnema-handoff.md, lines: 72-108, reason: "summaries of ADR-0002 to ADR-0007, which hold each fact"}
+  - {file: docs-original/hypomnema-handoff.md, lines: 110-123, reason: "duplicate of implementation/tech-stack.md Original v0 Implementation Order"}
+  - {file: docs-original/hypomnema-handoff.md, lines: 125-140, reason: "duplicate of implementation/tech-stack.md Core Dependencies and Intentionally Excluded"}
+  - {file: docs-original/hypomnema-handoff.md, lines: 142-150, reason: "duplicate of AGENTS.md Related skills"}
+  - {file: docs-original/hypomnema-handoff.md, lines: 152-163, reason: "duplicate of implementation/appendices/tech-stack/pitfalls.md items 1-8"}
+  - {file: docs-original/hypomnema-handoff.md, lines: 165-173, reason: "relationship to Iris; the user asked to drop Iris references"}
+  - {file: docs-original/hypomnema-handoff.md, lines: 175-181, reason: "pointers to product/vision.md sections"}
+  - {file: docs-original/hypomnema-handoff.md, lines: 183-199, reason: "Iris design documents (dropped at the user's request) and duplicate pointers to AGENTS.md and skills"}
