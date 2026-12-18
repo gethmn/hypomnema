@@ -55,7 +55,7 @@ rmcp = "*"   # pin at step 8
 
 # SQLite + sqlite-vec (statically linked)
 rusqlite = { version = "0.31", features = ["bundled"] }
-sqlite-vec = "=0.1.10-alpha.3"
+sqlite-vec = "=0.1.9"
 r2d2 = "0.8"
 r2d2_sqlite = "0.24"
 

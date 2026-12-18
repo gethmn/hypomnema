@@ -72,3 +72,13 @@ The original Decision shipped sqlite-vec as a separate dynamic library (`.so` / 
 As of Round 11 / Step 22 the daemon links sqlite-vec statically via the [`sqlite-vec`](https://crates.io/crates/sqlite-vec) Rust crate (pinned to `=0.1.10-alpha.3`) and registers the extension with SQLite at process startup using `sqlite3_auto_extension`. The dynamic-loading path, the `extension_path` config field, and the `HYPOMNEMA_VEC_EXT_PATH` environment variable are gone. Operators no longer ship or locate a vec0 dylib.
 
 Trade-offs: build-time gains a C compile of the bundled sqlite-vec amalgamation (the platform C toolchain is enough; ubuntu-latest and macos-latest CI runners both already provide it). Deployment loses the "two files" framing — there is now exactly one binary per role, with sqlite-vec baked in.
+
+### 2026-12-17 — pin moves to stable 0.1.9; vendored patch removed (additive)
+
+The 2026-05-03 amendment pinned `=0.1.10-alpha.3`. That crate does not build as published. Its `sqlite-vec.c` includes `sqlite-vec-diskann.c` and `sqlite-vec-rescore.c`, but the crate does not ship those files. So the repo carried a patched copy under `vendor/sqlite-vec` that compiled both features out. The latest release, `0.1.10-alpha.4` (2026-05-18), has the same defect. The upstream issue ([asg017/sqlite-vec#280](https://github.com/asg017/sqlite-vec/issues/280)) closed without a fix.
+
+The pin is now `=0.1.9`, the latest stable release. It has no DiskANN, rescore, or IVF code, so it builds unpatched, and `vendor/` is gone. Round 11 chose the alpha only because it was the newest version, not for a feature. Hypomnema uses a flat `vec0` table and none of the alpha-only behavior (`INSERT OR REPLACE` and rename on `vec0`, ANN indexes).
+
+The on-disk format is compatible in both directions. A `chunks_vec` table written by alpha.3 opens, accepts inserts and deletes, and returns identical KNN results under 0.1.9. Existing indexes need no migration.
+
+When Hypomnema needs an ANN index (DiskANN, rescore, IVF), it needs a 0.1.10+ release. Check first that the published crate ships every file its `sqlite-vec.c` includes.
