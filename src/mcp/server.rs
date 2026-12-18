@@ -21,7 +21,7 @@ pub struct HypomnemaMcpServer {
 }
 
 // Brand-identity override: surface "hypomnema" as the MCP serverInfo.name to MCP hosts
-// (Claude Code, Iris) instead of the auto-derived "rmcp". Version is auto-filled by
+// (e.g. Claude Code) instead of the auto-derived "rmcp". Version is auto-filled by
 // the tool_handler macro from `env!("CARGO_PKG_VERSION")` when `name` is provided
 // without an explicit `version`. See ADR-0012.
 #[tool_handler(name = "hypomnema")]

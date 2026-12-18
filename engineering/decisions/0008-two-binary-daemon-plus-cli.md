@@ -37,7 +37,7 @@ No workspace split. No feature flags. No transport abstraction. Both binaries li
 
 - **Unix convention.** `sshd` / `ssh`, `dockerd` / `docker`, `systemd` / `systemctl`. A `d`-suffixed daemon and a short client is a shape admins and developers already know how to read in `ps aux`, in systemd units, and in documentation. Hypomnema is positioned as a proper long-running daemon with a systemd-style lifecycle; the conventional binary shape tells that story without a paragraph of prose.
 - **Binary weight.** `hmnd` pulls the heavy dependency graph (tokio full, axum, rmcp, sqlite-vec C build, embedding HTTP client, notify + debouncer). `hmn` pulls a small subgraph — `reqwest` + `serde` + `clap`. Users who run `hmn search` every day get a fast, small binary; the daemon can be as heavy as it needs to be.
-- **MCP clarity.** When an agent host (Claude Code, Iris, others) launches the MCP server, it wants a specific executable. `hmnd --mcp-stdio` reads as "the daemon, running over stdio instead of HTTP." Both modes are the daemon; that framing is cleaner as its own binary than as a subcommand of a conflated CLI.
+- **MCP clarity.** When an agent host (Claude Code, others) launches the MCP server, it wants a specific executable. `hmnd --mcp-stdio` reads as "the daemon, running over stdio instead of HTTP." Both modes are the daemon; that framing is cleaner as its own binary than as a subcommand of a conflated CLI.
 - **Name question moot.** With two binaries, neither matches the crate name — the crate carries the project name, the binaries carry functional names. The "should the binary match the crate name?" question that dogs single-binary projects doesn't arise.
 
 ### Negative

@@ -31,7 +31,7 @@ user-facing CLI), not on a separate `mutagen-agent`-management binary —
 direct precedent for option 1.
 
 A secondary consideration: the MCP tool surface. If vault-management
-operations are exposed as MCP tools, an agent (Claude Code, Iris) gains
+operations are exposed as MCP tools, an agent (e.g. Claude Code) gains
 the ability to create/list/pause/etc. vaults. The "agent ergonomics"
 rationale of ADR-0004 (three search modes as peers) extends naturally:
 vault management is just another set of operations the agent might

@@ -223,7 +223,7 @@ Eight steps, dependency-ordered, each independently useful as a stopping point. 
 
 6. **Chunking and embedding** — pulldown-cmark heading-aware chunking, embed via TEI, store in sqlite-vec. The step most likely to surprise you.
 7. **Semantic search** — Query → embed → vector search → return chunks with metadata.
-8. **MCP wrapper** — Same operations, MCP transport via `rmcp`. Test against an actual agent (Claude Code, Iris).
+8. **MCP wrapper** — Same operations, MCP transport via `rmcp`. Test against an actual agent (e.g. Claude Code).
 
 Step 5 (filesystem + content over HTTP) was the natural early shipping gate and remains useful context for why the implementation was sequenced this way.
 

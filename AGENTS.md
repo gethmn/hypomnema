@@ -18,7 +18,7 @@ Current implementation is read-only over user-authored vault files: watch regist
 These are not "v0 forbids discussion" rules. They are areas where changes need an explicit design/spec update before implementation because they affect project boundaries or long-lived data contracts:
 
 - Writing to user-authored vault files
-- Bridge-managed file conventions such as `iris_type`, `iris_id`, or `hmn_id`
+- Bridge-managed file conventions such as `hmn_id`
 - Ownership-model boundaries (`vault_root` vs `vault_path`)
 - Conflict resolution, three-way merge, last-known-synced tracking, or bidirectional sync
 - Durable/replayable event history (`subscribe since X`, retained event logs, stream generations)
@@ -118,13 +118,4 @@ Ask: scope changes (adding a dependency, splitting a module, introducing an abst
 
 ## Related design docs
 
-- `docs/hypomnema-handoff.md` — consolidated orientation and scope; lists the historical `iris-vault-bridge-*` documents that live in the Iris project as design groundwork.
-
-## Linear
-
-This project is tracked in Linear as **Hypomnema** (team `beausimensen` / `BDS`).
-Associate any issues, status updates, or work logged from this repo with that
-project.
-
-- Project ID: `b4b3bcf5-ceae-4749-83f5-5614384be1cf`
-- URL: https://linear.app/beausimensen/project/hypomnema-e1cc17a80261
+- `docs/hypomnema-handoff.md` — consolidated orientation and scope.

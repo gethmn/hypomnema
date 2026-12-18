@@ -323,7 +323,7 @@ The output shows the daemon-level info (PID, uptime, registry size) followed by 
 
 #### `mcp`
 
-Serve the MCP surface over stdio. Intended for MCP-capable agent hosts (Claude Code, Iris) that launch the binary as a child process and communicate via stdio. Translates MCP tool calls into HTTP requests against a running `hmnd`.
+Serve the MCP surface over stdio. Intended for MCP-capable agent hosts (e.g. Claude Code) that launch the binary as a child process and communicate via stdio. Translates MCP tool calls into HTTP requests against a running `hmnd`.
 
 **Usage**: `hmn mcp [--daemon-url URL]`
 

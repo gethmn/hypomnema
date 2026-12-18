@@ -12,14 +12,14 @@
 
 An author keeps a growing directory of Markdown notes — observations, quotations, design explorations, meeting notes, reading summaries. AI agents and other tools would like to search this corpus to answer questions, pull quotes, and notice change. The agents need three distinct search shapes: *do I have notes on X?* (filesystem), *which file mentions Y exactly?* (content), *what in this vault is conceptually similar to Z?* (semantic).
 
-Building this retrieval layer separately inside every consumer — every agent, every script, every skill — duplicates work and produces inconsistent quality. Equally, coupling the retrieval to any one consumer's internal format (Obsidian plugins, Iris's ContextRetriever, a one-off grep pipeline) means the retrieval doesn't travel.
+Building this retrieval layer separately inside every consumer — every agent, every script, every skill — duplicates work and produces inconsistent quality. Equally, coupling the retrieval to any one consumer's internal format (Obsidian plugins, an agent's own retriever, a one-off grep pipeline) means the retrieval doesn't travel.
 
 ### Why Existing Solutions Fall Short
 
 | Solution | Limitation |
 |----------|------------|
 | Obsidian plugins | Tie retrieval to one editor; no headless access for agents or scripts |
-| Per-consumer pipelines (Iris ContextRetriever, ad-hoc rag tools) | Each consumer rebuilds the same chunk/embed/search stack; quality drift |
+| Per-consumer pipelines (agent-specific retrievers, ad-hoc rag tools) | Each consumer rebuilds the same chunk/embed/search stack; quality drift |
 | Full bidirectional sync (CRDT-backed PKBs) | Solves a much harder problem (Hexist, AFFiNE, Anytype); not needed for read-only search |
 | Obsidian local REST API + generic MCP wrappers | Fails in recognizable ways — no semantic layer, noisy under sync-tool writes |
 
@@ -76,7 +76,7 @@ Live file-change notifications emitted after the watcher/indexer confirms a real
 
 ### Consumer
 
-Anything that calls Hypomnema: AI agents over MCP (Iris, Claude Code), HTTP clients, the `hmn` CLI, scripts. Hypomnema has no awareness of its consumers; it exposes the same operations to all of them.
+Anything that calls Hypomnema: AI agents over MCP (e.g. Claude Code), HTTP clients, the `hmn` CLI, scripts. Hypomnema has no awareness of its consumers; it exposes the same operations to all of them.
 
 ---
 
@@ -113,7 +113,7 @@ The original v0 gate is complete, so "not in v0" is no longer a reason to stop a
 
 - **User-authored vault writes**: no file creation, modification, deletion, or atomic-write logic under the watched path unless a future accepted design adds a write surface.
 - **Bidirectional sync**: conflict resolution, three-way merge, last-known-synced tracking, and escalation belong to a different product shape unless explicitly reopened.
-- **Bridge-managed file ownership model**: no `vault_root` / `vault_path` distinction or `iris_id` / `hmn_id` convention today.
+- **Bridge-managed file ownership model**: no `vault_root` / `vault_path` distinction or `hmn_id` convention today.
 - **Multi-instance coordination**: each daemon is independent.
 - **Obsidian lock-in**: Obsidian motivated the project, but Hypomnema stays generic; Obsidian-specific metadata can be discussed as additive indexing behavior, not as a project dependency.
 
@@ -163,7 +163,6 @@ Live questions should be treated as normal future product work, not as v0 scope 
 | **Change stream** | Live, non-durable event notifications emitted to connected subscribers after real indexed changes |
 | **Chunk** | A heading-aware slice of a Markdown file's content, embedded and stored in the semantic index |
 | **sqlite-vec** | The SQLite extension used for vector storage; one file on disk, no separate process |
-| **Iris** | One consumer of Hypomnema, not a dependency. Hypomnema has no Iris-specific code. |
 | **Hexist** | The author's CRDT-based system that, when it arrives, will handle the bidirectional-sync problem Hypomnema deliberately does not solve |
 
 ---

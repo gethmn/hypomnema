@@ -12,7 +12,7 @@
 
 Round 4 adds the **third standard MCP transport**: Streamable HTTP (the post-2024-11-05 MCP-spec transport that pairs JSON-RPC over POST with optional SSE on GET). The drivers:
 
-- **Browser-hosted MCP hosts** can't spawn subprocesses. Iris and any future browser-resident agent host need a network endpoint, not a stdio shim.
+- **Browser-hosted MCP hosts** can't spawn subprocesses. A browser-resident agent host needs a network endpoint, not a stdio shim.
 - **Remote MCP scenarios** (the agent host and the daemon are not co-located) need a network endpoint with origin defenses against DNS rebinding from a malicious page.
 - **The work is small.** rmcp 1.5.0 ships a `transport-streamable-http-server` feature exposing `StreamableHttpService` (a tower service); it mounts on the existing Axum router with one new route. No new top-level crate; no parallel listener.
 

@@ -38,7 +38,7 @@ wiring in a new capability and you want to feel the surface.
    `http://127.0.0.1:7777/mcp` via curl + JSON-RPC; verify Origin
    allow-list; diff stdio vs HTTP `tools/list`; toggle
    `mcp.http.enabled` and `mcp.http.path`; optionally exercise an
-   MCP-HTTP-capable client (Iris or browser-host).
+   MCP-HTTP-capable client (e.g. a browser host).
 
 ## Fixture vaults
 

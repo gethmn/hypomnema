@@ -20,8 +20,8 @@ Hypomnema is a local daemon process. It reads one or more user-owned directories
 │                                                                      │
 │   ┌──────────────┐        ┌──────────────────┐    ┌──────────────┐  │
 │   │ AI Agents    │◄──MCP─►│                  │    │ Watched      │  │
-│   │ (Iris,       │        │                  │───►│ Vaults       │  │
-│   │  Claude Code)│        │                  │read│ (Markdown)   │  │
+│   │ (Claude Code,│        │                  │───►│ Vaults       │  │
+│   │  others)     │        │                  │read│ (Markdown)   │  │
 │   └──────────────┘        │                  │    └──────────────┘  │
 │                           │   Hypomnema      │                      │
 │   ┌──────────────┐        │   Daemon         │    ┌──────────────┐  │
@@ -57,7 +57,7 @@ Hypomnema has no awareness of its consumers. It exposes the same operations to a
 
 | Consumer | Transport | Notes |
 |----------|-----------|-------|
-| AI agents (Iris, Claude Code, others) | MCP via stdio (`hmn mcp`) or HTTP (`/mcp` on `hmnd`) | Primary consumer shape. Two MCP transports ship: stdio via the `hmn mcp` CLI subcommand (a thin shim that translates tool calls into HTTP requests against `hmnd`) and Streamable HTTP at `/mcp` on `hmnd`'s existing Axum router (round 4) — the natural fit for browser-hosted hosts and remote-MCP scenarios where spawning `hmn mcp` is not an option. The deferred Unix-socket transport will join HTTP-MCP on `hmnd` when it ships. Both shipped transports serve the same search and vault-management surface. Step 11 completed the request/response vault tool surface with all nine ops: `vault_list` / `vault_status` (read) + `vault_create` / `vault_pause` / `vault_resume` / `vault_reset` / `vault_rename` / `vault_rescan` / `vault_terminate` (write, gated by `[mcp] enable_write_tools`), alongside the three search tools. v0 change events add a live `vault_watch` read-only tool deferred pending rmcp streaming verification — see [change-events.md § MCP Subscription](../specs/change-events.md#mcp-subscription). See [ADR-0008 § Amendments](../decisions/0008-two-binary-daemon-plus-cli.md#amendments), [ADR-0012](../decisions/0012-mcp-transport-stdio-v0.md), and [ADR-0013](../decisions/0013-mcp-transport-streamable-http.md). |
+| AI agents (Claude Code, others) | MCP via stdio (`hmn mcp`) or HTTP (`/mcp` on `hmnd`) | Primary consumer shape. Two MCP transports ship: stdio via the `hmn mcp` CLI subcommand (a thin shim that translates tool calls into HTTP requests against `hmnd`) and Streamable HTTP at `/mcp` on `hmnd`'s existing Axum router (round 4) — the natural fit for browser-hosted hosts and remote-MCP scenarios where spawning `hmn mcp` is not an option. The deferred Unix-socket transport will join HTTP-MCP on `hmnd` when it ships. Both shipped transports serve the same search and vault-management surface. Step 11 completed the request/response vault tool surface with all nine ops: `vault_list` / `vault_status` (read) + `vault_create` / `vault_pause` / `vault_resume` / `vault_reset` / `vault_rename` / `vault_rescan` / `vault_terminate` (write, gated by `[mcp] enable_write_tools`), alongside the three search tools. v0 change events add a live `vault_watch` read-only tool deferred pending rmcp streaming verification — see [change-events.md § MCP Subscription](../specs/change-events.md#mcp-subscription). See [ADR-0008 § Amendments](../decisions/0008-two-binary-daemon-plus-cli.md#amendments), [ADR-0012](../decisions/0012-mcp-transport-stdio-v0.md), and [ADR-0013](../decisions/0013-mcp-transport-streamable-http.md). |
 | HTTP clients, skills.sh packages, ad-hoc scripts | HTTP | Same operations as MCP |
 | `hmn` CLI | Calls the HTTP endpoint locally; also serves the MCP-over-stdio shim via `hmn mcp` | Thin wrapper for humans (search, status, **and vault management** — [ADR-0011](../decisions/0011-vault-management-on-hmn.md)) and for agent hosts (the MCP shim) |
 | Event subscribers | CLI / HTTP stream / MCP control plane | Live-only change notifications; consumers re-query the index to recover missed state |
@@ -104,7 +104,7 @@ See [ADR-0003](../decisions/0003-indexing-in-the-daemon.md) for why indexing hap
            │
        ┌───┴────────┐
        │ hmn mcp    │  rmcp MCP server over stdio (per-session, spawned
-       │ (CLI shim) │  by the agent host: Claude Code, Iris). Forwards
+       │ (CLI shim) │  by the agent host, e.g. Claude Code). Forwards
        └────────────┘  every tool call to hmnd over loopback HTTP. The
                        deferred Unix-socket MCP transport will live in
                        hmnd; see ADR-0012.
@@ -257,7 +257,7 @@ Consumers subscribe through `hmn vault watch`, an HTTP streaming route, or the M
 |-----------|----------|---------|
 | Inbound | HTTP `/health`, `/status`, `/search/filesystem`, `/search/content`, `/search/semantic` (default `127.0.0.1:7777`) | Human and script consumers |
 | Inbound | HTTP `POST /vaults`, `GET /vaults`, `GET /vaults/{id}`, `POST /vaults/{id}/{pause,resume,reset,rename,rescan}`, `DELETE /vaults/{id}` | Vault lifecycle control plane (full nine-op surface as of step 11) |
-| Inbound | MCP over stdio (via `hmn mcp`) | Agent consumers that spawn subprocesses (Claude Code, Iris) — search + vault-management request/response tools; live `vault_watch` deferred pending rmcp verification |
+| Inbound | MCP over stdio (via `hmn mcp`) | Agent consumers that spawn subprocesses (e.g. Claude Code) — search + vault-management request/response tools; live `vault_watch` deferred pending rmcp verification |
 | Inbound | MCP over HTTP (`/mcp` on the same listener as `/search/*` and `/vaults/*`) | Agent consumers that prefer or require a network endpoint (browser-hosted hosts, remote MCP) — same tool surface as stdio MCP, in-process tool execution, Origin-validation defense against DNS rebinding |
 | Inbound | MCP over Unix socket (deferred — listener on `hmnd` when shipped) | Forward-compat per ADR-0012 § Decision 2; not bound in v1 |
 | Outbound | Embedding service HTTP | Produce vectors for chunks and queries |

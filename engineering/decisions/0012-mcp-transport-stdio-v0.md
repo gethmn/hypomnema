@@ -8,7 +8,7 @@
 
 ## Context
 
-Step 8 (the round-2 shipping gate) wires Hypomnema's three search operations as MCP tools so that MCP-capable agent hosts (Claude Code, Iris, others) can invoke them through their own tool-call UX. The roadmap entry for step 8 left five decisions deferred:
+Step 8 (the round-2 shipping gate) wires Hypomnema's three search operations as MCP tools so that MCP-capable agent hosts (Claude Code, others) can invoke them through their own tool-call UX. The roadmap entry for step 8 left five decisions deferred:
 
 - **A.** Final flag shape and binary placement: `hmnd --mcp-stdio` vs `hmnd mcp-stdio` vs `hmn mcp` vs env var.
 - **B.** MCP tool names.

@@ -90,7 +90,7 @@ development build of this commit).
 > `initialize` with a `notifications/initialized` POST before issuing
 > `tools/list` or `tools/call`. The runbook's curl examples below
 > elide the notification — the server is permissive about ordering
-> for stateless request/response calls — but Iris and other compliant
+> for stateless request/response calls — but compliant
 > clients will send it automatically.
 
 ## 3. `tools/list`
@@ -451,13 +451,11 @@ Path is reserved-for-forward-compat in v1. Reset to `path = "/mcp"`
 The runbook's load-bearing exercise above is curl + JSON-RPC, which
 verifies the wire shape. To exercise the transport from a real MCP
 host, configure a Streamable-HTTP-capable client to point at
-`http://127.0.0.1:7777/mcp`. As of round 4, Iris supports
-the Streamable HTTP transport and is the reference client; other
-hosts (a browser-based MCP client, custom integration) work too if
-they speak the spec. The exact configuration UI is host-specific —
+`http://127.0.0.1:7777/mcp`. Any host that speaks the Streamable
+HTTP spec works (a browser-based MCP client, a custom integration). The exact configuration UI is host-specific —
 consult the host's docs for how to add a Streamable HTTP MCP server.
 
-Steps (Iris-flavored — adapt to whatever client you have):
+Steps (adapt to whatever client you have):
 
 1. In the client's MCP server config, add a Streamable-HTTP entry
    pointing at `http://127.0.0.1:7777/mcp`.

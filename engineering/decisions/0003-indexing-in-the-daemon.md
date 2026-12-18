@@ -8,11 +8,11 @@
 
 ## Context
 
-An earlier scaled-back version of this project (the "bridge-as-service" refinement of the original Iris vault bridge) kept Hypomnema as a thin filesystem wrapper and relied on each consumer — principally Iris — to do its own chunking and embedding via its own retrieval pipeline (Iris's `ContextRetriever`). The bridge would have provided filesystem and content search only; semantic search would have been the consumer's problem.
+An earlier scaled-back version of this project (the "bridge-as-service" refinement of the original vault-bridge design) kept Hypomnema as a thin filesystem wrapper and relied on each consumer to do its own chunking and embedding via its own retrieval pipeline. The bridge would have provided filesystem and content search only; semantic search would have been the consumer's problem.
 
 The alternative — moving chunking, embedding, and vector storage *into* Hypomnema — changes the shape of the project materially:
 - Hypomnema becomes opinionated about embedding models, chunk boundaries, and vector stores
-- Hypomnema becomes useful to consumers beyond Iris (Claude Code, skills.sh packages, ad-hoc CLI use, possibly other Iris instances)
+- Hypomnema becomes useful to any consumer (Claude Code, skills.sh packages, ad-hoc CLI use, other agent hosts)
 - Hypomnema becomes a long-running service with persistent state, not a thin library
 
 ## Decision
@@ -31,7 +31,7 @@ Consumers consume the search API; they don't rebuild any of this themselves.
 
 ### Positive
 
-- Consumers other than Iris get semantic search for free; no need to each reinvent the chunk/embed/store pipeline
+- Every consumer gets semantic search for free; no need to each reinvent the chunk/embed/store pipeline
 - Justifies Hypomnema's shape as a daemon (long-running, persistent state) rather than a library
 - Retrieval quality is consistent across consumers — one implementation to tune, one place to fix bugs
 - Makes the three search modes (filesystem / content / semantic) peers of each other, which is the shape an agent actually wants
@@ -44,7 +44,7 @@ Consumers consume the search API; they don't rebuild any of this themselves.
 
 ### Neutral
 
-- Iris's `ContextRetriever` becomes thinner, not fatter — it can lean on Hypomnema for vault content and focus on Iris's own state
+- Consumer-side retrieval code becomes thinner, not fatter — a consumer can lean on Hypomnema for vault content and focus on its own state
 
 ---
 
