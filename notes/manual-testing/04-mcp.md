@@ -1,7 +1,8 @@
 # 04 · MCP over stdio
 
-> Applies to: round 4 / step 12 (12-tool surface — 3 search + 9 vault
-> management — over the round-1 stdio transport). Prereqs:
+> Applies to: the current 14-tool surface (3 search, `content_get`,
+> `debug_chunks` and 9 vault management) over the round-1 stdio
+> transport. Prereqs:
 > [`01-running-the-daemon.md`](./01-running-the-daemon.md) complete and
 > `hmnd` is running against both fixture vaults. Semantic search
 > through MCP additionally requires TEI per
@@ -32,7 +33,7 @@ the binary-placement reasoning. The daemon's `mcp.transport` config
 knob still parses, but a non-`stdio` value only produces a startup
 WARN in `hmnd` (covered in §6 below).
 
-> The round-4 HTTP-MCP transport — the same 12-tool surface served at
+> The round-4 HTTP-MCP transport — the same 14-tool surface served at
 > `http://127.0.0.1:7777/mcp` on `hmnd`'s own listener — is documented
 > separately in [`06-mcp-http.md`](./06-mcp-http.md). Stdio and HTTP
 > are coexisting transports against the same handlers; both must
@@ -150,12 +151,14 @@ Expect a single JSON-RPC response. Spot-check:
   | jq '.result.tools | length, [.[] | .name] | sort'
 ```
 
-Expect **12** tools, in any order. The canonical set:
+Expect **14** tools, in any order. The canonical set:
 
 ```
 "search_filesystem"
 "search_content"
 "search_semantic"
+"content_get"
+"debug_chunks"
 "vault_list"
 "vault_status"
 "vault_create"
@@ -195,7 +198,8 @@ take additional fields per their HTTP shapes).
 > `vault_terminate`) remain in `tools/list` but `tools/call` against
 > any of them returns a structured `write_tools_disabled` error
 > envelope naming the gated tool and pointing at the config knob.
-> The five read tools (3 search + `vault_list` + `vault_status`)
+> The seven read tools (3 search + `content_get` + `debug_chunks` +
+> `vault_list` + `vault_status`)
 > continue to work. Default-on; flip to `false` for read-only MCP
 > deployments.
 
@@ -562,8 +566,8 @@ UX). Make sure `hmnd` is running in the meantime — the spawned
 ### C. Verify tool listing
 
 In Claude Code's tool listing for the `hypomnema` MCP server, expect
-**12** tools — the three search modes plus the nine vault lifecycle
-ops (see §3.B above for the full list). Each tool's description and
+**14** tools — the three search modes, `content_get`, `debug_chunks`
+and the nine vault lifecycle ops (see §3.B above for the full list). Each tool's description and
 parameter schema should render. Spot-check the **server identity**:
 Claude Code displays the MCP server's `serverInfo.name`, which should
 be `hypomnema` (not `rmcp`). If you see `rmcp`, the brand-identity
@@ -630,7 +634,7 @@ Mirroring [`03-search.md`](./03-search.md) §Wrapping up — if everything
 above lined up, the MCP-over-stdio surface is healthy:
 
 - Driver path: handshake returns `serverInfo.name == "hypomnema"`,
-  **twelve** tools advertised with non-empty descriptions and per-field
+  **fourteen** tools advertised with non-empty descriptions and per-field
   schemas, each tool round-trips with the same wire shape
   [`fixtures/README.md`](./fixtures/README.md) documents for HTTP.
 - Error paths: invalid glob produces `structuredContent.error.code ==
@@ -643,11 +647,11 @@ above lined up, the MCP-over-stdio surface is healthy:
   lines, ≥1 stderr line.
 - Daemon mode: `mcp.transport = "socket"` produces a startup WARN, no
   crash, `/health` returns 200.
-- Claude Code: tool listing shows the twelve tools under server name
+- Claude Code: tool listing shows the fourteen tools under server name
   `hypomnema`, each tool round-trips, daemon-down surfaces a
   structured error.
 
-For the round-4 HTTP-MCP transport (same 12 tools, served over
+For the round-4 HTTP-MCP transport (same 14 tools, served over
 `http://127.0.0.1:7777/mcp` on the daemon's listener), see
 [`06-mcp-http.md`](./06-mcp-http.md). Stdio and HTTP advertise
 identical tool lists and round-trip identical bodies; if the two

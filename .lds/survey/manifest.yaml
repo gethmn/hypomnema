@@ -1,5 +1,5 @@
 version: 1
-head: e624287
+head: 82ef6a2
 dirty: true
 files:
   .claude/skills/filesystem-watching/SKILL.md:
@@ -55,6 +55,24 @@ files:
     sha256: 911e47f3f21c0440fc6b7877087dbe03feb75fe65f5e6cd52c9bc3e32357f151
     lines: 42
     kind: lds-page
+  docs/getting-started/README.md:
+    sha256: a93c7293c0803bdb14ffb8f283f224ba9a9fc6f88a047cec317a57cd636762c7
+    lines: 3
+    kind: lds-page
+  docs/getting-started/first-vault.md:
+    sha256: a6f16bdb6a67c794834b9784352652b98ff20923fc3552f8d8813d179fac02a0
+    lines: 215
+    kind: lds-page
+    cited_by: ['README.md:19', 'notes/manual-testing/README.md:15']
+  docs/guides/README.md:
+    sha256: 7432f2f0f0c9b6e3289fd1e40ed75d89e767b062bfdb62ae8c695db490cefcf4
+    lines: 3
+    kind: lds-page
+  docs/guides/connect-mcp-client.md:
+    sha256: 750c40c8ec474504eeddf97a4dad866c235cf979aa00d1ca76464db390019e4c
+    lines: 132
+    kind: lds-page
+    cited_by: ['README.md:21']
   engineering/README.md:
     sha256: 05bff2454e19c0ffcaf30dbdd8eef0040b58e867e1e7d17efd8c54648c7539f8
     lines: 31
@@ -237,16 +255,16 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/reference/cli.md:
-    sha256: 2c580b86c2a4847ef0998d474c440ec3afe16ae0b90f345bbdae7cd667bc6baa
-    lines: 413
+    sha256: 5d9b721a9c9728d5a9da4bb29c6cc0c5a12fb3a23127827e4451db0226fc5ac6
+    lines: 428
     kind: lds-page
     cited_by: ['notes/manual-testing/README.md:83', 'notes/project-planning-workflow-notes.md:214', 'notes/project-planning-workflow-notes.md:441', 'notes/project-planning-workflow-notes.md:498', 'notes/project-planning-workflow-notes.md:803', 'notes/proposals/archive/semantic-search-document-results.md:443', 'notes/proposals/hyde-semantic-search.md:71', 'notes/proposals/intake-hyde-semantic-search.md:119', 'notes/proposals/intake-hyde-semantic-search.md:276', 'notes/roadmap/archive/roadmap-14.md:48', 'notes/roadmap/archive/roadmap-14.md:86', 'notes/roadmap/archive/step-01-workplan.md:362', 'notes/roadmap/archive/step-01-workplan.md:419', 'notes/roadmap/archive/step-02-workplan.md:364', 'notes/roadmap/archive/step-02-workplan.md:427', 'notes/roadmap/archive/step-03-workplan.md:381', 'notes/roadmap/archive/step-03-workplan.md:462', 'notes/roadmap/archive/step-04-workplan.md:577', 'notes/roadmap/archive/step-04-workplan.md:662', 'notes/roadmap/archive/step-05-workplan.md:1356']
     cited_more: 26
     disposition: stay
     note: already in a layer folder
   engineering/reference/configuration.md:
-    sha256: de03a2bf4736a6d8d3b541f4ae698974af7b7c377ea03130cedfc260597467d7
-    lines: 311
+    sha256: fadeb6d0f59ddab232410feb6d85612cb22783d937d40f68d8e46ebc25aeb951
+    lines: 299
     kind: lds-page
     cited_by: ['notes/manual-testing/00-setup.md:121', 'notes/manual-testing/README.md:82', 'notes/project-planning-workflow-notes.md:214', 'notes/project-planning-workflow-notes.md:291', 'notes/project-planning-workflow-notes.md:441', 'notes/project-planning-workflow-notes.md:481', 'notes/project-planning-workflow-notes.md:539', 'notes/project-planning-workflow-notes.md:615', 'notes/project-planning-workflow-notes.md:696', 'notes/proposals/archive/intake-semantic-search-document-results.md:9', 'notes/proposals/archive/intake-semantic-search-document-results.md:24', 'notes/proposals/archive/intake-semantic-search-document-results.md:89', 'notes/proposals/archive/intake-semantic-search-document-results.md:113', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:27', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:74', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:118', 'notes/proposals/archive/semantic-search-document-results.md:442', 'notes/proposals/archive/static-sqlite-vec-bundling-stories.md:52', 'notes/proposals/hyde-semantic-search.md:71', 'notes/proposals/intake-hyde-semantic-search.md:119']
     cited_more: 60
@@ -304,8 +322,8 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/specs/mcp-streamable-http.md:
-    sha256: fa93f289a8d962e1a79fea98c2a29c1406e561fc97bccdd97382217ba89ccc4b
-    lines: 270
+    sha256: 08b128dfe865a170f73a987fb504b96c0e46222ee127228b1986bc2576fe3bed
+    lines: 272
     kind: lds-page
     cited_by: ['notes/backlog.md:49', 'notes/manual-testing/06-mcp-http.md:478', 'notes/proposals/archive/intake-content-retrieval.md:28', 'notes/proposals/archive/intake-content-retrieval.md:84', 'notes/proposals/archive/intake-content-retrieval.md:230', 'notes/proposals/archive/mcp-streamable-http.md:26', 'notes/proposals/async-bootstrap-indexing.md:40', 'notes/proposals/async-bootstrap-indexing.md:202', 'notes/roadmap/archive/roadmap-4.md:13', 'notes/roadmap/archive/roadmap-4.md:25', 'notes/roadmap/archive/roadmap-4.md:110', 'notes/roadmap/archive/roadmap-4.md:171', 'notes/roadmap/archive/roadmap-9.md:62', 'notes/roadmap/archive/step-12-workplan.md:11', 'notes/roadmap/archive/step-12-workplan.md:173', 'notes/roadmap/archive/step-12-workplan.md:179', 'notes/roadmap/archive/step-12-workplan.md:182', 'notes/roadmap/archive/step-12-workplan.md:249', 'notes/roadmap/archive/step-12-workplan.md:269', 'notes/roadmap/archive/step-12-workplan.md:290']
     cited_more: 7
@@ -327,10 +345,10 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/specs/vault-management.md:
-    sha256: 3c97d1ad445884a859a7212641fa5606aea0e3c7b98b9828d582d9b87025de8a
-    lines: 803
+    sha256: 3eea372b59c92dea48a3a4b860fb0d42848268e7777399f2a07dcaad5e34fb1f
+    lines: 804
     kind: lds-page
-    cited_by: ['notes/backlog.md:27', 'notes/backlog.md:29', 'notes/backlog.md:30', 'notes/manual-testing/02-watcher-and-outbox.md:218', 'notes/manual-testing/04-mcp.md:190', 'notes/manual-testing/05-vault-management.md:24', 'notes/manual-testing/05-vault-management.md:26', 'notes/manual-testing/06-mcp-http.md:307', 'notes/project-planning-workflow-notes.md:742', 'notes/project-planning-workflow-notes.md:829', 'notes/project-planning-workflow-notes.md:1022', 'notes/project-planning-workflow-notes.md:1049', 'notes/proposals/archive/intake-content-retrieval.md:27', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:24', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:200', 'notes/proposals/archive/spec-generator-handoff.md:3', 'notes/proposals/async-bootstrap-indexing.md:39', 'notes/proposals/async-bootstrap-indexing.md:200', 'notes/roadmap/archive/roadmap-2.md:112', 'notes/roadmap/archive/roadmap-3.md:20']
+    cited_by: ['notes/backlog.md:27', 'notes/backlog.md:29', 'notes/backlog.md:30', 'notes/manual-testing/02-watcher-and-outbox.md:218', 'notes/manual-testing/04-mcp.md:193', 'notes/manual-testing/05-vault-management.md:24', 'notes/manual-testing/05-vault-management.md:26', 'notes/manual-testing/06-mcp-http.md:307', 'notes/project-planning-workflow-notes.md:742', 'notes/project-planning-workflow-notes.md:829', 'notes/project-planning-workflow-notes.md:1022', 'notes/project-planning-workflow-notes.md:1049', 'notes/proposals/archive/intake-content-retrieval.md:27', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:24', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:200', 'notes/proposals/archive/spec-generator-handoff.md:3', 'notes/proposals/async-bootstrap-indexing.md:39', 'notes/proposals/async-bootstrap-indexing.md:200', 'notes/roadmap/archive/roadmap-2.md:112', 'notes/roadmap/archive/roadmap-3.md:20']
     cited_more: 57
     disposition: stay
     note: already in a layer folder
@@ -373,49 +391,49 @@ files:
     sha256: 9965a0548e72ff4c756eb60ab1867cea3c8f3c9a801c39d21ee801c4f1ce9504
     lines: 200
     kind: cited
-    cited_by: ['notes/backlog.md:62', 'notes/manual-testing/01-running-the-daemon.md:4', 'notes/manual-testing/01-running-the-daemon.md:39', 'notes/manual-testing/01-running-the-daemon.md:145', 'notes/manual-testing/03-search.md:7', 'notes/manual-testing/04-mcp.md:8', 'notes/manual-testing/04-mcp.md:320', 'notes/manual-testing/05-vault-management.md:43', 'notes/manual-testing/05-vault-management.md:99', 'notes/manual-testing/05-vault-management.md:130', 'notes/manual-testing/06-mcp-http.md:6', 'notes/manual-testing/06-mcp-http.md:27', 'notes/manual-testing/06-mcp-http.md:510', 'notes/manual-testing/README.md:20', 'notes/roadmap/archive/roadmap-4.md:148', 'notes/roadmap/archive/step-12-workplan.md:542', 'notes/roadmap/archive/step-12-workplan.md:572', 'notes/roadmap/archive/step-22-workplan.md:57', 'notes/roadmap/archive/step-22-workplan.md:329', 'notes/roadmap/archive/step-22-workplan.md:432']
+    cited_by: ['notes/backlog.md:62', 'notes/manual-testing/01-running-the-daemon.md:4', 'notes/manual-testing/01-running-the-daemon.md:39', 'notes/manual-testing/01-running-the-daemon.md:145', 'notes/manual-testing/03-search.md:7', 'notes/manual-testing/04-mcp.md:9', 'notes/manual-testing/04-mcp.md:324', 'notes/manual-testing/05-vault-management.md:44', 'notes/manual-testing/05-vault-management.md:100', 'notes/manual-testing/05-vault-management.md:131', 'notes/manual-testing/06-mcp-http.md:6', 'notes/manual-testing/06-mcp-http.md:27', 'notes/manual-testing/06-mcp-http.md:510', 'notes/manual-testing/README.md:20', 'notes/roadmap/archive/roadmap-4.md:148', 'notes/roadmap/archive/step-12-workplan.md:542', 'notes/roadmap/archive/step-12-workplan.md:572', 'notes/roadmap/archive/step-22-workplan.md:57', 'notes/roadmap/archive/step-22-workplan.md:329', 'notes/roadmap/archive/step-22-workplan.md:432']
     disposition: stay
     note: hands-on test runbook with fixture vaults, kept as the test procedure; docs/getting-started and docs/guides adapt its setup steps for users
   notes/manual-testing/01-running-the-daemon.md:
-    sha256: 254c56bc384290e7c3feddf5372220fe1eef842693dbe00e34e1936c050d7199
-    lines: 183
+    sha256: d068c171636695901b4c2b0ef7d7b8c69c7ec1e03a6776302aa7684c7e6b9a02
+    lines: 182
     kind: cited
-    cited_by: ['notes/manual-testing/00-setup.md:200', 'notes/manual-testing/02-watcher-and-outbox.md:4', 'notes/manual-testing/03-search.md:5', 'notes/manual-testing/04-mcp.md:5', 'notes/manual-testing/05-vault-management.md:4', 'notes/manual-testing/06-mcp-http.md:4', 'notes/manual-testing/README.md:23', 'notes/roadmap/archive/step-12-workplan.md:547', 'notes/roadmap/archive/step-12-workplan.md:572', 'notes/roadmap/archive/step-22-workplan.md:329']
+    cited_by: ['notes/manual-testing/00-setup.md:200', 'notes/manual-testing/02-watcher-and-outbox.md:4', 'notes/manual-testing/03-search.md:5', 'notes/manual-testing/04-mcp.md:6', 'notes/manual-testing/05-vault-management.md:4', 'notes/manual-testing/06-mcp-http.md:4', 'notes/manual-testing/README.md:23', 'notes/roadmap/archive/step-12-workplan.md:547', 'notes/roadmap/archive/step-12-workplan.md:572', 'notes/roadmap/archive/step-22-workplan.md:329']
     disposition: stay
     note: hands-on test runbook with fixture vaults, kept as the test procedure; docs/getting-started and docs/guides adapt its setup steps for users
   notes/manual-testing/02-watcher-and-outbox.md:
     sha256: e769566a551459127a8344eedca464b207a45461bb4907629496f4b0bb844b46
     lines: 220
     kind: cited
-    cited_by: ['notes/manual-testing/01-running-the-daemon.md:11', 'notes/manual-testing/01-running-the-daemon.md:183', 'notes/manual-testing/03-search.md:12', 'notes/manual-testing/README.md:26', 'notes/roadmap/archive/step-12-workplan.md:548', 'notes/roadmap/archive/step-12-workplan.md:572']
+    cited_by: ['notes/manual-testing/01-running-the-daemon.md:11', 'notes/manual-testing/01-running-the-daemon.md:182', 'notes/manual-testing/03-search.md:12', 'notes/manual-testing/README.md:26', 'notes/roadmap/archive/step-12-workplan.md:548', 'notes/roadmap/archive/step-12-workplan.md:572']
     disposition: stay
     note: hands-on test runbook with fixture vaults, kept as the test procedure; docs/getting-started and docs/guides adapt its setup steps for users
   notes/manual-testing/03-search.md:
     sha256: c860821a593268da8909855c9d0b0bbeb3c591ecba06efa7adcd8f6b267127ed
     lines: 454
     kind: cited
-    cited_by: ['notes/manual-testing/01-running-the-daemon.md:12', 'notes/manual-testing/02-watcher-and-outbox.md:220', 'notes/manual-testing/04-mcp.md:25', 'notes/manual-testing/04-mcp.md:228', 'notes/manual-testing/04-mcp.md:588', 'notes/manual-testing/04-mcp.md:629', 'notes/manual-testing/05-vault-management.md:193', 'notes/manual-testing/05-vault-management.md:251', 'notes/manual-testing/06-mcp-http.md:149', 'notes/manual-testing/README.md:30', 'notes/roadmap/archive/step-12-workplan.md:549', 'notes/roadmap/archive/step-12-workplan.md:572', 'notes/roadmap/archive/step-22-workplan.md:329']
+    cited_by: ['notes/manual-testing/01-running-the-daemon.md:12', 'notes/manual-testing/02-watcher-and-outbox.md:220', 'notes/manual-testing/04-mcp.md:26', 'notes/manual-testing/04-mcp.md:232', 'notes/manual-testing/04-mcp.md:592', 'notes/manual-testing/04-mcp.md:633', 'notes/manual-testing/05-vault-management.md:194', 'notes/manual-testing/05-vault-management.md:252', 'notes/manual-testing/06-mcp-http.md:149', 'notes/manual-testing/README.md:30', 'notes/roadmap/archive/step-12-workplan.md:549', 'notes/roadmap/archive/step-12-workplan.md:572', 'notes/roadmap/archive/step-22-workplan.md:329']
     disposition: stay
     note: hands-on test runbook with fixture vaults, kept as the test procedure; docs/getting-started and docs/guides adapt its setup steps for users
   notes/manual-testing/04-mcp.md:
-    sha256: 40ac155d9e6ca7b67f42e4aa2967df6cb962ea25af8ed5a407e05f05ae1e38b9
-    lines: 661
+    sha256: 46d17cb35d7bb32ba19628b27e589949be06cf48d70a146a82678b91a3f64e4e
+    lines: 665
     kind: cited
-    cited_by: ['CHANGELOG.md:254', 'notes/manual-testing/03-search.md:453', 'notes/manual-testing/05-vault-management.md:28', 'notes/manual-testing/05-vault-management.md:435', 'notes/manual-testing/06-mcp-http.md:9', 'notes/manual-testing/06-mcp-http.md:107', 'notes/manual-testing/06-mcp-http.md:127', 'notes/manual-testing/06-mcp-http.md:309', 'notes/manual-testing/06-mcp-http.md:426', 'notes/manual-testing/06-mcp-http.md:464', 'notes/manual-testing/README.md:34', 'notes/roadmap/archive/step-12-workplan.md:550', 'notes/roadmap/archive/step-12-workplan.md:572', 'notes/roadmap/archive/step-12-workplan.md:578']
+    cited_by: ['CHANGELOG.md:254', 'notes/manual-testing/03-search.md:453', 'notes/manual-testing/05-vault-management.md:29', 'notes/manual-testing/05-vault-management.md:436', 'notes/manual-testing/06-mcp-http.md:9', 'notes/manual-testing/06-mcp-http.md:107', 'notes/manual-testing/06-mcp-http.md:127', 'notes/manual-testing/06-mcp-http.md:309', 'notes/manual-testing/06-mcp-http.md:426', 'notes/manual-testing/06-mcp-http.md:464', 'notes/manual-testing/README.md:34', 'notes/roadmap/archive/step-12-workplan.md:550', 'notes/roadmap/archive/step-12-workplan.md:572', 'notes/roadmap/archive/step-12-workplan.md:578']
     disposition: stay
     note: hands-on test runbook with fixture vaults, kept as the test procedure; docs/getting-started and docs/guides adapt its setup steps for users
   notes/manual-testing/05-vault-management.md:
-    sha256: 1c4fd8e5b2e22d6c57d05a198322b696f8d7bfeca5face317e2ce4353240af16
-    lines: 442
+    sha256: 3fbeff347217e767653c13be4aaf1dd935e77c902c9dd0bec52c03922618e23f
+    lines: 443
     kind: cited
-    cited_by: ['notes/manual-testing/01-running-the-daemon.md:103', 'notes/manual-testing/04-mcp.md:26', 'notes/manual-testing/04-mcp.md:355', 'notes/manual-testing/04-mcp.md:589', 'notes/manual-testing/06-mcp-http.md:237', 'notes/manual-testing/README.md:37', 'notes/roadmap/archive/roadmap-4.md:151', 'notes/roadmap/archive/step-12-workplan.md:552', 'notes/roadmap/archive/step-12-workplan.md:571']
+    cited_by: ['notes/manual-testing/01-running-the-daemon.md:103', 'notes/manual-testing/04-mcp.md:27', 'notes/manual-testing/04-mcp.md:359', 'notes/manual-testing/04-mcp.md:593', 'notes/manual-testing/06-mcp-http.md:237', 'notes/manual-testing/README.md:37', 'notes/roadmap/archive/roadmap-4.md:151', 'notes/roadmap/archive/step-12-workplan.md:552', 'notes/roadmap/archive/step-12-workplan.md:571']
     disposition: stay
     note: hands-on test runbook with fixture vaults, kept as the test procedure; docs/getting-started and docs/guides adapt its setup steps for users
   notes/manual-testing/06-mcp-http.md:
-    sha256: 3ce14dbbb3c0b3d29c098ac9fb58b633cdf948bba7aad42589a67c56ff0bcfbe
+    sha256: c893a0577a11bd0e2d80bb679e0517dee31392f24644d83eda1fb9eae748a438
     lines: 511
     kind: cited
-    cited_by: ['notes/manual-testing/00-setup.md:125', 'notes/manual-testing/01-running-the-daemon.md:42', 'notes/manual-testing/03-search.md:454', 'notes/manual-testing/04-mcp.md:37', 'notes/manual-testing/04-mcp.md:652', 'notes/manual-testing/05-vault-management.md:29', 'notes/manual-testing/05-vault-management.md:436', 'notes/manual-testing/05-vault-management.md:442', 'notes/manual-testing/README.md:40', 'notes/roadmap/archive/roadmap-4.md:151', 'notes/roadmap/archive/step-12-workplan.md:550', 'notes/roadmap/archive/step-12-workplan.md:571', 'notes/roadmap/archive/step-12-workplan.md:584']
+    cited_by: ['notes/manual-testing/00-setup.md:125', 'notes/manual-testing/01-running-the-daemon.md:42', 'notes/manual-testing/03-search.md:454', 'notes/manual-testing/04-mcp.md:38', 'notes/manual-testing/04-mcp.md:656', 'notes/manual-testing/05-vault-management.md:30', 'notes/manual-testing/05-vault-management.md:437', 'notes/manual-testing/05-vault-management.md:443', 'notes/manual-testing/README.md:40', 'notes/roadmap/archive/roadmap-4.md:151', 'notes/roadmap/archive/step-12-workplan.md:550', 'notes/roadmap/archive/step-12-workplan.md:571', 'notes/roadmap/archive/step-12-workplan.md:584']
     disposition: stay
     note: hands-on test runbook with fixture vaults, kept as the test procedure; docs/getting-started and docs/guides adapt its setup steps for users
   notes/manual-testing/07-content-get.md:
@@ -425,7 +443,7 @@ files:
     disposition: stay
     note: hands-on test runbook with fixture vaults, kept as the test procedure; docs/getting-started and docs/guides adapt its setup steps for users
   notes/manual-testing/README.md:
-    sha256: 0a4f30f29796fc57275f860c85ce76acf7284f31bb8034b5919e9597334921a6
+    sha256: c03e499bd6c94858f925a2a1711738f4256c727599fec96be1954bec4be889ee
     lines: 95
     kind: cited
     cited_by: ['notes/roadmap/archive/step-12-workplan.md:572']
@@ -435,7 +453,7 @@ files:
     sha256: edbcf5a9645d3061a645de92d4a72703f9362bbadff90a21a0c82d330c4d3668
     lines: 194
     kind: fixture
-    cited_by: ['notes/manual-testing/03-search.md:11', 'notes/manual-testing/03-search.md:79', 'notes/manual-testing/03-search.md:88', 'notes/manual-testing/03-search.md:448', 'notes/manual-testing/04-mcp.md:22', 'notes/manual-testing/04-mcp.md:207', 'notes/manual-testing/04-mcp.md:275', 'notes/manual-testing/04-mcp.md:590', 'notes/manual-testing/04-mcp.md:635', 'notes/manual-testing/06-mcp-http.md:148', 'notes/manual-testing/README.md:57', 'notes/roadmap/archive/step-12-workplan.md:572']
+    cited_by: ['notes/manual-testing/03-search.md:11', 'notes/manual-testing/03-search.md:79', 'notes/manual-testing/03-search.md:88', 'notes/manual-testing/03-search.md:448', 'notes/manual-testing/04-mcp.md:23', 'notes/manual-testing/04-mcp.md:211', 'notes/manual-testing/04-mcp.md:279', 'notes/manual-testing/04-mcp.md:594', 'notes/manual-testing/04-mcp.md:639', 'notes/manual-testing/06-mcp-http.md:148', 'notes/manual-testing/README.md:57', 'notes/roadmap/archive/step-12-workplan.md:572']
   notes/manual-testing/fixtures/sample-vault-2/README.md:
     sha256: f5dee4a7eb32b64f91e01d1b588e6ade6a0226a9198fd16c7f82e73121d1eeff
     lines: 14
@@ -504,7 +522,7 @@ files:
     sha256: d1dec44c9702ab405c4c7c31c09a244e9842893d6a9a494532a77d17571db1ff
     lines: 21
     kind: fixture
-    cited_by: ['notes/manual-testing/03-search.md:100', 'notes/manual-testing/04-mcp.md:261', 'notes/manual-testing/06-mcp-http.md:187', 'notes/proposals/archive/content-retrieval-stories.md:17', 'notes/proposals/archive/content-retrieval.md:55', 'notes/roadmap/archive/step-05-workplan.md:126', 'notes/roadmap/archive/step-07-workplan.md:348', 'notes/roadmap/archive/step-22-workplan.md:330', 'notes/roadmap/archive/step-22-workplan.md:434', 'src/bin/hmn.rs:968']
+    cited_by: ['notes/manual-testing/03-search.md:100', 'notes/manual-testing/04-mcp.md:265', 'notes/manual-testing/06-mcp-http.md:187', 'notes/proposals/archive/content-retrieval-stories.md:17', 'notes/proposals/archive/content-retrieval.md:55', 'notes/roadmap/archive/step-05-workplan.md:126', 'notes/roadmap/archive/step-07-workplan.md:348', 'notes/roadmap/archive/step-22-workplan.md:330', 'notes/roadmap/archive/step-22-workplan.md:434', 'src/bin/hmn.rs:968']
   notes/manual-testing/fixtures/sample-vault/notes/databases/sqlite.md:
     sha256: be7efb35de41b59f676fc97ee2ee2e21f1abaaf88fa323ceacb6811e76e4c3a8
     lines: 13
@@ -514,7 +532,7 @@ files:
     sha256: f0fef899a4b0f93d362601949d093c3fc81e7f1365c4a410a1735608e105cace
     lines: 34
     kind: fixture
-    cited_by: ['notes/manual-testing/03-search.md:292', 'notes/manual-testing/04-mcp.md:288']
+    cited_by: ['notes/manual-testing/03-search.md:292', 'notes/manual-testing/04-mcp.md:292']
   notes/manual-testing/fixtures/sample-vault/notes/design/watchers.md:
     sha256: 7d393916e6a063cfc6c04ad57e4c714bf13147602d32fdeeaa844f9413018a48
     lines: 24
@@ -727,7 +745,7 @@ files:
     sha256: 4b312274c9ea2c06551d764103080b77e7bf4922ce17d008e5adacedd801c35d
     lines: 68
     kind: cited
-    cited_by: ['engineering/specs/mcp-streamable-http.md:248', 'notes/playbook/README.md:12', 'notes/playbook/orchestrator.md:66', 'notes/project-planning-workflow-notes.md:48', 'notes/proposals/README.md:10', 'notes/proposals/archive/backlog-hygiene-archival.md:3', 'notes/proposals/archive/intake-content-retrieval.md:213', 'notes/proposals/archive/intake-release-process-and-changelog.md:204', 'notes/proposals/archive/mcp-streamable-http.md:26', 'notes/proposals/archive/mcp-streamable-http.md:235', 'notes/proposals/archive/spec-generator-handoff.md:131', 'notes/roadmap/archive/roadmap-4.md:39', 'notes/roadmap/archive/step-12-workplan.md:175', 'notes/roadmap/archive/step-12-workplan.md:181', 'notes/roadmap/archive/step-12-workplan.md:254', 'notes/roadmap/archive/step-12-workplan.md:290', 'notes/roadmap/archive/step-12-workplan.md:480', 'notes/roadmap/archive/step-13-workplan.md:328', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:5']
+    cited_by: ['engineering/specs/mcp-streamable-http.md:249', 'notes/playbook/README.md:12', 'notes/playbook/orchestrator.md:66', 'notes/project-planning-workflow-notes.md:48', 'notes/proposals/README.md:10', 'notes/proposals/archive/backlog-hygiene-archival.md:3', 'notes/proposals/archive/intake-content-retrieval.md:213', 'notes/proposals/archive/intake-release-process-and-changelog.md:204', 'notes/proposals/archive/mcp-streamable-http.md:26', 'notes/proposals/archive/mcp-streamable-http.md:235', 'notes/proposals/archive/spec-generator-handoff.md:131', 'notes/roadmap/archive/roadmap-4.md:39', 'notes/roadmap/archive/step-12-workplan.md:175', 'notes/roadmap/archive/step-12-workplan.md:181', 'notes/roadmap/archive/step-12-workplan.md:254', 'notes/roadmap/archive/step-12-workplan.md:290', 'notes/roadmap/archive/step-12-workplan.md:480', 'notes/roadmap/archive/step-13-workplan.md:328', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:5']
     cited_more: 1
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
@@ -1006,7 +1024,7 @@ files:
     sha256: a2424275657cefb28a5fb43b0e63ad1c360b8ef887f0cee9e1113463bf6ea2c0
     lines: 958
     kind: cited
-    cited_by: ['CHANGELOG.md:146', 'engineering/decisions/0008-two-binary-daemon-plus-cli.md:103', 'engineering/decisions/0008-two-binary-daemon-plus-cli.md:104', 'engineering/decisions/0012-mcp-transport-stdio-v0.md:33', 'engineering/decisions/0012-mcp-transport-stdio-v0.md:48', 'engineering/reference/configuration.md:162', 'engineering/reference/configuration.md:163', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-2.md:71', 'notes/roadmap/archive/step-09-workplan.md:3', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
+    cited_by: ['CHANGELOG.md:146', 'engineering/decisions/0008-two-binary-daemon-plus-cli.md:103', 'engineering/decisions/0008-two-binary-daemon-plus-cli.md:104', 'engineering/decisions/0012-mcp-transport-stdio-v0.md:33', 'engineering/decisions/0012-mcp-transport-stdio-v0.md:48', 'engineering/reference/configuration.md:163', 'engineering/reference/configuration.md:164', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-2.md:71', 'notes/roadmap/archive/step-09-workplan.md:3', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/roadmap/archive/step-09-workplan.md:
@@ -1034,7 +1052,7 @@ files:
     sha256: 9e4a45e1dabcfb8b9803c2f0ecc7b67552ee54458a152da3630b2a08e5a22a07
     lines: 737
     kind: cited
-    cited_by: ['CHANGELOG.md:146', 'engineering/decisions/0013-mcp-transport-streamable-http.md:77', 'engineering/specs/mcp-streamable-http.md:249', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-4.md:76', 'notes/roadmap/archive/roadmap-4.md:175', 'notes/roadmap/archive/step-13-workplan.md:3', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
+    cited_by: ['CHANGELOG.md:146', 'engineering/decisions/0013-mcp-transport-streamable-http.md:77', 'engineering/specs/mcp-streamable-http.md:250', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-4.md:76', 'notes/roadmap/archive/roadmap-4.md:175', 'notes/roadmap/archive/step-13-workplan.md:3', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/roadmap/archive/step-13-workplan.md:

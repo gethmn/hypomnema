@@ -1,7 +1,7 @@
 # Vault Management Specification
 
-**Version**: 1.2.0
-**Date**: 2026-04-30
+**Version**: 1.3.1
+**Date**: 2026-12-18
 **Status**: Approved
 
 ---
@@ -343,7 +343,7 @@ The lifecycle operations plus the live event subscription are exposed as MCP too
 | `vault_rescan` | Write (gated) | Step 11 |
 | `vault_watch` | Read-only, long-lived | **deferred** — pending rmcp streaming support |
 
-**Gating**: a single config key `[mcp] enable_write_tools: bool` (default `true`) controls whether the write tools are advertised. When `false`, only the read-only tools are listed in the MCP `tools/list` response and `tools/call` against any write tool returns a structured `write_tools_disabled` error.
+**Gating**: a single config key `[mcp] enable_write_tools: bool` (default `true`) controls whether the write tools can be called. The write tools stay in the MCP `tools/list` response in both cases. When `false`, `tools/call` against any write tool returns a structured `write_tools_disabled` error.
 
 **Why single-flag over per-tool gating**:
 - All write tools mutate vault registry; they share the same trust posture. Per-tool gating fragments config without ergonomic gain.
@@ -801,3 +801,4 @@ Same operations as HTTP, registered as tools. Read-only tools always advertised;
 | 1.1.0 | 2026-04-28 | Step 12 workplan: small wording amendment to § MCP Tool Surface naming both stdio MCP and HTTP MCP transports as peers serving the same tool list. No behavioral change. |
 | 1.2.0 | 2026-04-30 | Added `watch` / `vault_watch` as a live-only event subscription and removed JSONL outbox semantics from the public v0 contract. |
 | 1.3.0 | 2026-04-30 | Task 16.6 rmcp verification: marked `vault_watch` as deferred in MCP tool surface table and overview; updated `watch` operation request description and overview sentence to note MCP deferral; confirmed HTTP/CLI watch is the v0 streaming surface. |
+| 1.3.1 | 2026-12-18 | § MCP Tool Surface: corrected the gating paragraph to match the code. Gated write tools stay in `tools/list`; only `tools/call` is refused. |

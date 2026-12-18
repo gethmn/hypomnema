@@ -7,7 +7,7 @@
 
 > **Status**: Schema pinned in step 1 — see [step-01 workplan § TOML config schema](../../notes/roadmap/archive/step-01-workplan.md#2-toml-config-schema). Format is TOML; default location is `~/.config/hypomnema/config.toml` (respects `XDG_CONFIG_HOME`). Vaults are runtime state managed via the control-plane API ([ADR-0010](../decisions/0010-vault-definitions-as-runtime-state.md)) — they are not declared in `config.toml`. The top-level `[vault]` block from v0.1.0 is **deprecated** as of 0.3.0 (round 3, step 9 — the per-vault internal refactor). The daemon continues to parse the block, logs a deprecation `WARN` on startups where the legacy migration could engage (i.e., the registry is empty), and translates it into a `vaults.sqlite` row on the first run that finds legacy v0 state. See [Legacy `[vault]` block migration](#legacy-vault-block-migration) below.
 
-> **Scope**: Every option on this page is daemon-side — it affects the behavior of `hmnd`. The CLI client (`hmn`) reads only the daemon URL (derived from `[http].bind`) to know where to send requests; override on the client with `--daemon-url` or `HYPOMNEMA_DAEMON_URL`. See [cli.md](./cli.md) and [ADR-0008](../decisions/0008-two-binary-daemon-plus-cli.md).
+> **Scope**: Every option on this page is daemon-side — it affects the behavior of `hmnd`. The CLI client (`hmn`) reads only the daemon URL (derived from `[http].bind`) to know where to send requests; override on the client with `--daemon-url`. See [cli.md](./cli.md) and [ADR-0008](../decisions/0008-two-binary-daemon-plus-cli.md).
 
 ---
 
@@ -26,10 +26,11 @@
 The file must exist: `hmnd` and `hmn` exit with code `3` when it is missing. An empty file is valid, and every option then takes its default.
 
 **Precedence** (highest to lowest):
-1. Command-line flags (`--config`, `--rescan`, etc.)
-2. Environment variables (`HYPOMNEMA_*`)
-3. Configuration file
-4. Built-in defaults
+1. Command-line flags (`--config`, `--daemon-url`, `-v`)
+2. Configuration file
+3. Built-in defaults
+
+No environment variable overrides a configuration option. `HYPOMNEMA_CONFIG` selects which file to read, and `RUST_LOG` replaces the log filter. See [cli.md § Environment Variables](./cli.md#environment-variables).
 
 ---
 
@@ -151,7 +152,7 @@ The migration is **idempotent and crash-safe**. Each rename is per-file atomic o
 |--------|------|----------|---------|-------------|
 | `bind` | string | no | `127.0.0.1:7777` | Socket address for the HTTP endpoint. Loopback-only by default; Hypomnema currently does not implement auth. The daemon binds the Axum router on this address; failure to bind is fatal at daemon startup. |
 
-> **Client note**: `hmn` derives its default daemon URL from this binding (e.g. `http://127.0.0.1:7777`). Override on the client with `--daemon-url` or `HYPOMNEMA_DAEMON_URL` — useful when the daemon runs on a different host or port than the local default.
+> **Client note**: `hmn` derives its default daemon URL from this binding (e.g. `http://127.0.0.1:7777`). Override on the client with `--daemon-url` — useful when the daemon runs on a different host or port than the local default.
 
 ---
 
@@ -161,7 +162,7 @@ The migration is **idempotent and crash-safe**. Each rename is per-file atomic o
 |--------|------|----------|---------|-------------|
 | `transport` | `"stdio"` \| `"socket"` | no | `"stdio"` | Forward-compat knob for the stdio-vs-socket MCP transport family. `transport = "stdio"` is served by the `hmn mcp` subcommand on the CLI binary. Streamable HTTP MCP is configured separately under `[mcp.http]` and lives on `hmnd` at `/mcp`. Setting `transport = "socket"` parses and validates but is **not bound today**; `hmnd` emits a `WARN`-level log at startup and continues running. The deferred socket transport will live in `hmnd` when it ships. See [step-08 workplan § Resolution D](../../notes/roadmap/archive/step-08-workplan.md#d-connection-lifecycle-stdio-process-per-connection-vs-socket-long-lived) for the deferral rationale and binary-placement reasoning, and [ADR-0012](../decisions/0012-mcp-transport-stdio-v0.md) for the formal record. |
 | `socket` | path | if `transport = "socket"` | `~/.local/share/hypomnema/mcp.sock` | Unix socket path. **Parsed and validated but not bound today** — see `transport` above. When the socket transport ships, the file will be created with mode `0600` (owner-only) per the deferred forward-compat decision in [step-08 workplan § Resolution E](../../notes/roadmap/archive/step-08-workplan.md#e-authentication-on-the-socket-transport). |
-| `enable_write_tools` | bool | no | `true` | Single-flag gate for **all seven** vault write tools (`vault_create`, `vault_pause`, `vault_resume`, `vault_reset`, `vault_rename`, `vault_rescan`, `vault_terminate`). When `true` (the default), the MCP surface advertises the three search tools, the read-only vault tools (`vault_list`, `vault_status`), and the seven write tools. When `false`, the read-only tools remain advertised and `tools/call` against any write tool returns a structured `write_tools_disabled` error envelope (the tool stays in the `tools/list` response — gating happens at call time, per [`engineering/specs/vault-management.md` § MCP Tool Surface](../specs/vault-management.md#mcp-tool-surface)). The seven write tools share a single trust posture; per-tool gating is a future/backlog candidate if a use-case surfaces. A `vault_watch` read-only streaming tool is deferred pending rmcp streaming design/support; when it ships it will not be gated by this flag. |
+| `enable_write_tools` | bool | no | `true` | Single-flag gate for **all seven** vault write tools (`vault_create`, `vault_pause`, `vault_resume`, `vault_reset`, `vault_rename`, `vault_rescan`, `vault_terminate`). When `true` (the default), the MCP surface advertises the three search tools, `content_get`, `debug_chunks`, the read-only vault tools (`vault_list`, `vault_status`), and the seven write tools. When `false`, the read-only tools remain advertised and `tools/call` against any write tool returns a structured `write_tools_disabled` error envelope (the tool stays in the `tools/list` response — gating happens at call time, per [`engineering/specs/vault-management.md` § MCP Tool Surface](../specs/vault-management.md#mcp-tool-surface)). The seven write tools share a single trust posture; per-tool gating is a future/backlog candidate if a use-case surfaces. A `vault_watch` read-only streaming tool is deferred pending rmcp streaming design/support; when it ships it will not be gated by this flag. |
 
 > **MCP via the CLI**: the stdio MCP entry point is `hmn mcp` — see [`cli.md` § `hmn mcp`](./cli.md#mcp) and [ADR-0008 § Amendments](../decisions/0008-two-binary-daemon-plus-cli.md#amendments) for the binary-placement reasoning. Agent hosts (e.g. Claude Code) can configure `hmn` as the MCP command; `hmn mcp` translates MCP tool calls into HTTP requests against the running `hmnd`.
 
@@ -257,7 +258,7 @@ Layout under `data_dir`:
   logs/
 ```
 
-The per-vault `index.sqlite` is created when the vault is created (`hmn vault create …`) and removed when the vault is terminated (`hmn vault terminate …`). Live change notifications are exposed through `hmn vault watch`, HTTP streaming, and MCP; see [the change-events spec](../specs/change-events.md). The vault-id-to-path mapping is read from the registry; clients that don't know IDs in advance use `hmn vault list` or `GET /vaults`.
+The per-vault `index.sqlite` is created when the vault is created (`hmn vault create …`) and removed when the vault is terminated (`hmn vault terminate …`). Live change notifications are exposed through `hmn vault watch` and HTTP streaming (MCP `vault_watch` is deferred); see [the change-events spec](../specs/change-events.md). The vault-id-to-path mapping is read from the registry; clients that don't know IDs in advance use `hmn vault list` or `GET /vaults`.
 
 ---
 
@@ -271,20 +272,7 @@ The per-vault `index.sqlite` is created when the vault is created (`hmn vault cr
 
 Levels: `trace`, `debug`, `info`, `warn`, `error`.
 
----
-
-## Environment Variable Mapping
-
-| Config Path | Environment Variable |
-|-------------|---------------------|
-| `default_vault_name` | `HYPOMNEMA_DEFAULT_VAULT_NAME` |
-| `http.bind` | `HYPOMNEMA_HTTP_BIND` |
-| `embedding.endpoint` | `HYPOMNEMA_EMBEDDING_ENDPOINT` |
-| `embedding.api_key` | `HYPOMNEMA_EMBEDDING_API_KEY` |
-| `storage.data_dir` | `HYPOMNEMA_DATA_DIR` |
-| `logging.level` | `HYPOMNEMA_LOG_LEVEL` |
-
-(Exact mapping syntax TBD — flag-style `HYPOMNEMA__EMBEDDING__ENDPOINT` double-underscore convention is also plausible.)
+When `RUST_LOG` is set, its value replaces the whole filter: these three options and the `-v` flag are then ignored. Set `HYPOMNEMA_LOG_FORMAT=json` to write one JSON object per log line.
 
 ---
 

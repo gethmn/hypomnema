@@ -460,7 +460,7 @@ Steps (adapt to whatever client you have):
 1. In the client's MCP server config, add a Streamable-HTTP entry
    pointing at `http://127.0.0.1:7777/mcp`.
 2. Restart or hot-reload the client's MCP connection.
-3. From the client's tool listing, expect the same 12 tools as
+3. From the client's tool listing, expect the same 14 tools as
    [`04-mcp.md`](./04-mcp.md) §3.B; spot-check `serverInfo.name ==
    "hypomnema"` if the client surfaces it.
 4. Invoke `search_filesystem` with `{"glob":"**/*.md"}`; expect 17
@@ -488,7 +488,7 @@ healthy:
   `mcp.http.enabled = true` (the default).
 - `initialize` returns `serverInfo.name == "hypomnema"` and
   `protocolVersion == "2025-06-18"`.
-- `tools/list` returns the same 12 tools as the stdio transport;
+- `tools/list` returns the same 14 tools as the stdio transport;
   diffing both produces zero output.
 - `tools/call` for each tool round-trips with the same wire shape as
   the equivalent `/search/...` or `/vaults/...` HTTP request; the
@@ -502,7 +502,7 @@ healthy:
   `/search/*` continues to serve normally.
 - `mcp.http.path != "/mcp"` rejects daemon startup with the
   documented error message.
-- (Optional) An MCP-HTTP-capable client lists the 12 tools and
+- (Optional) An MCP-HTTP-capable client lists the 14 tools and
   round-trips at least one search and one vault op.
 
 You're done with the runbook. The full smoke matrix run by the
