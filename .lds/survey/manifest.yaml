@@ -1,32 +1,32 @@
 version: 1
-head: db6683e
+head: cf92a3b
 dirty: true
 files:
   .claude/skills/filesystem-watching/SKILL.md:
     sha256: db6ad25a46acbd58c9c977995bc598f297e305fd338ed4e637c1aa4663b75c5b
     lines: 130
     kind: tool-state
-    cited_by: ['AGENTS.md:41', 'README.md:18', 'engineering/implementation/appendices/tech-stack/pitfalls.md:25', 'engineering/implementation/appendices/tech-stack/pitfalls.md:35', 'engineering/implementation/appendices/tech-stack/pitfalls.md:45', 'notes/lds-evaluation.md:77', 'notes/project-planning-workflow-notes.md:324', 'notes/proposals/archive/spec-generator-handoff.md:171', 'notes/roadmap/archive/roadmap-1.md:62', 'notes/roadmap/archive/step-03-workplan.md:210', 'notes/roadmap/archive/step-16-workplan.md:58', 'src/watcher/mod.rs:11']
+    cited_by: ['AGENTS.md:41', 'README.md:38', 'engineering/implementation/appendices/tech-stack/pitfalls.md:25', 'engineering/implementation/appendices/tech-stack/pitfalls.md:35', 'engineering/implementation/appendices/tech-stack/pitfalls.md:45', 'notes/lds-evaluation.md:77', 'notes/project-planning-workflow-notes.md:324', 'notes/proposals/archive/spec-generator-handoff.md:171', 'notes/roadmap/archive/roadmap-1.md:62', 'notes/roadmap/archive/step-03-workplan.md:210', 'notes/roadmap/archive/step-16-workplan.md:58', 'src/watcher/mod.rs:11']
   .claude/skills/markdown-chunking/SKILL.md:
     sha256: 959fcad676373ee97fc60d5ebd32d4449c29dbe56725d57a474228d699088bd1
     lines: 89
     kind: tool-state
-    cited_by: ['AGENTS.md:113', 'README.md:18', 'engineering/implementation/appendices/tech-stack/pitfalls.md:85', 'notes/lds-evaluation.md:77', 'notes/proposals/archive/spec-generator-handoff.md:171', 'notes/roadmap/archive/step-06-workplan.md:387']
+    cited_by: ['AGENTS.md:113', 'README.md:38', 'engineering/implementation/appendices/tech-stack/pitfalls.md:85', 'notes/lds-evaluation.md:77', 'notes/proposals/archive/spec-generator-handoff.md:171', 'notes/roadmap/archive/step-06-workplan.md:387']
   .claude/skills/rusqlite-in-async/SKILL.md:
     sha256: 1fd4de4cc6007bdf353f095ea2b5eb317c1322322a84520f3083a488473ef76c
     lines: 84
     kind: tool-state
-    cited_by: ['AGENTS.md:35', 'README.md:18', 'engineering/implementation/appendices/tech-stack/pitfalls.md:15', 'notes/lds-evaluation.md:77', 'notes/project-planning-workflow-notes.md:324', 'notes/proposals/archive/content-retrieval.md:291', 'notes/proposals/archive/search-result-payload-budget.md:240', 'notes/proposals/archive/spec-generator-handoff.md:171', 'notes/roadmap/archive/roadmap-1.md:44', 'notes/roadmap/archive/step-02-workplan.md:232', 'notes/roadmap/archive/step-03-workplan.md:264', 'notes/roadmap/archive/step-04-workplan.md:269', 'notes/roadmap/archive/step-05-workplan.md:541', 'notes/roadmap/archive/step-06-workplan.md:389', 'notes/roadmap/archive/step-07-workplan.md:480', 'notes/roadmap/archive/step-08-workplan.md:842', 'notes/roadmap/archive/step-16-workplan.md:59', 'notes/roadmap/archive/step-18-workplan.md:15', 'src/watcher/mod.rs:182']
+    cited_by: ['AGENTS.md:35', 'README.md:38', 'engineering/implementation/appendices/tech-stack/pitfalls.md:15', 'notes/lds-evaluation.md:77', 'notes/project-planning-workflow-notes.md:324', 'notes/proposals/archive/content-retrieval.md:291', 'notes/proposals/archive/search-result-payload-budget.md:240', 'notes/proposals/archive/spec-generator-handoff.md:171', 'notes/roadmap/archive/roadmap-1.md:44', 'notes/roadmap/archive/step-02-workplan.md:232', 'notes/roadmap/archive/step-03-workplan.md:264', 'notes/roadmap/archive/step-04-workplan.md:269', 'notes/roadmap/archive/step-05-workplan.md:541', 'notes/roadmap/archive/step-06-workplan.md:389', 'notes/roadmap/archive/step-07-workplan.md:480', 'notes/roadmap/archive/step-08-workplan.md:842', 'notes/roadmap/archive/step-16-workplan.md:59', 'notes/roadmap/archive/step-18-workplan.md:15', 'src/watcher/mod.rs:182']
   .claude/skills/sqlite-vec-extension/SKILL.md:
     sha256: 3a16717532b896a3925e8c4de977e534ea65dca0abe26eb6a5d8c75c81a81810
     lines: 118
     kind: tool-state
-    cited_by: ['AGENTS.md:111', 'README.md:18', 'engineering/implementation/appendices/tech-stack/pitfalls.md:65', 'engineering/implementation/appendices/tech-stack/pitfalls.md:75', 'engineering/implementation/appendices/tech-stack/pitfalls.md:105', 'notes/lds-evaluation.md:77', 'notes/proposals/archive/spec-generator-handoff.md:171', 'notes/roadmap/archive/step-06-workplan.md:388', 'notes/roadmap/archive/step-06-workplan.md:439', 'notes/roadmap/archive/step-07-workplan.md:136', 'src/store/chunks.rs:10']
+    cited_by: ['AGENTS.md:111', 'README.md:38', 'engineering/implementation/appendices/tech-stack/pitfalls.md:65', 'engineering/implementation/appendices/tech-stack/pitfalls.md:75', 'engineering/implementation/appendices/tech-stack/pitfalls.md:105', 'notes/lds-evaluation.md:77', 'notes/proposals/archive/spec-generator-handoff.md:171', 'notes/roadmap/archive/step-06-workplan.md:388', 'notes/roadmap/archive/step-06-workplan.md:439', 'notes/roadmap/archive/step-07-workplan.md:136', 'src/store/chunks.rs:10']
   AGENTS.md:
-    sha256: 9946ffae9b5d46938e759cc54bbccf90a00a33d7c5cde9bb9e2db6cf21a6df56
-    lines: 121
+    sha256: 1240f7858d15fafd7bdbaccbd4c08314d656df28233e33a4f616c7581edc30cd
+    lines: 122
     kind: cited
-    cited_by: ['CHANGELOG.md:324', 'CLAUDE.md:3', 'CLAUDE.md:5', 'README.md:16', 'engineering/implementation/appendices/tech-stack/pitfalls.md:114', 'notes/amp-code-review.md:5', 'notes/proposals/archive/intake-content-retrieval.md:175', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:100', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:131', 'notes/roadmap/archive/roadmap-10.md:24', 'notes/roadmap/archive/roadmap-11.md:26', 'notes/roadmap/archive/roadmap-11.md:30', 'notes/roadmap/archive/step-01-workplan.md:353', 'notes/roadmap/archive/step-13-workplan.md:353', 'notes/roadmap/archive/step-13-workplan.md:480', 'notes/roadmap/archive/step-21-workplan.md:116', 'notes/roadmap/archive/step-22-workplan.md:63', 'src/lib.rs:4']
+    cited_by: ['CHANGELOG.md:324', 'CLAUDE.md:3', 'CLAUDE.md:5', 'README.md:35', 'engineering/implementation/appendices/tech-stack/pitfalls.md:114', 'notes/amp-code-review.md:5', 'notes/proposals/archive/intake-content-retrieval.md:175', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:100', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:131', 'notes/roadmap/archive/roadmap-10.md:24', 'notes/roadmap/archive/roadmap-11.md:26', 'notes/roadmap/archive/roadmap-11.md:30', 'notes/roadmap/archive/step-01-workplan.md:353', 'notes/roadmap/archive/step-13-workplan.md:353', 'notes/roadmap/archive/step-13-workplan.md:480', 'notes/roadmap/archive/step-21-workplan.md:116', 'notes/roadmap/archive/step-22-workplan.md:63', 'src/lib.rs:4']
     disposition: stay
     note: path fixed by the agent harness
   CHANGELOG.md:
@@ -45,48 +45,21 @@ files:
     disposition: stay
     note: path fixed by the agent harness
   README.md:
-    sha256: 65c8f0eb7e95ca120f2e6fb7dba40902acb9e560cabdfa269f548ce4f7926486
-    lines: 26
+    sha256: 9bdcee02b181bb0fc98923442e252b93e4bed51820f135b07b01470b1f066d50
+    lines: 46
     kind: cited
     cited_by: ['notes/playbook/runtimes/solo.md:8', 'notes/roadmap/archive/step-12-workplan.md:540', 'notes/roadmap/archive/step-12-workplan.md:563', 'notes/roadmap/archive/step-12-workplan.md:577', 'notes/roadmap/archive/step-12-workplan.md:674', 'notes/roadmap/archive/step-22-workplan.md:329', 'notes/roadmap/archive/step-22-workplan.md:379', 'src/hypomnema.egg-info/SOURCES.txt:1']
     disposition: stay
     note: root README
-  docs-original/DOCUMENTATION-GUIDE.md:
-    sha256: 30deab1f7bf3f24ee6fb149ede8319d4792c7180148240304acc4b7513d6f5bb
-    lines: 342
-    kind: cited
-    cited_by: ['notes/lds-evaluation.md:7']
-    disposition: shape
-    note: old LDS install guide; .lds/config.yaml and the lds skill replace the generic text
-  docs-original/hypomnema-handoff.md:
-    sha256: ace1cfd5297f0f00a93df43c047de109fdc3937b5fb77279972ff3e4b05e07d3
-    lines: 199
-    kind: cited
-    cited_by: ['AGENTS.md:121', 'README.md:17', 'notes/backlog.md:74', 'notes/roadmap/archive/step-08-workplan.md:752', 'notes/roadmap/archive/step-22-workplan.md:331', 'src/lib.rs:4']
-    disposition: shape
-    note: historical handoff; src/lib.rs cites it by name, so shape, not move-other
-  docs-original/maintenance/explore.md:
-    sha256: 484e1e16b7f4b9f48801be5e16d2cf94e0e90bf637cea416a326f04339df4088
-    lines: 430
-    kind: cited
-    cited_by: ['notes/project-planning-workflow-notes.md:112']
-    disposition: move-other
-    track: engineering
-    note: generic old-LDS canon-negotiation workflow; no lasting project fact
-  docs-original/releasing-changelog.md:
-    sha256: b06877df3eb9ee42684c963a9fadd9c728e0185beea7555a3292125cc9aa3ab3
-    lines: 48
-    kind: doc
-    disposition: shape
-    note: release facts; merge into implementation/release-process.md
   docs/README.md:
     sha256: 37180b48e226162797611248df48485cc5b90a6dcb819282ac459d679d4685ec
     lines: 40
     kind: lds-page
   engineering/README.md:
-    sha256: c7005bbe2cd69aa074caa3c78267bfa533b89037c3079a88e631e1f130e7caa9
-    lines: 30
+    sha256: 05bff2454e19c0ffcaf30dbdd8eef0040b58e867e1e7d17efd8c54648c7539f8
+    lines: 31
     kind: lds-page
+    cited_by: ['AGENTS.md:121']
   engineering/architecture/README.md:
     sha256: da36286bcbd363c0d6bc04c48aca5f5eeb58db6a0442a5f08605b7b6395b490d
     lines: 10
@@ -94,7 +67,7 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/architecture/overview.md:
-    sha256: 7a26ef0ef065f8dfac481df15308ca4fba5dd9395ab1ded68a73d7977e4efd81
+    sha256: afc49fdab158a9199569fe6ed98c2b0537be313c2917c7ce301f38eeee873d74
     lines: 318
     kind: lds-page
     cited_by: ['notes/project-planning-workflow-notes.md:441', 'notes/project-planning-workflow-notes.md:498', 'notes/project-planning-workflow-notes.md:553', 'notes/project-planning-workflow-notes.md:694', 'notes/project-planning-workflow-notes.md:811', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:28', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:74', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:118', 'notes/proposals/archive/spec-generator-handoff.md:92', 'notes/proposals/archive/static-sqlite-vec-bundling-stories.md:53', 'notes/roadmap/archive/roadmap-11.md:61', 'notes/roadmap/archive/roadmap-4.md:27', 'notes/roadmap/archive/roadmap-4.md:124', 'notes/roadmap/archive/roadmap-5.md:73', 'notes/roadmap/archive/roadmap-6.md:22', 'notes/roadmap/archive/step-03-workplan.md:394', 'notes/roadmap/archive/step-04-workplan.md:570', 'notes/roadmap/archive/step-04-workplan.md:661', 'notes/roadmap/archive/step-05-workplan.md:1347', 'notes/roadmap/archive/step-05-workplan.md:1480']
@@ -102,8 +75,8 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/decisions/0001-adopt-layered-documentation-system.md:
-    sha256: a212d95b60f732d29e0a19ed681253f61527ec884b2b1d6b7df4b571c7ac6598
-    lines: 63
+    sha256: 3dbbcd1a46f21f937547893b91ed55f7d05a0212e8ea5b28c118fa423c2a0dd1
+    lines: 71
     kind: lds-page
     cited_by: ['notes/roadmap/archive/step-08-workplan.md:845']
     disposition: stay
@@ -143,14 +116,14 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/decisions/0007-sqlite-vec-over-alternatives.md:
-    sha256: b2a874620cbc92db5fd938639fa56f056eef6ea16edb5335f5e4956db12518f5
+    sha256: 21af4fbb5e061dfd04c0d2c2d4ab831eee951ac7f399e979f40496a3d7abe641
     lines: 84
     kind: lds-page
     cited_by: ['notes/roadmap/archive/step-06-workplan.md:90', 'notes/roadmap/archive/step-06-workplan.md:394', 'notes/roadmap/archive/step-07-workplan.md:136', 'notes/roadmap/archive/step-07-workplan.md:412', 'notes/roadmap/archive/step-07-workplan.md:469', 'notes/roadmap/archive/step-07-workplan.md:486', 'notes/roadmap/archive/step-22-workplan.md:307']
     disposition: stay
     note: already in a layer folder
   engineering/decisions/0008-two-binary-daemon-plus-cli.md:
-    sha256: 8846f58f8f5c12e73e2cc385615886f724cc5846cc7960dc37b318f2f50a5e33
+    sha256: dd316532a5aacc46d1b016ac13ce3b72d5277c31cb3d8b4423cb372b371c8253
     lines: 113
     kind: lds-page
     cited_by: ['AGENTS.md:12', 'notes/roadmap/archive/step-08-workplan.md:669', 'notes/roadmap/archive/step-08-workplan.md:828', 'notes/roadmap/archive/step-08-workplan.md:848', 'notes/roadmap/archive/step-12-workplan.md:292', 'notes/roadmap/archive/step-22-workplan.md:325']
@@ -178,7 +151,7 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/decisions/0012-mcp-transport-stdio-v0.md:
-    sha256: 39ef8e2cc863f0f5d0d983d5ff9a746a6464469c6c413388409f6a7c46117cfd
+    sha256: 5f4f5511676a70104985a7976e57e308036553b130dafb174924cf480571a1e1
     lines: 89
     kind: lds-page
     cited_by: ['notes/project-planning-workflow-notes.md:553', 'notes/roadmap/archive/step-12-workplan.md:292', 'notes/roadmap/archive/step-16-workplan.md:54']
@@ -198,9 +171,10 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/implementation/README.md:
-    sha256: bb6044fc25894398d1384998ccb77a6c91448bf10c655ab79023e1b7574e86c4
-    lines: 9
+    sha256: dbd6700c988b6e942fed1a75596576c220d1f629cda8140d4e12b81309188f19
+    lines: 11
     kind: lds-page
+    changed: true
     disposition: stay
     note: already in a layer folder
   engineering/implementation/appendices/tech-stack/pitfalls.md:
@@ -210,6 +184,14 @@ files:
     cited_by: ['AGENTS.md:117', 'notes/roadmap/archive/step-04-workplan.md:695', 'notes/roadmap/archive/step-05-workplan.md:1532']
     disposition: stay
     note: already in a layer folder
+  engineering/implementation/planning-notes.md:
+    sha256: 432d7494b3e855e17e9c196eeec24f15a6dbf436549014a3fd467184314910d9
+    lines: 11
+    kind: lds-page
+  engineering/implementation/release-process.md:
+    sha256: 203e6d05893034b8d5ad3307457147cd4d2ad3dd9bbe471be99809465967c07e
+    lines: 83
+    kind: lds-page
   engineering/implementation/tech-stack.md:
     sha256: c88e423d666a916ae31e3b30ddf4af3307d04eb3d682a78f1daef5ceb5d90146
     lines: 281
@@ -217,6 +199,24 @@ files:
     cited_by: ['AGENTS.md:45', 'AGENTS.md:49', 'AGENTS.md:100', 'notes/lds-evaluation.md:17', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:74', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:118', 'notes/proposals/archive/spec-generator-handoff.md:93', 'notes/proposals/archive/static-sqlite-vec-bundling-stories.md:54', 'notes/roadmap/archive/roadmap-1.md:3', 'notes/roadmap/archive/roadmap-11.md:61', 'notes/roadmap/archive/roadmap-2.md:3', 'notes/roadmap/archive/step-06-workplan.md:405', 'notes/roadmap/archive/step-07-workplan.md:498', 'notes/roadmap/archive/step-08-workplan.md:863', 'notes/roadmap/archive/step-13-workplan.md:242', 'notes/roadmap/archive/step-13-workplan.md:296', 'notes/roadmap/archive/step-13-workplan.md:306', 'notes/roadmap/archive/step-13-workplan.md:323', 'notes/roadmap/archive/step-22-workplan.md:317']
     disposition: stay
     note: already in a layer folder
+  engineering/other/README.md:
+    sha256: 17446a3f1e347e7e1016a27b4c1cfb005ae78c144e4af374ddbf2c5374d2fcb6
+    lines: 9
+    kind: lds-page
+  engineering/other/documentation-tooling.md:
+    sha256: ca5374bb45bb0ff80b6572130a627674da9e4358959a6bd062dd458a8adfa0ff
+    lines: 13
+    kind: lds-page
+  engineering/other/explore.md:
+    sha256: 755a62da73bd388817c9e9f49a97c70d38885b4c80a13b79383ca9e713eac8e9
+    lines: 430
+    kind: lds-page
+    cited_by: ['notes/project-planning-workflow-notes.md:112']
+  engineering/other/project-history.md:
+    sha256: 0966f9bcf8b274f831bb4fe8b6413c71ceb52e9c3cfe091f43dc984c8c0b83a2
+    lines: 33
+    kind: lds-page
+    cited_by: ['AGENTS.md:122']
   engineering/product/README.md:
     sha256: 111f3f50e7d683f95d29d46778e9b05aeeba850d07d640000d4a7a3a8e099933
     lines: 9
@@ -224,10 +224,10 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/product/vision.md:
-    sha256: 67e10b9a77b2f2a0d1b38873127f89e053d08ec6c3fc1b89cc2fc3cd7c36af33
+    sha256: 892a2253e4aa72ace39bc3a6fb7545d12f4fd61e480f1d622dddffcc81eb9200
     lines: 175
     kind: lds-page
-    cited_by: ['AGENTS.md:10', 'README.md:21', 'notes/backlog.md:80', 'notes/lds-evaluation.md:55', 'notes/project-planning-workflow-notes.md:108', 'notes/proposals/archive/spec-generator-handoff.md:89', 'notes/roadmap/archive/roadmap-2.md:150']
+    cited_by: ['AGENTS.md:10', 'README.md:41', 'notes/backlog.md:80', 'notes/lds-evaluation.md:55', 'notes/project-planning-workflow-notes.md:108', 'notes/proposals/archive/spec-generator-handoff.md:89', 'notes/roadmap/archive/roadmap-2.md:150', 'src/lib.rs:4']
     disposition: stay
     note: already in a layer folder
   engineering/reference/README.md:
@@ -237,19 +237,19 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/reference/cli.md:
-    sha256: da37419599ffb0b13ae91aaa61186fc01d98f93c40979c65dc70bb45bd4576ce
+    sha256: 2c580b86c2a4847ef0998d474c440ec3afe16ae0b90f345bbdae7cd667bc6baa
     lines: 413
     kind: lds-page
-    cited_by: ['notes/manual-testing/README.md:79', 'notes/project-planning-workflow-notes.md:214', 'notes/project-planning-workflow-notes.md:441', 'notes/project-planning-workflow-notes.md:498', 'notes/project-planning-workflow-notes.md:803', 'notes/proposals/archive/semantic-search-document-results.md:443', 'notes/proposals/hyde-semantic-search.md:71', 'notes/proposals/intake-hyde-semantic-search.md:119', 'notes/proposals/intake-hyde-semantic-search.md:276', 'notes/roadmap/archive/roadmap-14.md:48', 'notes/roadmap/archive/roadmap-14.md:86', 'notes/roadmap/archive/step-01-workplan.md:362', 'notes/roadmap/archive/step-01-workplan.md:419', 'notes/roadmap/archive/step-02-workplan.md:364', 'notes/roadmap/archive/step-02-workplan.md:427', 'notes/roadmap/archive/step-03-workplan.md:381', 'notes/roadmap/archive/step-03-workplan.md:462', 'notes/roadmap/archive/step-04-workplan.md:577', 'notes/roadmap/archive/step-04-workplan.md:662', 'notes/roadmap/archive/step-05-workplan.md:1356']
-    cited_more: 26
+    cited_by: ['README.md:29', 'notes/manual-testing/README.md:79', 'notes/project-planning-workflow-notes.md:214', 'notes/project-planning-workflow-notes.md:441', 'notes/project-planning-workflow-notes.md:498', 'notes/project-planning-workflow-notes.md:803', 'notes/proposals/archive/semantic-search-document-results.md:443', 'notes/proposals/hyde-semantic-search.md:71', 'notes/proposals/intake-hyde-semantic-search.md:119', 'notes/proposals/intake-hyde-semantic-search.md:276', 'notes/roadmap/archive/roadmap-14.md:48', 'notes/roadmap/archive/roadmap-14.md:86', 'notes/roadmap/archive/step-01-workplan.md:362', 'notes/roadmap/archive/step-01-workplan.md:419', 'notes/roadmap/archive/step-02-workplan.md:364', 'notes/roadmap/archive/step-02-workplan.md:427', 'notes/roadmap/archive/step-03-workplan.md:381', 'notes/roadmap/archive/step-03-workplan.md:462', 'notes/roadmap/archive/step-04-workplan.md:577', 'notes/roadmap/archive/step-04-workplan.md:662']
+    cited_more: 27
     disposition: stay
     note: already in a layer folder
   engineering/reference/configuration.md:
-    sha256: c243d8715bd092af89c15ae794dfbe87cbac410a7ea18cb5a4e3780079a46840
+    sha256: 700a7d0c616f4681df6efe74947e6bcbdb9908ffec2fbb33dedaeefcbbe266c9
     lines: 309
     kind: lds-page
-    cited_by: ['notes/manual-testing/00-setup.md:120', 'notes/manual-testing/README.md:78', 'notes/project-planning-workflow-notes.md:214', 'notes/project-planning-workflow-notes.md:291', 'notes/project-planning-workflow-notes.md:441', 'notes/project-planning-workflow-notes.md:481', 'notes/project-planning-workflow-notes.md:539', 'notes/project-planning-workflow-notes.md:615', 'notes/project-planning-workflow-notes.md:696', 'notes/proposals/archive/intake-semantic-search-document-results.md:9', 'notes/proposals/archive/intake-semantic-search-document-results.md:24', 'notes/proposals/archive/intake-semantic-search-document-results.md:89', 'notes/proposals/archive/intake-semantic-search-document-results.md:113', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:27', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:74', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:118', 'notes/proposals/archive/semantic-search-document-results.md:442', 'notes/proposals/archive/static-sqlite-vec-bundling-stories.md:52', 'notes/proposals/hyde-semantic-search.md:71', 'notes/proposals/intake-hyde-semantic-search.md:119']
-    cited_more: 60
+    cited_by: ['README.md:30', 'notes/manual-testing/00-setup.md:120', 'notes/manual-testing/README.md:78', 'notes/project-planning-workflow-notes.md:214', 'notes/project-planning-workflow-notes.md:291', 'notes/project-planning-workflow-notes.md:441', 'notes/project-planning-workflow-notes.md:481', 'notes/project-planning-workflow-notes.md:539', 'notes/project-planning-workflow-notes.md:615', 'notes/project-planning-workflow-notes.md:696', 'notes/proposals/archive/intake-semantic-search-document-results.md:9', 'notes/proposals/archive/intake-semantic-search-document-results.md:24', 'notes/proposals/archive/intake-semantic-search-document-results.md:89', 'notes/proposals/archive/intake-semantic-search-document-results.md:113', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:27', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:74', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:118', 'notes/proposals/archive/semantic-search-document-results.md:442', 'notes/proposals/archive/static-sqlite-vec-bundling-stories.md:52', 'notes/proposals/hyde-semantic-search.md:71']
+    cited_more: 61
     disposition: stay
     note: already in a layer folder
   engineering/specs/README.md:
@@ -282,7 +282,7 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/specs/content-search.md:
-    sha256: 5d7b4be65304aa122cb31f76dfe8050a8fde082e9b52a8a169635dbd2f151688
+    sha256: 3f162e4e32e4275211c73465254d3459aeefc015b2dab9bb7303cf45c339d0ba
     lines: 173
     kind: lds-page
     cited_by: ['notes/proposals/archive/fts5-bm25-content-search.md:13', 'notes/proposals/archive/intake-content-retrieval.md:24', 'notes/proposals/archive/intake-content-retrieval.md:198', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:23', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:88', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:103', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:167', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:195', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:200', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:205', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:216', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:230', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:272', 'notes/proposals/archive/intake-search-result-payload-budget.md:23', 'notes/roadmap/archive/roadmap-2.md:114', 'notes/roadmap/archive/roadmap-3.md:22', 'notes/roadmap/archive/roadmap-9.md:96', 'notes/roadmap/archive/step-05-workplan.md:354', 'notes/roadmap/archive/step-05-workplan.md:396', 'notes/roadmap/archive/step-05-workplan.md:1312']
@@ -290,7 +290,7 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/specs/filesystem-search.md:
-    sha256: 1ddcdc2c0fffecb7d4f79e887a3b7aa41fac5cac9513fb12a3487d4eb1ffc47a
+    sha256: 8d0cd73cddb6c150ca141fcbf9a8bc1b9ee1b2de9388fbc77c112ee1cc802931
     lines: 170
     kind: lds-page
     cited_by: ['notes/proposals/archive/intake-content-retrieval.md:26', 'notes/proposals/archive/intake-search-result-payload-budget.md:24', 'notes/roadmap/archive/roadmap-2.md:113', 'notes/roadmap/archive/roadmap-3.md:21', 'notes/roadmap/archive/step-02-workplan.md:369', 'notes/roadmap/archive/step-02-workplan.md:428', 'notes/roadmap/archive/step-05-workplan.md:1300', 'notes/roadmap/archive/step-05-workplan.md:1476', 'notes/roadmap/archive/step-08-workplan.md:99', 'notes/roadmap/archive/step-08-workplan.md:354', 'notes/roadmap/archive/step-08-workplan.md:716', 'notes/roadmap/archive/step-08-workplan.md:852', 'notes/roadmap/archive/step-09-workplan.md:201', 'notes/roadmap/archive/step-09-workplan.md:396', 'notes/roadmap/archive/step-10-workplan.md:305', 'notes/roadmap/archive/step-10-workplan.md:329', 'notes/roadmap/archive/step-10-workplan.md:677', 'src/mcp/server.rs:34']
@@ -312,7 +312,7 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/specs/semantic-search.md:
-    sha256: 4922b4a76d187b0f6ad2c4fa7124b9e067268a498c6239751bc089ba54dac658
+    sha256: 7ae4f7b980e09b82a7df57c82cfc070dca0613acd713e2f4d35ed4fe2d7e84a4
     lines: 424
     kind: lds-page
     cited_by: ['notes/project-planning-workflow-notes.md:441', 'notes/project-planning-workflow-notes.md:498', 'notes/proposals/archive/intake-content-retrieval.md:25', 'notes/proposals/archive/intake-search-result-payload-budget.md:22', 'notes/proposals/archive/intake-search-result-payload-budget.md:67', 'notes/proposals/archive/intake-search-result-payload-budget.md:77', 'notes/proposals/archive/intake-search-result-payload-budget.md:154', 'notes/proposals/archive/intake-semantic-search-document-results.md:8', 'notes/proposals/archive/intake-semantic-search-document-results.md:23', 'notes/proposals/archive/intake-semantic-search-document-results.md:87', 'notes/proposals/archive/intake-semantic-search-document-results.md:88', 'notes/proposals/archive/intake-semantic-search-document-results.md:111', 'notes/proposals/archive/intake-semantic-search-document-results.md:112', 'notes/proposals/archive/search-result-payload-budget.md:122', 'notes/proposals/archive/search-result-payload-budget.md:201', 'notes/proposals/archive/search-result-payload-budget.md:224', 'notes/proposals/archive/semantic-search-document-results.md:40', 'notes/proposals/archive/semantic-search-document-results.md:440', 'notes/proposals/async-bootstrap-indexing.md:41', 'notes/proposals/async-bootstrap-indexing.md:58']
@@ -320,14 +320,14 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/specs/vault-ignores.md:
-    sha256: 5d6f9b24a53b4402aaed680d68d3f9be021d026c63a47c54ce731b1080c569e9
+    sha256: e9dd403898e598016e64a6b9e5da0e4c898920ae6e6c352fc2d32bed82519169
     lines: 247
     kind: lds-page
     cited_by: ['notes/project-planning-workflow-notes.md:1343', 'notes/project-planning-workflow-notes.md:1349', 'notes/roadmap/archive/roadmap-10.md:77', 'notes/roadmap/archive/roadmap-10.md:87', 'notes/roadmap/archive/step-21-workplan.md:118', 'notes/roadmap/archive/step-21-workplan.md:138', 'notes/roadmap/archive/step-21-workplan.md:170', 'notes/roadmap/archive/step-21-workplan.md:184', 'notes/roadmap/archive/step-21-workplan.md:189', 'notes/roadmap/archive/step-21-workplan.md:529', 'notes/roadmap/archive/step-21-workplan.md:597']
     disposition: stay
     note: already in a layer folder
   engineering/specs/vault-management.md:
-    sha256: cf007f44f7362449197c6c5882fb1220f72e8c3c509b0f01b8f8b63be912212f
+    sha256: 3c97d1ad445884a859a7212641fa5606aea0e3c7b98b9828d582d9b87025de8a
     lines: 803
     kind: lds-page
     cited_by: ['notes/backlog.md:27', 'notes/backlog.md:29', 'notes/backlog.md:30', 'notes/manual-testing/02-watcher-and-outbox.md:218', 'notes/manual-testing/04-mcp.md:190', 'notes/manual-testing/05-vault-management.md:24', 'notes/manual-testing/05-vault-management.md:26', 'notes/manual-testing/06-mcp-http.md:307', 'notes/project-planning-workflow-notes.md:742', 'notes/project-planning-workflow-notes.md:829', 'notes/project-planning-workflow-notes.md:1022', 'notes/project-planning-workflow-notes.md:1049', 'notes/proposals/archive/intake-content-retrieval.md:27', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:24', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:200', 'notes/proposals/archive/spec-generator-handoff.md:3', 'notes/proposals/async-bootstrap-indexing.md:39', 'notes/proposals/async-bootstrap-indexing.md:200', 'notes/roadmap/archive/roadmap-2.md:112', 'notes/roadmap/archive/roadmap-3.md:20']
@@ -342,11 +342,11 @@ files:
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/backlog.md:
-    sha256: 53f68e03632c84c8a1eec2e185cf441fbce3ff0a3b3befa3f32e4aca7111f8a3
+    sha256: 7a267187fb29b24833f9f5aade0fe3c9a860336ba4b9f266b10b0a6583a2f082
     lines: 82
     kind: cited
-    cited_by: ['AGENTS.md:10', 'CHANGELOG.md:184', 'CHANGELOG.md:206', 'notes/amp-code-review.md:3', 'notes/amp-code-review.md:43', 'notes/playbook/README.md:12', 'notes/playbook/README.md:42', 'notes/playbook/orchestrator.md:66', 'notes/playbook/orchestrator.md:68', 'notes/playbook/orchestrator.md:78', 'notes/project-planning-workflow-notes.md:776', 'notes/project-planning-workflow-notes.md:814', 'notes/project-planning-workflow-notes.md:815', 'notes/project-planning-workflow-notes.md:816', 'notes/project-planning-workflow-notes.md:817', 'notes/project-planning-workflow-notes.md:853', 'notes/project-planning-workflow-notes.md:941', 'notes/project-planning-workflow-notes.md:1412', 'notes/proposals/archive/backlog-hygiene-archival.md:26', 'notes/proposals/archive/intake-release-process-and-changelog.md:8']
-    cited_more: 65
+    cited_by: ['AGENTS.md:10', 'CHANGELOG.md:184', 'CHANGELOG.md:206', 'engineering/implementation/planning-notes.md:10', 'notes/amp-code-review.md:3', 'notes/amp-code-review.md:43', 'notes/playbook/README.md:12', 'notes/playbook/README.md:42', 'notes/playbook/orchestrator.md:66', 'notes/playbook/orchestrator.md:68', 'notes/playbook/orchestrator.md:78', 'notes/project-planning-workflow-notes.md:776', 'notes/project-planning-workflow-notes.md:814', 'notes/project-planning-workflow-notes.md:815', 'notes/project-planning-workflow-notes.md:816', 'notes/project-planning-workflow-notes.md:817', 'notes/project-planning-workflow-notes.md:853', 'notes/project-planning-workflow-notes.md:941', 'notes/project-planning-workflow-notes.md:1412', 'notes/proposals/archive/backlog-hygiene-archival.md:26']
+    cited_more: 66
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/coordinator-playbook.md:
@@ -363,10 +363,10 @@ files:
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/lds-evaluation.md:
-    sha256: 68213d79c06676444a06261343bb0d5b9bf70000d6eaa81451436c0938a9bd4f
+    sha256: 25dfdfe23b8c776acfd197cd304a789220fcbb48f8be89db3f8b4bfe586c95a8
     lines: 112
     kind: cited
-    cited_by: ['notes/project-planning-workflow-notes.md:144', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/README.md:19', 'notes/roadmap/README.md:19']
+    cited_by: ['engineering/implementation/planning-notes.md:6', 'notes/project-planning-workflow-notes.md:144', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/README.md:19', 'notes/roadmap/README.md:19']
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/manual-testing/00-setup.md:
@@ -610,11 +610,11 @@ files:
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/project-planning-workflow-notes.md:
-    sha256: 4f773d94b7f869cdd5fc5832d3e1b3d39a9507f58cc46ee0ebc8376f17843e95
+    sha256: 20e6489878762dc24764139e5efa9ff49e2b60c903230e130b3d39ad66bd2d66
     lines: 1532
     kind: cited
-    cited_by: ['notes/backlog.md:62', 'notes/lds-evaluation.md:93', 'notes/playbook/README.md:43', 'notes/proposals/README.md:18', 'notes/proposals/archive/backlog-hygiene-archival.md:23', 'notes/proposals/archive/backlog-hygiene-archival.md:24', 'notes/proposals/archive/backlog-hygiene-archival.md:41', 'notes/proposals/archive/intake-release-process-and-changelog.md:34', 'notes/proposals/archive/intake-release-process-and-changelog.md:42', 'notes/proposals/archive/intake-release-process-and-changelog.md:74', 'notes/proposals/archive/intake-release-process-and-changelog.md:136', 'notes/proposals/archive/semantic-search-document-results.md:449', 'notes/proposals/archive/spec-generator-handoff.md:19', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-1.md:7', 'notes/roadmap/archive/roadmap-1.md:145', 'notes/roadmap/archive/roadmap-10.md:5', 'notes/roadmap/archive/roadmap-10.md:93', 'notes/roadmap/archive/roadmap-11.md:5', 'notes/roadmap/archive/roadmap-12.md:78']
-    cited_more: 64
+    cited_by: ['engineering/implementation/planning-notes.md:5', 'engineering/other/explore.md:109', 'notes/backlog.md:62', 'notes/lds-evaluation.md:93', 'notes/playbook/README.md:43', 'notes/proposals/README.md:18', 'notes/proposals/archive/backlog-hygiene-archival.md:23', 'notes/proposals/archive/backlog-hygiene-archival.md:24', 'notes/proposals/archive/backlog-hygiene-archival.md:41', 'notes/proposals/archive/intake-release-process-and-changelog.md:34', 'notes/proposals/archive/intake-release-process-and-changelog.md:42', 'notes/proposals/archive/intake-release-process-and-changelog.md:74', 'notes/proposals/archive/intake-release-process-and-changelog.md:136', 'notes/proposals/archive/semantic-search-document-results.md:449', 'notes/proposals/archive/spec-generator-handoff.md:19', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-1.md:7', 'notes/roadmap/archive/roadmap-1.md:145', 'notes/roadmap/archive/roadmap-10.md:5', 'notes/roadmap/archive/roadmap-10.md:93']
+    cited_more: 66
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/proposals/README.md:
@@ -664,7 +664,7 @@ files:
     sha256: 48523dfbd9204b3473a9a54d7ffe1fb34039f75ce9bd38b3e2c03cb398259315
     lines: 372
     kind: cited
-    cited_by: ['notes/playbook/README.md:12', 'notes/playbook/orchestrator.md:66', 'notes/project-planning-workflow-notes.md:48', 'notes/proposals/README.md:10', 'notes/proposals/archive/backlog-hygiene-archival.md:3', 'notes/proposals/archive/content-retrieval-stories.md:3', 'notes/proposals/archive/intake-content-retrieval.md:213', 'notes/proposals/archive/intake-release-process-and-changelog.md:204', 'notes/proposals/archive/mcp-streamable-http.md:26', 'notes/proposals/archive/search-result-payload-budget.md:23', 'notes/proposals/archive/spec-generator-handoff.md:131', 'notes/roadmap/archive/roadmap-4.md:110', 'notes/roadmap/archive/step-12-workplan.md:175', 'notes/roadmap/archive/step-13-workplan.md:328', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:5']
+    cited_by: ['engineering/specs/semantic-search.md:409', 'notes/playbook/README.md:12', 'notes/playbook/orchestrator.md:66', 'notes/project-planning-workflow-notes.md:48', 'notes/proposals/README.md:10', 'notes/proposals/archive/backlog-hygiene-archival.md:3', 'notes/proposals/archive/content-retrieval-stories.md:3', 'notes/proposals/archive/intake-content-retrieval.md:213', 'notes/proposals/archive/intake-release-process-and-changelog.md:204', 'notes/proposals/archive/mcp-streamable-http.md:26', 'notes/proposals/archive/search-result-payload-budget.md:23', 'notes/proposals/archive/spec-generator-handoff.md:131', 'notes/roadmap/archive/roadmap-4.md:110', 'notes/roadmap/archive/step-12-workplan.md:175', 'notes/roadmap/archive/step-13-workplan.md:328', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:5']
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/proposals/archive/fts5-bm25-content-search-stories.md:
@@ -851,13 +851,6 @@ files:
     cited_by: ['notes/proposals/archive/fts5-bm25-content-search.md:11', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:9', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:27', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:261', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:267', 'notes/proposals/hyde-semantic-search.md:121', 'notes/proposals/intake-hyde-semantic-search.md:24', 'notes/proposals/intake-hyde-semantic-search.md:194', 'notes/proposals/intake-hyde-semantic-search.md:230']
     disposition: stay
     note: dated planning snapshot (v0.3.0); HyDE proposals cite it
-  notes/release-process.md:
-    sha256: 825d7c68ed76a05cc645e056fd0fcf68a9fb7a83251e29484b25df32f33e2663
-    lines: 40
-    kind: cited
-    cited_by: ['notes/project-planning-workflow-notes.md:1470', 'notes/project-planning-workflow-notes.md:1478', 'notes/proposals/archive/intake-release-process-and-changelog.md:115', 'notes/roadmap/archive/roadmap-12.md:54', 'notes/roadmap/archive/roadmap-12.md:62', 'notes/roadmap/archive/roadmap-12.md:86', 'notes/roadmap/archive/roadmap-12.md:94', 'notes/roadmap/archive/step-23-workplan.md:112', 'notes/roadmap/archive/step-23-workplan.md:160', 'notes/roadmap/archive/step-23-workplan.md:166', 'notes/roadmap/archive/step-23-workplan.md:172', 'notes/roadmap/archive/step-23-workplan.md:176', 'notes/roadmap/archive/step-23-workplan.md:181', 'notes/roadmap/archive/step-23-workplan.md:227']
-    disposition: shape
-    note: release runbook; implementation layer
   notes/roadmap/README.md:
     sha256: 782d8cb8a58118e021b76426cbb8521954eabc6e33782952292411950767ccdc
     lines: 19
@@ -964,7 +957,7 @@ files:
     sha256: 2cebf244f8805a9d3f47c935a41b86b5bc0613b8046f998eb91a594c58966cd5
     lines: 468
     kind: cited
-    cited_by: ['CHANGELOG.md:146', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/step-02-workplan.md:320', 'notes/roadmap/archive/step-08-workplan.md:858', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
+    cited_by: ['CHANGELOG.md:146', 'engineering/reference/cli.md:8', 'engineering/reference/configuration.md:8', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/step-02-workplan.md:320', 'notes/roadmap/archive/step-08-workplan.md:858', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/roadmap/archive/step-02-workplan.md:
@@ -992,28 +985,28 @@ files:
     sha256: 1c85cdcd09eff016b6414e40b500bdaa7fc82960144057a0d8428664f0d5106d
     lines: 1685
     kind: cited
-    cited_by: ['CHANGELOG.md:146', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/step-06-workplan.md:400', 'notes/roadmap/archive/step-07-workplan.md:493', 'notes/roadmap/archive/step-08-workplan.md:857', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
+    cited_by: ['CHANGELOG.md:146', 'engineering/specs/content-search.md:39', 'engineering/specs/content-search.md:161', 'engineering/specs/filesystem-search.md:143', 'engineering/specs/filesystem-search.md:158', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/step-06-workplan.md:400', 'notes/roadmap/archive/step-07-workplan.md:493', 'notes/roadmap/archive/step-08-workplan.md:857', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/roadmap/archive/step-06-workplan.md:
     sha256: f84ab940c1a5e8a5cb219b7b96ce866736e026c60e5e2d24d2b264d4567085b4
     lines: 485
     kind: cited
-    cited_by: ['CHANGELOG.md:146', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-2.md:19', 'notes/roadmap/archive/step-07-workplan.md:3', 'notes/roadmap/archive/step-07-workplan.md:102', 'notes/roadmap/archive/step-07-workplan.md:492', 'notes/roadmap/archive/step-07-workplan.md:543', 'notes/roadmap/archive/step-08-workplan.md:856', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
+    cited_by: ['CHANGELOG.md:146', 'engineering/architecture/overview.md:220', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-2.md:19', 'notes/roadmap/archive/step-07-workplan.md:3', 'notes/roadmap/archive/step-07-workplan.md:102', 'notes/roadmap/archive/step-07-workplan.md:492', 'notes/roadmap/archive/step-07-workplan.md:543', 'notes/roadmap/archive/step-08-workplan.md:856', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/roadmap/archive/step-07-workplan.md:
     sha256: da487abe29b4b1fa9cdc8c679f2d0100b7b4c2f6013e9667dbf2240348cf0a93
     lines: 577
     kind: cited
-    cited_by: ['CHANGELOG.md:146', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-2.md:45', 'notes/roadmap/archive/step-08-workplan.md:3', 'notes/roadmap/archive/step-08-workplan.md:855', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
+    cited_by: ['CHANGELOG.md:146', 'engineering/architecture/overview.md:220', 'engineering/decisions/0007-sqlite-vec-over-alternatives.md:66', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-2.md:45', 'notes/roadmap/archive/step-08-workplan.md:3', 'notes/roadmap/archive/step-08-workplan.md:855', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/roadmap/archive/step-08-workplan.md:
     sha256: a2424275657cefb28a5fb43b0e63ad1c360b8ef887f0cee9e1113463bf6ea2c0
     lines: 958
     kind: cited
-    cited_by: ['CHANGELOG.md:146', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-2.md:71', 'notes/roadmap/archive/step-09-workplan.md:3', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
+    cited_by: ['CHANGELOG.md:146', 'engineering/decisions/0008-two-binary-daemon-plus-cli.md:103', 'engineering/decisions/0008-two-binary-daemon-plus-cli.md:104', 'engineering/decisions/0012-mcp-transport-stdio-v0.md:33', 'engineering/decisions/0012-mcp-transport-stdio-v0.md:48', 'engineering/reference/configuration.md:160', 'engineering/reference/configuration.md:161', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-2.md:71', 'notes/roadmap/archive/step-09-workplan.md:3', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/roadmap/archive/step-09-workplan.md:

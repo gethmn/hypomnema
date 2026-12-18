@@ -70,10 +70,10 @@ files:
     template: sha256:7c653a9fe32a865b2bb09c15bb1456d3d126c79363db5f7d7ae0dd94fe1af1df
     vars:
       index: |-
-        - [Notes & Proposals (outside LDS)](planning-notes.md)
+        - [Planning notes outside the layers](planning-notes.md)
         - [Release process](release-process.md)
         - [Implementation: Hypomnema Technology Stack](tech-stack.md)
-    rendered: sha256:5ea1c52d552eb2491603858754ef6bcd3e2b886a8c7f965d81613a3b0479ca5c
+    rendered: sha256:dbd6700c988b6e942fed1a75596576c220d1f629cda8140d4e12b81309188f19
   - path: engineering/other/README.md
     asset: templates/readme-other.md
     source: embedded
