@@ -1467,7 +1467,7 @@ Step 13 was the expected profile: zero `src/` changes, pure YAML + Markdown, cle
 
 #### Step 23 Retrospective — Release Process
 
-**Build summary**: 1 coordinator (haiku-4.5) + 1 researcher (sonnet-4.6) + 1 builder batch covering 3 parallelizable tasks. 0 escalations, 0 retries. Wall-clock: ~25 min from coordinator spawn to gate. Three commits landed: `f09978b` (cargo-release in flake.nix), `6dda7d4` (CHANGELOG.md bootstrap via `git cliff`), `e5a0052` (notes/release-process.md runbook). Test plan green: `cargo test` 9/9, `cargo clippy -- -D warnings` clean, `nix develop --command cargo release --help` confirms cargo-release 1.1.2 reachable, negative-fingerprint sweep zero matches.
+**Build summary**: 1 coordinator (haiku-4.5) + 1 researcher (sonnet-4.6) + 1 builder batch covering 3 parallelizable tasks. 0 escalations, 0 retries. Wall-clock: ~25 min from coordinator spawn to gate. Three commits landed: `f09978b` (cargo-release in flake.nix), `6dda7d4` (CHANGELOG.md bootstrap via `git cliff`), `e5a0052` (release runbook; since moved to [`engineering/implementation/release-process.md`](../engineering/implementation/release-process.md)). Test plan green: `cargo test` 9/9, `cargo clippy -- -D warnings` clean, `nix develop --command cargo release --help` confirms cargo-release 1.1.2 reachable, negative-fingerprint sweep zero matches.
 
 **Execution model**: Researcher independently re-verified parity of three round-5 artifacts (`[package.metadata.release]`, `cliff.toml`, `contrib/changelog-hook`) against the sibling `~/Code/hypomnema-app/` reference — confirmed verbatim, no drift. For Decision 2 (cliff.toml commit-parser tuning), researcher actually ran `git cliff --unreleased` against HEAD and pasted the full output into the workplan as evidence; concluded no tuning needed because keyword groupings produced sensible output across the project's actual commit history. Decisions 1 (cargo-release nixpkgs source) and 3 (runbook fallback) resolved without external inputs.
 
@@ -1475,7 +1475,7 @@ Step 13 was the expected profile: zero `src/` changes, pure YAML + Markdown, cle
 
 1. *Release process is operational.* Maintainer can now run `cargo release <patch|minor|major>` from a `nix develop` shell. The pre-release-hook auto-invokes `git-cliff --unreleased --tag "v${NEW_VERSION}" --prepend CHANGELOG.md`, bumps the Cargo.toml version, commits, and tags. `push=false` and `publish=false` keep all network actions manual. The round-5 artifacts that had reached file-presence are now wired into a working flow.
 
-2. *No version literals leak into docs.* `notes/release-process.md` uses `<level>` and `X.Y.Z` placeholders throughout. Negative-fingerprint check confirms zero `\bv[0-9]+\.[0-9]+\.[0-9]+\b` matches in roadmap-12.md or the runbook. The "versions are decided at cut time" rule is recorded verbatim in the runbook's versioning section.
+2. *No version literals leak into docs.* The runbook uses `<level>` and `X.Y.Z` placeholders throughout. Negative-fingerprint check confirms zero `\bv[0-9]+\.[0-9]+\.[0-9]+\b` matches in roadmap-12.md or the runbook. The "versions are decided at cut time" rule is recorded verbatim in the runbook's versioning section.
 
 3. *CHANGELOG.md is a fresh `git cliff` snapshot.* Round-5 content was overwritten (not prepended). The committed file is exactly what `git cliff` produced from current history. No hand-curation, no merge with prior content. Future `cargo release` runs will `--prepend` to this baseline.
 

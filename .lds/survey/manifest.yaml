@@ -1,5 +1,5 @@
 version: 1
-head: cf92a3b
+head: d188995
 dirty: true
 files:
   .claude/skills/filesystem-watching/SKILL.md:
@@ -191,6 +191,7 @@ files:
     sha256: 203e6d05893034b8d5ad3307457147cd4d2ad3dd9bbe471be99809465967c07e
     lines: 83
     kind: lds-page
+    cited_by: ['notes/project-planning-workflow-notes.md:1470', 'notes/roadmap/archive/roadmap-12.md:3', 'notes/roadmap/archive/step-23-workplan.md:3']
   engineering/implementation/tech-stack.md:
     sha256: c88e423d666a916ae31e3b30ddf4af3307d04eb3d682a78f1daef5ceb5d90146
     lines: 281
@@ -609,7 +610,7 @@ files:
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/project-planning-workflow-notes.md:
-    sha256: 20e6489878762dc24764139e5efa9ff49e2b60c903230e130b3d39ad66bd2d66
+    sha256: 173893a2a5476c30c784741c6f69a7be2f6f3a41150859abc689db98fb02ef75
     lines: 1532
     kind: cited
     cited_by: ['engineering/implementation/planning-notes.md:5', 'engineering/other/explore.md:109', 'notes/backlog.md:62', 'notes/lds-evaluation.md:93', 'notes/playbook/README.md:43', 'notes/proposals/README.md:18', 'notes/proposals/archive/backlog-hygiene-archival.md:23', 'notes/proposals/archive/backlog-hygiene-archival.md:24', 'notes/proposals/archive/backlog-hygiene-archival.md:41', 'notes/proposals/archive/intake-release-process-and-changelog.md:34', 'notes/proposals/archive/intake-release-process-and-changelog.md:42', 'notes/proposals/archive/intake-release-process-and-changelog.md:74', 'notes/proposals/archive/intake-release-process-and-changelog.md:136', 'notes/proposals/archive/semantic-search-document-results.md:449', 'notes/proposals/archive/spec-generator-handoff.md:19', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-1.md:7', 'notes/roadmap/archive/roadmap-1.md:145', 'notes/roadmap/archive/roadmap-10.md:5', 'notes/roadmap/archive/roadmap-10.md:93']
@@ -698,7 +699,7 @@ files:
     sha256: 45831882e75a0ba65f792dd9d1bddc5d6ae62aab11e38a35a399c39e4b1f7098
     lines: 214
     kind: cited
-    cited_by: ['notes/playbook/README.md:12', 'notes/playbook/orchestrator.md:66', 'notes/project-planning-workflow-notes.md:48', 'notes/proposals/README.md:10', 'notes/proposals/archive/backlog-hygiene-archival.md:3', 'notes/proposals/archive/intake-content-retrieval.md:213', 'notes/proposals/archive/mcp-streamable-http.md:26', 'notes/proposals/archive/spec-generator-handoff.md:131', 'notes/roadmap/archive/roadmap-12.md:9', 'notes/roadmap/archive/roadmap-4.md:110', 'notes/roadmap/archive/step-12-workplan.md:175', 'notes/roadmap/archive/step-13-workplan.md:328', 'notes/roadmap/archive/step-22-workplan.md:52', 'scripts/check-proposal-hygiene.sh:5']
+    cited_by: ['notes/playbook/README.md:12', 'notes/playbook/orchestrator.md:66', 'notes/project-planning-workflow-notes.md:48', 'notes/proposals/README.md:10', 'notes/proposals/archive/backlog-hygiene-archival.md:3', 'notes/proposals/archive/intake-content-retrieval.md:213', 'notes/proposals/archive/mcp-streamable-http.md:26', 'notes/proposals/archive/spec-generator-handoff.md:131', 'notes/roadmap/archive/roadmap-12.md:11', 'notes/roadmap/archive/roadmap-4.md:110', 'notes/roadmap/archive/step-12-workplan.md:175', 'notes/roadmap/archive/step-13-workplan.md:328', 'notes/roadmap/archive/step-22-workplan.md:52', 'scripts/check-proposal-hygiene.sh:5']
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/proposals/archive/intake-search-result-payload-budget.md:
@@ -749,7 +750,7 @@ files:
     sha256: c0e2624dc82819c4c0b870604ff9ec1332e56f8e7692bc6630cb186155b05dff
     lines: 104
     kind: cited
-    cited_by: ['notes/backlog.md:31', 'notes/playbook/README.md:12', 'notes/playbook/orchestrator.md:66', 'notes/project-planning-workflow-notes.md:48', 'notes/proposals/README.md:10', 'notes/proposals/archive/backlog-hygiene-archival.md:3', 'notes/proposals/archive/intake-content-retrieval.md:213', 'notes/proposals/archive/intake-release-process-and-changelog.md:7', 'notes/proposals/archive/intake-release-process-and-changelog.md:99', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:140', 'notes/proposals/archive/mcp-streamable-http.md:26', 'notes/proposals/archive/spec-generator-handoff.md:131', 'notes/roadmap/archive/roadmap-12.md:15', 'notes/roadmap/archive/roadmap-4.md:110', 'notes/roadmap/archive/step-12-workplan.md:175', 'notes/roadmap/archive/step-13-workplan.md:328', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:5']
+    cited_by: ['notes/backlog.md:31', 'notes/playbook/README.md:12', 'notes/playbook/orchestrator.md:66', 'notes/project-planning-workflow-notes.md:48', 'notes/proposals/README.md:10', 'notes/proposals/archive/backlog-hygiene-archival.md:3', 'notes/proposals/archive/intake-content-retrieval.md:213', 'notes/proposals/archive/intake-release-process-and-changelog.md:7', 'notes/proposals/archive/intake-release-process-and-changelog.md:99', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:140', 'notes/proposals/archive/mcp-streamable-http.md:26', 'notes/proposals/archive/spec-generator-handoff.md:131', 'notes/roadmap/archive/roadmap-12.md:17', 'notes/roadmap/archive/roadmap-4.md:110', 'notes/roadmap/archive/step-12-workplan.md:175', 'notes/roadmap/archive/step-13-workplan.md:328', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:5']
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/proposals/archive/search-result-payload-budget-stories.md:
@@ -939,10 +940,10 @@ files:
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/roadmap/archive/roadmap-12.md:
-    sha256: 1da8a891d8230b4c35cb7e22d1d321338c45da432003ba80f1d34582a10f0c70
-    lines: 116
+    sha256: 406ae66bf2f1ec5f34f6cb568f2d6b12b74dc55df2dcb384220b77719c81ec91
+    lines: 118
     kind: cited
-    cited_by: ['CHANGELOG.md:146', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'notes/roadmap/archive/step-23-workplan.md:112', 'notes/roadmap/archive/step-23-workplan.md:263', 'scripts/check-proposal-hygiene.sh:18']
+    cited_by: ['CHANGELOG.md:146', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'notes/roadmap/archive/step-23-workplan.md:114', 'notes/roadmap/archive/step-23-workplan.md:264', 'scripts/check-proposal-hygiene.sh:18']
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/roadmap/archive/roadmap-14.md:
@@ -1093,10 +1094,10 @@ files:
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/roadmap/archive/step-23-workplan.md:
-    sha256: ef5e99370aa86568e269a77fad9810638932b3f1184206eea8db1eaa8bf8f677
-    lines: 271
+    sha256: a50c192e6b6f4cc853af1178f2c5631d3c6da9bbe2a10accac1feb21d3735eb3
+    lines: 272
     kind: cited
-    cited_by: ['CHANGELOG.md:146', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-12.md:102', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
+    cited_by: ['CHANGELOG.md:146', 'notes/playbook/README.md:12', 'notes/project-planning-workflow-notes.md:148', 'notes/proposals/archive/backlog-hygiene-archival.md:27', 'notes/proposals/archive/intake-content-retrieval.md:239', 'notes/proposals/archive/intake-static-sqlite-vec-bundling.md:173', 'notes/roadmap/README.md:8', 'notes/roadmap/archive/roadmap-12.md:104', 'notes/roadmap/archive/step-16-workplan.md:353', 'notes/roadmap/archive/step-22-workplan.md:427', 'scripts/check-proposal-hygiene.sh:18']
     disposition: stay
     note: planning workspace kept outside LDS; the playbook and AGENTS.md fix these paths
   notes/roadmap/archive/step-25-workplan.md:
