@@ -1,14 +1,10 @@
 # Architecture
 
-Layer 3 of the Layered Documentation System. Architecture documents show how components relate — containers, components, communication patterns, quality attributes, and risks. Detail *what* components do (not *why* the component boundary was chosen; that belongs in Decisions).
+This folder shows how the parts of the system connect to each other and
+to external systems. It holds the context and container diagrams, the
+patterns that apply across the system, the quality goals, and the known
+risks. These pages change when the design changes, and they link to the
+ADRs for the reasons. Engineers read them before they change the
+structure of the code.
 
-## Documents
-
-| Document | Purpose |
-|----------|---------|
-| [overview.md](./overview.md) | System context, containers, communication patterns, quality attributes |
-
-## Related
-
-- [Decisions](../decisions/) — the choices that shaped the architecture
-- [Specifications](../specs/) — detailed behavior of individual features
+- [Hypomnema: Architecture Overview](overview.md)

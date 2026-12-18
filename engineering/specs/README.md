@@ -1,20 +1,18 @@
-# Specifications
+# Specs
 
-Layer 4 of the Layered Documentation System. Specifications detail *how* features work — behaviors, schemas, edge cases, errors. Distinct from *why* (ADRs), *architecture* (component relations), and *reference* (CLI/config lookup tables).
+This folder holds the specifications of the features, one page for each
+feature. A spec gives the detailed behavior: the data schemas, the state
+changes, the error handling, and the edge cases. Specs change with the
+implementation, and they link to the ADRs for the reasons. Engineers read
+a spec before they build or change a feature.
 
-## Documents
-
-| Document | Purpose |
-|----------|---------|
-| [filesystem-search.md](./filesystem-search.md) | Path/glob queries against the filesystem index |
-| [content-search.md](./content-search.md) | Substring/regex queries against the content index |
-| [semantic-search.md](./semantic-search.md) | Vector-similarity queries against the chunk index |
-| [change-events.md](./change-events.md) | Live change-event stream and future durable replay design notes |
-| [vault-management.md](./vault-management.md) | Vault lifecycle (create/list/status/pause/resume/reset/rename/rescan/terminate); cross-vault search semantics |
-| [_template.md](./_template.md) | Feature Spec template for new specs |
-
-## Related
-
-- [Decisions](../decisions/) — rationale behind the chosen shapes
-- [Architecture Overview](../architecture/overview.md) — how these features compose
-- [Reference](../reference/) — lookup-shaped details (CLI flags, config options)
+- [Change Events Specification](change-events.md)
+- [CI Pipeline Specification](ci-pipeline.md)
+- [Content Retrieval Specification](content-retrieval.md)
+- [Content Search Specification](content-search.md)
+- [Filesystem Search Specification](filesystem-search.md)
+- [Health Endpoint Specification](health-endpoint.md)
+- [MCP Streamable HTTP Transport Specification](mcp-streamable-http.md)
+- [Semantic Search Specification](semantic-search.md)
+- [Vault Ignores Specification](vault-ignores.md)
+- [Vault Management Specification](vault-management.md)

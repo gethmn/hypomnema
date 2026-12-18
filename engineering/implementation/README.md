@@ -1,17 +1,9 @@
 # Implementation
 
-Layer 7 of the Layered Documentation System. Implementation guides describe *how to build* the system — tech stack, scaffolding, dependency rationale, and implementation order. Short-lived; much of this content is absorbed into the code and tests as they land.
+This folder holds the guides to build the system: the technology stack
+and its versions, the project layout, the setup steps, and the build
+phases. Engineers read them while they build. These pages have a short
+life: when the code exists, move what stays true into the code or into
+another layer, then remove the page.
 
-## Documents
-
-| Document | Purpose |
-|----------|---------|
-| [tech-stack.md](./tech-stack.md) | Crates, architecture patterns, v0 phase plan |
-| [appendices/tech-stack/pitfalls.md](./appendices/tech-stack/pitfalls.md) | Named hazards with skill cross-references |
-
-## Related
-
-- [Decisions](../decisions/) — all eight ADRs inform the tech stack
-- [Architecture Overview](../architecture/overview.md)
-- [Specifications](../specs/) — what's being implemented
-- `.claude/skills/` — loadable operational guidance for Claude Code agents editing Hypomnema
+- [Implementation: Hypomnema Technology Stack](tech-stack.md)

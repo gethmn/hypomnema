@@ -1,15 +1,9 @@
-# Product / Vision
+# Product
 
-Layer 2 of the Layered Documentation System. Defines *what* Hypomnema is and *why* it exists, distinct from *how* it works (Architecture, Specs) and *why specific choices were made* (Decisions).
+This folder holds the product documents: the vision, the glossary, and
+pages such as a comparison or a roadmap. They say what the project
+builds, for whom, and why, and what it does not do. They change only when
+the direction of the product changes. All readers start here, technical
+or not.
 
-## Documents
-
-| Document | Purpose |
-|----------|---------|
-| [vision.md](./vision.md) | Product vision, core concepts, current product boundaries, completion record |
-
-## Related
-
-- [Decisions](../decisions/) — the load-bearing choices that shaped the vision
-- [Architecture](../architecture/overview.md) — how the components fit together
-- [Project Handoff](../hypomnema-handoff.md) — origin context and design-space history
+- [Hypomnema: Vision Document](vision.md)

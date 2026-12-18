@@ -1,15 +1,10 @@
 # Reference
 
-Layer 5 of the Layered Documentation System. Reference documents provide lookup-shaped information: CLI commands, configuration options, error codes. *What* things are, not *why* (Decisions) or *how they behave* (Specs).
+This folder holds the facts that people look up: commands, flags,
+configuration options, defaults, environment variables, and error codes.
+Each page is complete, and the user track links here for the full
+detail. A reference page does not say why an option exists: the ADRs do
+that. Engineers and users read these pages to find one fact quickly.
 
-## Documents
-
-| Document | Purpose |
-|----------|---------|
-| [cli.md](./cli.md) | `hmn` subcommands, flags, exit codes |
-| [configuration.md](./configuration.md) | Config file format, options, env var mapping |
-
-## Related
-
-- [Specifications](../specs/) — behavior of the features these commands and options control
-- [Architecture Overview](../architecture/overview.md) — how components fit together
+- [CLI Reference: `hmnd` and `hmn`](cli.md)
+- [Hypomnema Configuration Reference](configuration.md)
