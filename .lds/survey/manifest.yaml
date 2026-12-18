@@ -174,7 +174,6 @@ files:
     sha256: dbd6700c988b6e942fed1a75596576c220d1f629cda8140d4e12b81309188f19
     lines: 11
     kind: lds-page
-    changed: true
     disposition: stay
     note: already in a layer folder
   engineering/implementation/appendices/tech-stack/pitfalls.md:
