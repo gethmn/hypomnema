@@ -5,9 +5,9 @@
 **Intake inputs**:
 
 - `notes/proposals/semantic-search-document-results.md` — Primary proposal (Status: Draft, 2026-05-08)
-- `docs/specs/semantic-search.md` — Current semantic search contract and cross-vault behavior
-- `docs/reference/configuration.md` — Current daemon config model
-- `docs/specs/content-retrieval.md` — Follow-on retrieval boundary and source-of-truth precedent
+- `engineering/specs/semantic-search.md` — Current semantic search contract and cross-vault behavior
+- `engineering/reference/configuration.md` — Current daemon config model
+- `engineering/specs/content-retrieval.md` — Follow-on retrieval boundary and source-of-truth precedent
 
 ---
 
@@ -20,9 +20,9 @@ The proposal changes semantic-search result shaping from flat chunk rows to docu
 | Source | Type | Role in intake |
 |---|---|---|
 | `notes/proposals/semantic-search-document-results.md` | proposal | primary |
-| `docs/specs/semantic-search.md` | spec | supporting — current chunk-result contract, limit/truncation semantics, and multi-vault merge behavior |
-| `docs/reference/configuration.md` | reference | supporting — daemon-level TOML configuration precedent and validation expectations |
-| `docs/specs/content-retrieval.md` | spec | background — reinforces the boundary between search-result previews and full-file retrieval |
+| `engineering/specs/semantic-search.md` | spec | supporting — current chunk-result contract, limit/truncation semantics, and multi-vault merge behavior |
+| `engineering/reference/configuration.md` | reference | supporting — daemon-level TOML configuration precedent and validation expectations |
+| `engineering/specs/content-retrieval.md` | spec | background — reinforces the boundary between search-result previews and full-file retrieval |
 
 ## Candidate Outcomes
 
@@ -84,9 +84,9 @@ Implement document-grouped semantic results as the default semantic-search shape
 
 - `notes/proposals/semantic-search-document-results.md`: Summary, Motivation, Problem Statement, Proposed Direction, Request and Response Shape, Configurable Defaults, Document Scoring, Candidate Retrieval Depth, Chunk Evidence Per Document, Validation and Test Strategy
 - `notes/proposals/semantic-search-document-results.md`: Compatibility and Migration, API Compatibility, CLI Compatibility, Risks and Tradeoffs (Default Shape Change)
-- `docs/specs/semantic-search.md`: current flat chunk contract, cross-vault fan-out/merge/truncation rules, payload text controls
-- `docs/specs/semantic-search.md`: documentation surface that must change once the default result shape changes
-- `docs/reference/configuration.md`: daemon-global config precedent and config validation/startup-error expectations
+- `engineering/specs/semantic-search.md`: current flat chunk contract, cross-vault fan-out/merge/truncation rules, payload text controls
+- `engineering/specs/semantic-search.md`: documentation surface that must change once the default result shape changes
+- `engineering/reference/configuration.md`: daemon-global config precedent and config validation/startup-error expectations
 
 ## Coverage Map
 
@@ -108,10 +108,10 @@ Implement document-grouped semantic results as the default semantic-search shape
 | § Risks and Tradeoffs | Step N | planned | Default-shape risk accepted due to small user base |
 | § Validation and Test Strategy | Step N | planned | Core acceptance coverage |
 | § Open Questions | Step N | planned | Resolve implementation-critical questions in Step N |
-| `docs/specs/semantic-search.md` current chunk response | Step N | planned | Chunk mode must preserve current flat result shape |
-| `docs/specs/semantic-search.md` cross-vault semantics | Step N | planned | Document grouping must preserve vault scoping, partial results, and deterministic merge/truncation behavior |
-| `docs/reference/configuration.md` config model | Step N | planned | New defaults belong under daemon config; no per-vault config or registry schema work |
-| `docs/specs/content-retrieval.md` retrieval boundary | Step N | planned | Document results should remain evidence previews/full chunks, not become full-file retrieval |
+| `engineering/specs/semantic-search.md` current chunk response | Step N | planned | Chunk mode must preserve current flat result shape |
+| `engineering/specs/semantic-search.md` cross-vault semantics | Step N | planned | Document grouping must preserve vault scoping, partial results, and deterministic merge/truncation behavior |
+| `engineering/reference/configuration.md` config model | Step N | planned | New defaults belong under daemon config; no per-vault config or registry schema work |
+| `engineering/specs/content-retrieval.md` retrieval boundary | Step N | planned | Document results should remain evidence previews/full chunks, not become full-file retrieval |
 
 ## Deferred / Out-of-Scope Items
 

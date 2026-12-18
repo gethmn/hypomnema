@@ -52,7 +52,7 @@ If the coordinator decides to parallelize anyway, the two tasks are mechanically
 - Per-vault detail in `/health` would tempt orchestration layers to parse it and compute their own readiness logic, which is a layering inversion. Keep `/health` summary-only and let it be the single source of truth for "is the daemon serving traffic right now."
 - If a real use case for per-vault health surfaces post-v0 (e.g. a multi-tenant control plane), it can be added behind an opt-in query parameter (`/health?detail=vaults`) in a future small round.
 
-**Captured in**: `docs/specs/health-endpoint.md` (response schema section).
+**Captured in**: `engineering/specs/health-endpoint.md` (response schema section).
 
 #### Decision 1.2: Embedding-service health policy
 
@@ -77,12 +77,12 @@ If the coordinator decides to parallelize anyway, the two tasks are mechanically
 
 **Why `degraded` not `unhealthy`**: `unhealthy` (especially mapped to a k8s liveness probe failure) tells the orchestrator to **restart** the pod. Restarting `hmnd` because the embedding service went down would create a thundering-herd reconnect storm without solving anything; the embedding service is the actual broken thing. `degraded` (503 but distinct status string) tells a readiness probe "don't send me work" while leaving liveness alone.
 
-**Captured in**: `docs/specs/health-endpoint.md` (signal table + probe semantics).
+**Captured in**: `engineering/specs/health-endpoint.md` (signal table + probe semantics).
 
 #### Decision 1.3: Spec home
 
 **Status**: ✅ Resolved
-**Resolution**: **New file `docs/specs/health-endpoint.md`.** Use the existing `docs/specs/_template.md` shape.
+**Resolution**: **New file `engineering/specs/health-endpoint.md`.** Use the existing `engineering/specs/_template.md` shape.
 
 **Why**: The endpoint is operationally distinct from any existing spec (which all describe data-plane surfaces — search, content retrieval, change events, vault management). Folding `/health` into `vault-management.md` or `mcp-streamable-http.md` would muddy those specs without buying anything. The new file is short (one wire shape, one signal table) but stands on its own.
 
@@ -115,7 +115,7 @@ The shipping criteria require nested `.gitignore` semantics, negation patterns, 
 
 **Human review note**: Per AGENTS.md "ask vs proceed", the orchestrator pre-approved the **category** (one `.gitignore`-parsing crate) but the specific crate is a workplan-time decision the human will see. If the human rejects `ignore` in favor of `gitignore`, we re-scope Task 21.2 to root-only `.gitignore` and document nested-`.gitignore` support as a follow-up.
 
-**Captured in**: `Cargo.toml` (new dep), `docs/specs/vault-ignores.md` (semantics).
+**Captured in**: `Cargo.toml` (new dep), `engineering/specs/vault-ignores.md` (semantics).
 
 #### Decision 2.2: Opt-out config knob
 
@@ -135,7 +135,7 @@ respect_gitignore = true   # new in v0.5.0
 
 **Default `true`** matches the round-10 philosophy: out-of-the-box ergonomics for the most common case.
 
-**Captured in**: `src/config.rs` (`WatcherConfig`), `docs/specs/vault-ignores.md`.
+**Captured in**: `src/config.rs` (`WatcherConfig`), `engineering/specs/vault-ignores.md`.
 
 #### Decision 2.3: Conflict-resolution semantics — how daemon config wins
 
@@ -167,7 +167,7 @@ respect_gitignore = true   # new in v0.5.0
 
 **Migration concern**: The existing `WatcherConfig::compiled_ignores()` does NOT currently treat leading `!` specially — `globset::Glob::new("!foo")` will likely return an error or treat `!` as a literal. Builder must implement the split at config-load time, **not** push `!`-prefixed patterns into `globset`. The split happens in `WatcherConfig::compiled_ignores()` (or a new sibling method like `compile_ignores_split() -> (GlobSet, GlobSet)`).
 
-**Captured in**: `docs/specs/vault-ignores.md` (precedence chain + worked example).
+**Captured in**: `engineering/specs/vault-ignores.md` (precedence chain + worked example).
 
 #### Decision 2.4: Nested-`.gitignore` re-evaluation on edit
 
@@ -181,16 +181,16 @@ respect_gitignore = true   # new in v0.5.0
 
 **Spec language**: "Editing a `.gitignore` file at runtime does not re-evaluate the affected subtree. Run `hmn vault rescan <vault>` (or restart the daemon) to apply the change."
 
-**Captured in**: `docs/specs/vault-ignores.md` (limitations section).
+**Captured in**: `engineering/specs/vault-ignores.md` (limitations section).
 
 #### Decision 2.5: Spec home
 
 **Status**: ✅ Resolved
-**Resolution**: **New file `docs/specs/vault-ignores.md`.** Use the existing `docs/specs/_template.md` shape.
+**Resolution**: **New file `engineering/specs/vault-ignores.md`.** Use the existing `engineering/specs/_template.md` shape.
 
 **Why**: The precedence chain (config re-include → config exclude → VCS ignore → default include, plus the always-excluded `.git/`) is non-trivial enough to warrant a dedicated spec. Folding it into `vault-management.md` (which is about the lifecycle of vault registration) or a watcher-internal doc would obscure it. A short standalone file is the clearest home for operators who are debugging "why isn't my file indexed."
 
-**Cross-references**: `vault-ignores.md` should be linked from `docs/specs/vault-management.md` (under "ignoring files") and from any future README section describing operator config.
+**Cross-references**: `vault-ignores.md` should be linked from `engineering/specs/vault-management.md` (under "ignoring files") and from any future README section describing operator config.
 
 ---
 
@@ -305,7 +305,7 @@ respect_gitignore = true   # new in v0.5.0
 
 #### Tier 5: Documentation (Task 21.1)
 
-**Task 5.1**: Author `docs/specs/health-endpoint.md`
+**Task 5.1**: Author `engineering/specs/health-endpoint.md`
 
 - Sections per `_template.md`:
   - Purpose: HTTP probe for orchestration layers (k8s readiness, systemd external checks)
@@ -313,7 +313,7 @@ respect_gitignore = true   # new in v0.5.0
   - Signal ladder (the table from Decision 1.2)
   - Status codes (`200` healthy, `503` degraded/unhealthy)
   - Out of scope: per-vault detail (use `/status`), MCP tool surface, `/metrics` (separate future round)
-  - Cross-references: `docs/specs/_template.md`, `src/api/health.rs`
+  - Cross-references: `engineering/specs/_template.md`, `src/api/health.rs`
 - Owner: Builder
 - Criterion: ✅ Spec lands; references match source
 
@@ -526,7 +526,7 @@ respect_gitignore = true   # new in v0.5.0
 
 #### Tier 7: Documentation (Task 21.2)
 
-**Task 7.1**: Author `docs/specs/vault-ignores.md`
+**Task 7.1**: Author `engineering/specs/vault-ignores.md`
 
 - Sections per `_template.md`:
   - Purpose: VCS-aware path filtering layered behind operator-set `ignore_patterns`
@@ -537,7 +537,7 @@ respect_gitignore = true   # new in v0.5.0
     - Editing `.gitignore` at runtime requires `hmn vault rescan` or daemon restart (Decision 2.4)
     - Symlink behavior unchanged from existing walker (`WalkDir::follow_links(true)` for the initial scan; `notify` does not follow symlinks for live events)
     - `.dockerignore` and other VCS variants not supported in v0
-  - Cross-references: `docs/specs/vault-management.md`, `src/watcher/`, `src/indexer/walk.rs`
+  - Cross-references: `engineering/specs/vault-management.md`, `src/watcher/`, `src/indexer/walk.rs`
 - Owner: Builder
 - Criterion: ✅ Spec lands; precedence example is correct and runnable
 
@@ -593,10 +593,10 @@ respect_gitignore = true   # new in v0.5.0
 
 | Spec | File | Justification (one line) |
 | --- | --- | --- |
-| Health endpoint | `docs/specs/health-endpoint.md` (new) | Operationally distinct from data-plane specs; small but standalone |
-| Vault ignores | `docs/specs/vault-ignores.md` (new) | Non-trivial precedence chain warrants dedicated home for operators debugging "why isn't my file indexed" |
+| Health endpoint | `engineering/specs/health-endpoint.md` (new) | Operationally distinct from data-plane specs; small but standalone |
+| Vault ignores | `engineering/specs/vault-ignores.md` (new) | Non-trivial precedence chain warrants dedicated home for operators debugging "why isn't my file indexed" |
 
-Both files use `docs/specs/_template.md` as the shape.
+Both files use `engineering/specs/_template.md` as the shape.
 
 ---
 

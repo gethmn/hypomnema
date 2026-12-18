@@ -46,8 +46,8 @@ pub enum Command {
     /// Report daemon health.
     Status,
     /// Serve the MCP surface over stdio against a running `hmnd` daemon.
-    /// Intended to be invoked by MCP-capable agent hosts (Claude Code,
-    /// Iris). Process exits when its parent (the host) closes stdin.
+    /// Intended to be invoked by MCP-capable agent hosts (e.g. Claude
+    /// Code). Process exits when its parent (the host) closes stdin.
     Mcp,
     /// Manage vaults (create / list / status / terminate).
     Vault {

@@ -1,6 +1,6 @@
 # Step 13 Workplan — CI pipeline (spec promotion + `.github/workflows/`)
 
-**Step**: 13 of 15 (round 5 of 5 — first step in a 3-step maintenance round). Promotes [`notes/proposals/ci-cd-pipeline.md`](../proposals/ci-cd-pipeline.md) to LDS canon at `docs/specs/ci-pipeline.md` v1.0.0; ships GitHub Actions CI (`format` / `lint` / `test` × `ubuntu-latest` + `macos-latest`); ships Dependabot config; documents recommended branch-protection. See [`roadmap-5.md`](./roadmap-5.md) § Step 13 for the round, and [`archive/step-12-workplan.md`](./archive/step-12-workplan.md) for the immediately prior step.
+**Step**: 13 of 15 (round 5 of 5 — first step in a 3-step maintenance round). Promotes [`notes/proposals/ci-cd-pipeline.md`](../proposals/ci-cd-pipeline.md) to LDS canon at `engineering/specs/ci-pipeline.md` v1.0.0; ships GitHub Actions CI (`format` / `lint` / `test` × `ubuntu-latest` + `macos-latest`); ships Dependabot config; documents recommended branch-protection. See [`roadmap-5.md`](./roadmap-5.md) § Step 13 for the round, and [`archive/step-12-workplan.md`](./archive/step-12-workplan.md) for the immediately prior step.
 
 **Status**: Workplan-phase; pending human review before build. Boundary is the **per-step** ritual only (round-5 shipping gate is step 15, not this step). See § Notes on step-13 boundary at the bottom.
 
@@ -8,7 +8,7 @@
 
 - **MSRV cross-check** on any new top-level crate. Step 13 introduces **zero** new top-level Rust crates. The implementation surface is YAML + Markdown + a single `.config/nextest.toml` config file (Resolution B). Re-verified at workplan self-review.
 - **Manual smoke verification** is load-bearing for medium-high-risk wiring tasks (now 6-of-6 across rounds 1–4). Step 13 is a wiring task by shape — new GitHub Actions workflow against a remote service we don't fully control (GitHub-hosted runners). Smoke is a default inclusion; **Task 13.5** is the load-bearing manual smoke (push to a feature branch, observe the Actions run is green on Ubuntu + macOS, before any merge to `main`).
-- **Spec-fleshout-at-workplan-write** (round-3/4 stable pattern) applies. The proposal at [`notes/proposals/ci-cd-pipeline.md`](../proposals/ci-cd-pipeline.md) is Draft v1.0.0 at workplan-write; **Task 13.1** promotes it to `docs/specs/ci-pipeline.md` v1.0.0 with all open questions resolved (Resolutions A–E below). The promotion includes a CI-only scope cut (Resolution E); release-automation framing stays in the archived proposal.
+- **Spec-fleshout-at-workplan-write** (round-3/4 stable pattern) applies. The proposal at [`notes/proposals/ci-cd-pipeline.md`](../proposals/ci-cd-pipeline.md) is Draft v1.0.0 at workplan-write; **Task 13.1** promotes it to `engineering/specs/ci-pipeline.md` v1.0.0 with all open questions resolved (Resolutions A–E below). The promotion includes a CI-only scope cut (Resolution E); release-automation framing stays in the archived proposal.
 - **Forward-note prediction-vs-observation** check: step 13's external-prediction surface is the four pinned-action SHAs against GitHub's current release index. Pre-workplan-write verified each SHA against `gh api` queries (Resolution A); the load-bearing residual is whether the GitHub-hosted runners' image versions have a pre-installed Rust that conflicts with `rust-toolchain.toml`'s 1.88.0 pin. Verified at **Task 13.3** task-time — the `dtolnay/rust-toolchain` action installs from `rust-toolchain.toml` and supersedes the runner-baked Rust.
 - **Workplan-prose-vs-load-bearing-decision drift** is a stable round-3+ pattern (~0.5 flag-per-task). Step 13's surface (6 tasks across canon + nextest config + workflow YAML + dependabot YAML + manual smoke + boundary) will likely surface 2–4 such flags; treat them as defer-to-boundary by default unless a downstream task is materially affected.
 - **Internal-shape claims** check: step 13 makes **no** internal-code claims. The only claim against existing on-disk shape is the `rust-toolchain.toml` pin (`channel = "1.88.0"`, `components = ["rustfmt", "clippy", "rust-src", "rust-analyzer"]`, `profile = "minimal"`) — verified at workplan-write by reading the file. The Justfile's `cargo nextest run` invocation (no profile) is verified the same way; the new `[profile.ci]` does not alter local behavior.
@@ -29,7 +29,7 @@ Every push to `main` and every PR targeting `main` triggers a GitHub Actions CI 
 
 All actions are SHA-pinned (Resolution A); permissions default to `contents: read`; `Swatinem/rust-cache@v2` provides Cargo build caching; `dtolnay/rust-toolchain@stable` reads `rust-toolchain.toml` (the project's existing 1.88.0 pin) as its source of truth (Resolution C); `taiki-e/install-action@nextest` installs `cargo-nextest` ahead of the test job. Dependabot is configured for `cargo` + `github-actions` ecosystems (weekly, grouped minor+patch, separate major PRs — Resolution D).
 
-The `notes/proposals/ci-cd-pipeline.md` proposal is promoted to `docs/specs/ci-pipeline.md` v1.0.0, scoped to CI-only (Resolution E); the release-automation / OSSF-Scorecard / CodeQL framing stays in the archived proposal as deferred future work. `notes/proposals/ci-cd-pipeline-stories.md` archives alongside the proposal; its acceptance criteria absorb into the spec's § Examples / § Edge Cases sections and into this workplan's § Shipping criteria.
+The `notes/proposals/ci-cd-pipeline.md` proposal is promoted to `engineering/specs/ci-pipeline.md` v1.0.0, scoped to CI-only (Resolution E); the release-automation / OSSF-Scorecard / CodeQL framing stays in the archived proposal as deferred future work. `notes/proposals/ci-cd-pipeline-stories.md` archives alongside the proposal; its acceptance criteria absorb into the spec's § Examples / § Edge Cases sections and into this workplan's § Shipping criteria.
 
 The CI pipeline is **strictly additive** to the daemon: no `src/` changes; no test-suite changes (other than CI invocation shape); no behavioral changes. The trust boundary, ADR commitments, and operator-facing CLI / config surface are unchanged. Branch protection (recommended GitHub UI configuration) is documented in the spec's § Branch Protection section but not enforced by code.
 
@@ -198,9 +198,9 @@ updates:
 
 ### E. Spec promotion scope
 
-**Resolution**: promote `notes/proposals/ci-cd-pipeline.md` → `docs/specs/ci-pipeline.md` v1.0.0, scoping the spec to CI-only. Release-automation / OSSF-Scorecard / CodeQL / Windows-CI framing **does not** carry forward to the spec — those stay in the archived proposal as historical context for future workplans. Stories file archives alongside the proposal.
+**Resolution**: promote `notes/proposals/ci-cd-pipeline.md` → `engineering/specs/ci-pipeline.md` v1.0.0, scoping the spec to CI-only. Release-automation / OSSF-Scorecard / CodeQL / Windows-CI framing **does not** carry forward to the spec — those stay in the archived proposal as historical context for future workplans. Stories file archives alongside the proposal.
 
-**Sections to carry forward to `docs/specs/ci-pipeline.md`**:
+**Sections to carry forward to `engineering/specs/ci-pipeline.md`**:
 
 - **Overview** — rewritten to scope to CI-only; remove the "lays groundwork for future release automation" framing toward "CI is the round-5-shipping piece; release automation is round-6+ workstream tracked in the backlog."
 - **Behavior § Primary Workflow: CI Pipeline** — full carry-forward with concrete SHAs from Resolution A inlined into § Action Selection.
@@ -233,13 +233,13 @@ updates:
 
 **Stories file disposition** (matches step-12 Resolution H): `notes/proposals/ci-cd-pipeline-stories.md` → `notes/proposals/archive/ci-cd-pipeline-stories.md`. No content change — its acceptance criteria absorb into the spec's § Edge Cases / § Examples sections (already present in narrative form) plus this workplan's § Shipping criteria.
 
-**ADR strategy**: **no new ADR for step 13**. The CI pipeline is process / infrastructure, not a daemon-architecture decision. Existing ADRs (0001–0013) all govern daemon shape; adding ADR-0014 for "we have CI" would dilute the ADR layer's load-bearing role. The promoted spec at `docs/specs/ci-pipeline.md` is the canonical artifact. If a load-bearing principle surfaces during build (e.g., "all releases ride CI green" as a project-wide rule), surface as a `coordinator-only` soft flag at boundary; ADR-0014 can land as a step-13 boundary follow-up if warranted, not as a precondition.
+**ADR strategy**: **no new ADR for step 13**. The CI pipeline is process / infrastructure, not a daemon-architecture decision. Existing ADRs (0001–0013) all govern daemon shape; adding ADR-0014 for "we have CI" would dilute the ADR layer's load-bearing role. The promoted spec at `engineering/specs/ci-pipeline.md` is the canonical artifact. If a load-bearing principle surfaces during build (e.g., "all releases ride CI green" as a project-wide rule), surface as a `coordinator-only` soft flag at boundary; ADR-0014 can land as a step-13 boundary follow-up if warranted, not as a precondition.
 
 **Cross-references** to update at promotion (Task 13.1 verifies each at task-time):
 
-- `docs/architecture/overview.md` — add a one-sentence note in § Quality Attributes (or wherever the project-level quality framing lives) referencing the new spec as the project's CI gate. Cross-reference: `docs/specs/ci-pipeline.md`.
-- `docs/reference/configuration.md` — no change anticipated (CI doesn't expose runtime configuration); verify-then-skip per the soft-flag self-correction pattern.
-- `docs/implementation/tech-stack.md` — verify-then-amend; the proposal's § Integration Points § Pre-existing Hypomnema Infrastructure references `tech-stack.md` as covering existing toolchain. If adding a one-line "CI runs the Justfile commands" pointer reads cleanly, do it; otherwise skip.
+- `engineering/architecture/overview.md` — add a one-sentence note in § Quality Attributes (or wherever the project-level quality framing lives) referencing the new spec as the project's CI gate. Cross-reference: `engineering/specs/ci-pipeline.md`.
+- `engineering/reference/configuration.md` — no change anticipated (CI doesn't expose runtime configuration); verify-then-skip per the soft-flag self-correction pattern.
+- `engineering/implementation/tech-stack.md` — verify-then-amend; the proposal's § Integration Points § Pre-existing Hypomnema Infrastructure references `tech-stack.md` as covering existing toolchain. If adding a one-line "CI runs the Justfile commands" pointer reads cleanly, do it; otherwise skip.
 - `notes/backlog.md` — strike the round-5 candidate "CI pipeline (GitHub Actions)" entry (already marked as pulled-into-round-5 per `backlog.md` line 21); add round-6 candidates that surface from Resolution E's deferrals (release automation, OSSF Scorecard, Windows CI matrix — all already present in `backlog.md` § Round-6 candidates per the current state, but verify).
 - The proposal at `notes/proposals/ci-cd-pipeline.md` is moved to `notes/proposals/archive/ci-cd-pipeline.md` per the proposals lifecycle in [`notes/proposals/README.md`](../proposals/README.md).
 
@@ -285,7 +285,7 @@ The 6-task decomposition is small for a step (rounds 1–4 averaged 7–8 tasks 
 **Scope**:
 
 - **Promote the spec** (Resolution E):
-  - Move `notes/proposals/ci-cd-pipeline.md` content → new file `docs/specs/ci-pipeline.md`. Bump `Version: 1.0.0` (kept; the proposal was already at v1.0.0 — bumping to v1.0.1 or higher is unnecessary since the spec hasn't shipped previously). `Status: Draft` → `Status: Approved`. `Date: 2026-04-28` → set to the actual ship date (likely 2026-04-28 or later).
+  - Move `notes/proposals/ci-cd-pipeline.md` content → new file `engineering/specs/ci-pipeline.md`. Bump `Version: 1.0.0` (kept; the proposal was already at v1.0.0 — bumping to v1.0.1 or higher is unnecessary since the spec hasn't shipped previously). `Status: Draft` → `Status: Approved`. `Date: 2026-04-28` → set to the actual ship date (likely 2026-04-28 or later).
   - Apply the section carry-forward / drop list from Resolution E.
   - Inline the four pinned-action SHAs (Resolution A) into § Action Selection Rationale.
   - Inline the `[profile.ci]` shape (Resolution B) into § Cargo Nextest Integration.
@@ -293,17 +293,17 @@ The 6-task decomposition is small for a step (rounds 1–4 averaged 7–8 tasks 
   - Promote the existing § Integration Points § External GitHub Features § Branch Protection Integration content to a top-level **§ Branch Protection** section. Document recommended GitHub UI configuration: status checks `format`, `lint`, `test (ubuntu-latest)`, `test (macos-latest)`; require conversation resolution; require linear history (or whatever the project's git policy is — verify at task time by reading the existing `notes/coordinator-playbook.md` § COORDINATOR or human's git policy notes; default to "require all status checks to pass before merge, allow administrator override for CI-infrastructure issues" per the proposal's shipping language).
   - Add a § Revision History entry: `1.0.0 | <date> | Promoted from notes/proposals/ci-cd-pipeline.md (was Draft 1.0.0 dated 2026-04-28). Round-5 step 13 workplan resolutions: Resolution A (SHAs pinned with verified commit hashes), Resolution B (.config/nextest.toml ci profile + JUnit XML), Resolution C (rust-toolchain.toml drives toolchain via dtolnay/rust-toolchain action), Resolution D (Dependabot weekly + grouped minor/patch + cargo + github-actions ecosystems), Resolution E (CI-only scope; release automation framing stays in archived proposal).`
   - Rewrite cross-references to LDS-relative paths per `_template.md` conventions: `../docs/...` → `../{layer}/...` (verify each at task time).
-  - Add a § Related Documents section with cross-links to `docs/architecture/overview.md`, `docs/implementation/tech-stack.md`, `docs/decisions/0005-local-everything.md` (the trust-boundary ADR that the project-level scope inherits — even though CI is process, the "no external services beyond GitHub" framing aligns with ADR-0005's spirit). Add the Xcind reference URL.
+  - Add a § Related Documents section with cross-links to `engineering/architecture/overview.md`, `engineering/implementation/tech-stack.md`, `engineering/decisions/0005-local-everything.md` (the trust-boundary ADR that the project-level scope inherits — even though CI is process, the "no external services beyond GitHub" framing aligns with ADR-0005's spirit). Add the Xcind reference URL.
 
 - **Move the original proposal**: `notes/proposals/ci-cd-pipeline.md` → `notes/proposals/archive/ci-cd-pipeline.md` (no content change; the file's role is done). The dropped sections (release automation, OSSF Scorecard framing, etc.) live here as the historical record per Resolution E.
 
 - **Archive the stories file**: `notes/proposals/ci-cd-pipeline-stories.md` → `notes/proposals/archive/ci-cd-pipeline-stories.md` (no content change).
 
-- **Sync `docs/architecture/overview.md`**:
+- **Sync `engineering/architecture/overview.md`**:
   - Add a one-sentence reference to the new spec in the Quality Attributes / project-level framing section. The location depends on the file's current shape — verify at task time. If the existing arch overview has a "Quality Gates" or "Build & Test" subsection, the sentence lands there; otherwise add a small new subsection.
-  - Cross-reference: `docs/specs/ci-pipeline.md`.
+  - Cross-reference: `engineering/specs/ci-pipeline.md`.
 
-- **Verify-then-amend `docs/implementation/tech-stack.md`**: if the existing tech-stack doc references the Justfile commands (`just lint`, `just test`, `just fmt`) without acknowledging that CI now runs the same commands, add a one-sentence cross-reference. If the doc already covers CI generically (unlikely; CI didn't exist), add a brief subsection. If the addition reads forced, skip per the soft-flag self-correction pattern.
+- **Verify-then-amend `engineering/implementation/tech-stack.md`**: if the existing tech-stack doc references the Justfile commands (`just lint`, `just test`, `just fmt`) without acknowledging that CI now runs the same commands, add a one-sentence cross-reference. If the doc already covers CI generically (unlikely; CI didn't exist), add a brief subsection. If the addition reads forced, skip per the soft-flag self-correction pattern.
 
 - **Update `notes/backlog.md`**:
   - Verify the "CI pipeline (GitHub Actions)" entry under § Round-5 candidates is already struck through (per current `backlog.md` line 21). If not, strike it.
@@ -315,12 +315,12 @@ The 6-task decomposition is small for a step (rounds 1–4 averaged 7–8 tasks 
 **Tests**: doc-only; no code tests in this task. Verify post-edit:
 - `cargo doc --no-deps` runs cleanly (catches any rustdoc cross-link breakage if markdown paths get referenced from doc-comments).
 - No broken cross-references in the promoted spec: spot-check 5 random cross-refs.
-- `find docs/ -name "*.md" -exec grep -l 'docs/specs/ci-pipeline' {} \;` returns at least one match (the arch overview cross-ref).
+- `find docs/ -name "*.md" -exec grep -l 'engineering/specs/ci-pipeline' {} \;` returns at least one match (the arch overview cross-ref).
 
 **Files touched**:
-- New: `docs/specs/ci-pipeline.md`, `notes/proposals/archive/ci-cd-pipeline.md`, `notes/proposals/archive/ci-cd-pipeline-stories.md`.
+- New: `engineering/specs/ci-pipeline.md`, `notes/proposals/archive/ci-cd-pipeline.md`, `notes/proposals/archive/ci-cd-pipeline-stories.md`.
 - Removed: `notes/proposals/ci-cd-pipeline.md`, `notes/proposals/ci-cd-pipeline-stories.md` (now in archive).
-- Edited: `docs/architecture/overview.md`, `notes/backlog.md`, possibly `docs/implementation/tech-stack.md` (verify-then-amend).
+- Edited: `engineering/architecture/overview.md`, `notes/backlog.md`, possibly `engineering/implementation/tech-stack.md` (verify-then-amend).
 
 **Dependencies**: none. Lands first; the canonical foundation for tasks 13.2–13.5.
 
@@ -499,7 +499,7 @@ jobs:
 
 - **Push the workflow + dependabot files to a feature branch**, not directly to `main`. Branch name: `step-13-ci-pipeline-smoke` (or whatever the human prefers — clarify before push if ambiguous).
 
-- **Open a PR against `main`** with the four files (`docs/specs/ci-pipeline.md`, `.config/nextest.toml`, `.github/workflows/ci.yml`, `.github/dependabot.yml`) plus any cross-reference edits from Task 13.1. The PR triggers the CI workflow; observe.
+- **Open a PR against `main`** with the four files (`engineering/specs/ci-pipeline.md`, `.config/nextest.toml`, `.github/workflows/ci.yml`, `.github/dependabot.yml`) plus any cross-reference edits from Task 13.1. The PR triggers the CI workflow; observe.
 
 - **Verify each job runs green**:
   - `format (ubuntu-latest)` — `cargo fmt --check` passes.
@@ -542,9 +542,9 @@ jobs:
 
 **Scope**:
 
-- **Verify `docs/specs/ci-pipeline.md`** v1.0.0 from Task 13.1 is consistent with shipped reality. Apply the round-3-step-10 "soft-flag self-correction at boundary" pattern: read the current file, compare against the actual workflow YAML + nextest config + dependabot config that shipped, only edit if drift is real.
+- **Verify `engineering/specs/ci-pipeline.md`** v1.0.0 from Task 13.1 is consistent with shipped reality. Apply the round-3-step-10 "soft-flag self-correction at boundary" pattern: read the current file, compare against the actual workflow YAML + nextest config + dependabot config that shipped, only edit if drift is real.
 
-- **Verify `docs/architecture/overview.md`** cross-reference from Task 13.1 reads cleanly post-shipped. Same verify-before-editing pattern.
+- **Verify `engineering/architecture/overview.md`** cross-reference from Task 13.1 reads cleanly post-shipped. Same verify-before-editing pattern.
 
 - **Verify `notes/backlog.md`** updates from Task 13.1 are still accurate after any iteration in 13.5.
 
@@ -567,7 +567,7 @@ jobs:
 
 **Tests**: doc-only; no code tests in this task. `cargo doc --no-deps` runs cleanly post-edit (defensive check).
 
-**Files touched**: `notes/roadmap/roadmap-5.md`, `notes/project-planning-workflow-notes.md` (per-step retro append), possibly `docs/specs/ci-pipeline.md` (verify-then-amend), `docs/architecture/overview.md` (verify-then-amend), `notes/backlog.md`. The workplan archive itself (`notes/roadmap/step-13-workplan.md` → `notes/roadmap/archive/step-13-workplan.md`) is part of the post-task boundary ritual run by the coordinator after this task ships.
+**Files touched**: `notes/roadmap/roadmap-5.md`, `notes/project-planning-workflow-notes.md` (per-step retro append), possibly `engineering/specs/ci-pipeline.md` (verify-then-amend), `engineering/architecture/overview.md` (verify-then-amend), `notes/backlog.md`. The workplan archive itself (`notes/roadmap/step-13-workplan.md` → `notes/roadmap/archive/step-13-workplan.md`) is part of the post-task boundary ritual run by the coordinator after this task ships.
 
 **Dependencies**: 13.1–13.5. Lands last.
 
@@ -586,9 +586,9 @@ The step ships when **all** of these hold:
 - [ ] All three jobs run green against the feature branch (Task 13.5) and stay green when the PR merges to `main`.
 - [ ] `.github/dependabot.yml` exists, passes GitHub's validation, and shows two active ecosystems (`cargo` + `github-actions`) in the GitHub UI Dependabot tab post-merge.
 - [ ] `.config/nextest.toml` exists with `[profile.ci]` block; local `cargo nextest run` (default) and `cargo nextest run --profile ci` both pass against the current suite.
-- [ ] `docs/specs/ci-pipeline.md` v1.0.0 exists, status `Approved`, with all five workplan-time resolutions baked in (SHAs, nextest profile, rust-toolchain.toml interaction, dependabot grouping, CI-only scope cut). § Branch Protection section documents recommended GitHub UI configuration.
+- [ ] `engineering/specs/ci-pipeline.md` v1.0.0 exists, status `Approved`, with all five workplan-time resolutions baked in (SHAs, nextest profile, rust-toolchain.toml interaction, dependabot grouping, CI-only scope cut). § Branch Protection section documents recommended GitHub UI configuration.
 - [ ] `notes/proposals/ci-cd-pipeline.md` and `notes/proposals/ci-cd-pipeline-stories.md` archived to `notes/proposals/archive/`.
-- [ ] `docs/architecture/overview.md` references the new CI spec as a project quality gate (one-sentence cross-reference).
+- [ ] `engineering/architecture/overview.md` references the new CI spec as a project quality gate (one-sentence cross-reference).
 - [ ] Negative-fingerprint: `rg 'release\.yml|cross-compile|cargo-dist|goreleaser' .github/` returns zero matches.
 - [ ] Positive-fingerprint: `rg 'cargo nextest run --profile ci' .github/` returns at least one match (the test job invocation); `rg '34e114876b0b11c390a56381ad16ebd13914f8d5' .github/` returns at least three matches (one per job using `actions/checkout`); `rg 'transport-streamable-http' .github/` returns zero matches (no daemon-internal references in CI files).
 - [ ] All four pinned-action SHAs match Resolution A's verified values (or any task-time-resolved drift documented in Task 13.3's results comment).
@@ -628,7 +628,7 @@ The five workplan-time deferred decisions per [`roadmap-5.md`](./roadmap-5.md) �
 - **Resolution D** — Dependabot PR frequency and grouping: weekly Monday 06:00 PT; group minor+patch into one PR per ecosystem; majors as separate PRs. Two ecosystems: `cargo` + `github-actions`.
 - **Resolution E** — Spec promotion scope: CI-only. Release-automation framing stays in archived proposal; stories file archives alongside. No new ADR.
 
-The promoted spec at `docs/specs/ci-pipeline.md` v1.0.0 ships with these resolutions baked in. § Open Questions retains only the deferred ones (test-suite-reliability monitoring, performance-vs-coverage tradeoff). Future rounds can pull deferred-OQ resolutions without a canon rewrite — the round-3/4 LDS pattern.
+The promoted spec at `engineering/specs/ci-pipeline.md` v1.0.0 ships with these resolutions baked in. § Open Questions retains only the deferred ones (test-suite-reliability monitoring, performance-vs-coverage tradeoff). Future rounds can pull deferred-OQ resolutions without a canon rewrite — the round-3/4 LDS pattern.
 
 ---
 

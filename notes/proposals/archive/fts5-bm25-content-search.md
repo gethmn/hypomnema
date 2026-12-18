@@ -10,15 +10,15 @@
 
 FTS5 / BM25 content search adds a ranked lexical path to `search_content` so agents can ask token-shaped questions like "notes mentioning vector indexes and SQLite" and get the most relevant files first, instead of scanning `files.content` with substring or regex and returning path order. The feature is motivated by the qmd comparison in [`notes/qmd-comparison.md`](../qmd-comparison.md): qmd's FTS5 + BM25 layer is a low-architecture-cost retrieval-quality upgrade Hypomnema can borrow because SQLite is already the per-vault store.
 
-This is an additive amendment candidate for [`docs/specs/content-search.md`](../../docs/specs/content-search.md), not a new top-level search mode. `search_filesystem`, `search_content`, and `search_semantic` remain the three peer operations from ADR-0004. Exact substring and regex behavior remain available because the existing content-search contract is grep-shaped; ranked FTS5 answers a different lexical question and must not silently replace exact verification.
+This is an additive amendment candidate for [`engineering/specs/content-search.md`](../../engineering/specs/content-search.md), not a new top-level search mode. `search_filesystem`, `search_content`, and `search_semantic` remain the three peer operations from ADR-0004. Exact substring and regex behavior remain available because the existing content-search contract is grep-shaped; ranked FTS5 answers a different lexical question and must not silently replace exact verification.
 
 **Related Documents**:
-- [ADR-0004: Three Search Modes as Peers](../../docs/decisions/0004-three-search-modes-as-peers.md)
-- [ADR-0006: Daemon State Lives Outside the Watched Directory](../../docs/decisions/0006-outbox-outside-watched-directory.md)
-- [ADR-0007: sqlite-vec over Lance, qdrant, and Other Vector Stores](../../docs/decisions/0007-sqlite-vec-over-alternatives.md)
-- [Content Search Specification](../../docs/specs/content-search.md)
-- [Architecture: Search API](../../docs/architecture/overview.md#search-api)
-- [Implementation: spawn_blocking for rusqlite](../../docs/implementation/tech-stack.md#spawn_blocking-for-rusqlite)
+- [ADR-0004: Three Search Modes as Peers](../../engineering/decisions/0004-three-search-modes-as-peers.md)
+- [ADR-0006: Daemon State Lives Outside the Watched Directory](../../engineering/decisions/0006-outbox-outside-watched-directory.md)
+- [ADR-0007: sqlite-vec over Lance, qdrant, and Other Vector Stores](../../engineering/decisions/0007-sqlite-vec-over-alternatives.md)
+- [Content Search Specification](../../engineering/specs/content-search.md)
+- [Architecture: Search API](../../engineering/architecture/overview.md#search-api)
+- [Implementation: spawn_blocking for rusqlite](../../engineering/implementation/tech-stack.md#spawn_blocking-for-rusqlite)
 
 ---
 

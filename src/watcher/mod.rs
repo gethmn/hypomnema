@@ -237,7 +237,7 @@ pub async fn run_consumer(
 /// produce `created` events. On an up-to-date vault every `reindex_path`
 /// returns `HashUnchanged`, which `apply_event` silently swallows — that is
 /// the documented "rescan-without-rebuild on a quiet vault produces few
-/// events" edge case (see `docs/specs/vault-management.md` § rescan and
+/// events" edge case (see `engineering/specs/vault-management.md` § rescan and
 /// `notes/roadmap/step-11-workplan.md` § Task 11.2 cold-start emission
 /// policy). Operators wanting cold-start emission for every file should
 /// pair `rescan` with `reset --rebuild`, which clears `content_hash` and

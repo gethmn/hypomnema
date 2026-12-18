@@ -80,8 +80,8 @@ All three are resolved in `notes/roadmap/step-24-workplan.md` § Workplan-Time D
 - **Startup sequence**: `src/bin/hmnd.rs:111-119`
 - **Status API types**: `src/api/types.rs`
 - **Status handler**: `src/api/status.rs`
-- **Partial-results hint precedent**: `docs/specs/semantic-search.md` §263–271
-- **Indexing ADR**: `docs/decisions/0003-indexing-in-the-daemon.md`
+- **Partial-results hint precedent**: `engineering/specs/semantic-search.md` §263–271
+- **Indexing ADR**: `engineering/decisions/0003-indexing-in-the-daemon.md`
 
 ---
 

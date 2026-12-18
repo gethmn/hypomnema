@@ -10,7 +10,7 @@ Comparison of [Hypomnema](https://github.com/gethmn/hypomnema) and [qmd](https:/
 
 - **Vault-agnostic Markdown indexing.** Neither hardcodes Obsidian. Both treat the watched/indexed directory as just "a folder of `.md` files." qmd extends this to code files; Hypomnema is `.md`-only by spec.
 - **MCP as a first-class consumer surface.** Both ship a real MCP server (qmd via `@modelcontextprotocol/sdk`, Hypomnema via [rmcp](../Cargo.toml)) with tool routes for search. Both expose Streamable HTTP MCP transports for browser-hosted/remote agents.
-- **SQLite + sqlite-vec for vector storage.** Identical foundation — Hypomnema is bound by [ADR-0007](../docs/decisions/0007-sqlite-vec-immutable-dimension.md) to immutable dimensions; qmd does the same via its bundled `vectors_vec` virtual table.
+- **SQLite + sqlite-vec for vector storage.** Identical foundation — Hypomnema is bound by [ADR-0007](../engineering/decisions/0007-sqlite-vec-immutable-dimension.md) to immutable dimensions; qmd does the same via its bundled `vectors_vec` virtual table.
 - **Lexical search via SQLite-native primitives.** qmd uses FTS5 with Porter stemming; Hypomnema does substring/regex matching against `files.content` ([`src/search/content.rs`](../src/search/content.rs)). Same database, different lexical strategy.
 - **Pluggable embedding models.** Both isolate the embedding backend behind a clean boundary — Hypomnema's [`Embedder` trait](../src/embedding.rs), qmd's GGUF/node-llama-cpp wrapper.
 
@@ -18,7 +18,7 @@ Comparison of [Hypomnema](https://github.com/gethmn/hypomnema) and [qmd](https:/
 
 ### Freshness: watch-and-push vs. pull-and-batch
 
-The single largest design split. Hypomnema is built around `notify-debouncer-full` — a long-running daemon whose job is to *react* to filesystem changes and emit a [change-event outbox](../src/outbox/writer.rs). qmd has **no watcher at all**: indexing is explicit (`qmd update` + `qmd embed`), with cron or `update:` shell hooks doing the freshness work. qmd's HTTP daemon mode keeps *models* loaded in VRAM, not the *index* in sync. Hypomnema's [outbox](../docs/specs/change-events.md) is a capability qmd entirely lacks.
+The single largest design split. Hypomnema is built around `notify-debouncer-full` — a long-running daemon whose job is to *react* to filesystem changes and emit a [change-event outbox](../src/outbox/writer.rs). qmd has **no watcher at all**: indexing is explicit (`qmd update` + `qmd embed`), with cron or `update:` shell hooks doing the freshness work. qmd's HTTP daemon mode keeps *models* loaded in VRAM, not the *index* in sync. Hypomnema's [outbox](../engineering/specs/change-events.md) is a capability qmd entirely lacks.
 
 This is a genuine philosophical difference, not just a missing feature. qmd's model is "search this set as it was when you last ran update"; Hypomnema's model is "this set, live."
 
@@ -39,7 +39,7 @@ qmd has clearly invested in retrieval quality — including a **fine-tuned query
 
 ### Deployment surface and weight
 
-qmd ships **three** modes from one package — CLI, MCP server (stdio or HTTP daemon), and a TypeScript SDK (`createStore({ ... })`). Hypomnema is two binaries ([per ADR-0008](../docs/decisions/0008-two-binary-daemon-plus-cli.md)): the [`hmnd` daemon](../src/bin/hmnd.rs) and [`hmn` thin client](../src/bin/hmn.rs). There's no library-mode story — Hypomnema assumes a daemon is running.
+qmd ships **three** modes from one package — CLI, MCP server (stdio or HTTP daemon), and a TypeScript SDK (`createStore({ ... })`). Hypomnema is two binaries ([per ADR-0008](../engineering/decisions/0008-two-binary-daemon-plus-cli.md)): the [`hmnd` daemon](../src/bin/hmnd.rs) and [`hmn` thin client](../src/bin/hmn.rs). There's no library-mode story — Hypomnema assumes a daemon is running.
 
 Weight asymmetry is significant: qmd ships ~2 GB of GGUF models (embedding + reranker + query expansion) that auto-download on first use. Hypomnema delegates embedding to an external OpenAI-compatible HTTP service (configured in [`embedding.endpoint`](../src/config.rs)) — no local models in the daemon's address space. If your embedding service is `llama.cpp` on `localhost:8080`, the deployments end up similar in resource footprint; if it's a hosted endpoint, Hypomnema is much lighter.
 

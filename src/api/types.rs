@@ -233,7 +233,7 @@ pub struct SemanticDocumentResultJson {
 /// `api::search`). Repeating them on
 /// each chunk would be pure duplication, so the source reference lives only on
 /// the parent. Flat chunk-mode results ([`SemanticResultJson`]) carry both
-/// because they have no parent. See `docs/specs/semantic-search.md`
+/// because they have no parent. See `engineering/specs/semantic-search.md`
 /// § "Evidence chunk fields".
 #[derive(Debug, Clone, Serialize, Deserialize, schemars::JsonSchema)]
 #[schemars(crate = "rmcp::schemars")]
@@ -426,7 +426,7 @@ pub struct DebugChunksSummary {
 
 // ===== Cross-vault partial-results diagnostics =====
 //
-// Pinned to docs/specs/vault-management.md § Cross-Vault Search Semantics §
+// Pinned to engineering/specs/vault-management.md § Cross-Vault Search Semantics §
 // Partial-failure handling (workplan § A.6/A.7/A.8). Embedded as
 // `partial_results: Option<...>` on every search response envelope; absent
 // from the wire when no per-vault search was skipped or failed.
@@ -518,7 +518,7 @@ pub struct EmbeddingHealth {
 
 // ===== Vault control-plane request/response shapes =====
 //
-// Wire shapes pinned to docs/specs/vault-management.md § Control-Plane HTTP
+// Wire shapes pinned to engineering/specs/vault-management.md § Control-Plane HTTP
 // Wire Shapes. Step 10 ships the minimal `VaultRow` projection (no
 // `file_count` / `last_indexed_at`); the spec marks those fields optional.
 
@@ -917,7 +917,7 @@ mod tests {
         // document carries `path`/`content_hash` and every chunk shares the
         // parent's values (the grouping key). This is an intentional contract,
         // not accidental drift — see SemanticEvidenceChunkJson docs and
-        // docs/specs/semantic-search.md § "Evidence chunk fields".
+        // engineering/specs/semantic-search.md § "Evidence chunk fields".
         assert!(
             chunk.get("path").is_none(),
             "evidence chunk must not emit `path` (lives on parent document)"

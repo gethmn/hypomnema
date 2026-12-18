@@ -68,7 +68,7 @@ limit: 10
 
 `query_mode: "direct"` preserves current behavior. `query_mode: "hyde"` makes the daemon call a configured generation endpoint, embed the generated hypothetical document, and search with that vector.
 
-This would likely amend `docs/specs/semantic-search.md`, `docs/reference/configuration.md`, and `docs/reference/cli.md`.
+This would likely amend `engineering/specs/semantic-search.md`, `engineering/reference/configuration.md`, and `engineering/reference/cli.md`.
 
 ## Design Impact
 
@@ -117,6 +117,6 @@ Recommended priority path:
 
 ## Related Documents
 
-- [`docs/specs/semantic-search.md`](../../docs/specs/semantic-search.md)
+- [`engineering/specs/semantic-search.md`](../../engineering/specs/semantic-search.md)
 - [`notes/qmd-comparison.md`](../qmd-comparison.md)
 - [`notes/proposals/fts5-bm25-content-search.md`](./fts5-bm25-content-search.md)

@@ -7,7 +7,7 @@
 This doc verifies that file changes inside each vault produce the
 expected outbox events on the matching per-vault outbox file, and that
 ignored paths produce silence. The event envelope shape lives in
-[`docs/specs/change-events.md`](../../docs/specs/change-events.md);
+[`engineering/specs/change-events.md`](../../engineering/specs/change-events.md);
 this doc only checks behavior.
 
 Throughout, `<VAULT_A>` is the absolute path to
@@ -215,6 +215,6 @@ under the corresponding vault's subdirectory.
 report the per-vault outbox path and current byte size in their
 detail blocks (when the daemon's response includes them — the schema
 fields are documented in
-[`docs/specs/vault-management.md` § Control-Plane HTTP Wire Shapes](../../docs/specs/vault-management.md#control-plane-http-wire-shapes)).
+[`engineering/specs/vault-management.md` § Control-Plane HTTP Wire Shapes](../../engineering/specs/vault-management.md#control-plane-http-wire-shapes)).
 
 You're ready for [`03-search.md`](./03-search.md).

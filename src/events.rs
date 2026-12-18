@@ -4,7 +4,7 @@
 //! events from a bounded `tokio::sync::broadcast` channel; disconnected
 //! clients recover by querying current index state via the search/vault APIs.
 //!
-//! See `docs/specs/change-events.md` for the full wire-shape contract.
+//! See `engineering/specs/change-events.md` for the full wire-shape contract.
 
 use chrono::{SecondsFormat, Utc};
 use serde::{Deserialize, Serialize};
@@ -36,7 +36,7 @@ pub enum EventType {
 
 /// A `file_changed` event envelope.
 ///
-/// Wire shape (per `docs/specs/change-events.md` § Event Envelope):
+/// Wire shape (per `engineering/specs/change-events.md` § Event Envelope):
 /// ```json
 /// {
 ///   "type": "file_changed",
@@ -78,7 +78,7 @@ impl FileChangedEvent {
 
 /// A `stream_lagged` control event.
 ///
-/// Wire shape (per `docs/specs/change-events.md` § Stream Control Events):
+/// Wire shape (per `engineering/specs/change-events.md` § Stream Control Events):
 /// ```json
 /// {
 ///   "type": "stream_lagged",

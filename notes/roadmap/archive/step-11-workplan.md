@@ -20,7 +20,7 @@
 
 `hmnd` exposes the **remaining five lifecycle operations** (`pause`, `resume`, `reset`, `rename`, `rescan`) over its three transports — HTTP, the `hmn` CLI, and MCP tools — on top of step 10's create/list/status/terminate foundation. The v0 standalone `hmnd scan` subcommand is removed; its behavior is subsumed by `hmn vault rescan [NAME|ID]` per ADR-0011.
 
-**Operations shipping in step 11**: `pause`, `resume`, `reset`, `rename`, `rescan`. Their wire shapes are already pinned in [`docs/specs/vault-management.md`](../../../docs/specs/vault-management.md) v1.0.0 (committed at step 10) — this step ships against the spec, not at the spec's edge. **No spec amendments anticipated** unless implementation surfaces a contract surprise (in which case `vault-management.md` → 1.1.0 is the natural recovery, no ADR needed; flagged in step-10 retro § Step-boundary follow-ups).
+**Operations shipping in step 11**: `pause`, `resume`, `reset`, `rename`, `rescan`. Their wire shapes are already pinned in [`engineering/specs/vault-management.md`](../../../engineering/specs/vault-management.md) v1.0.0 (committed at step 10) — this step ships against the spec, not at the spec's edge. **No spec amendments anticipated** unless implementation surfaces a contract surprise (in which case `vault-management.md` → 1.1.0 is the natural recovery, no ADR needed; flagged in step-10 retro § Step-boundary follow-ups).
 
 **Compose-layer (deferred to round 4)**: per Resolution A below. Spec § Compose-Style Declarative Layer (deferred) already covers the surface; round-3 ships without it. The deferral lets step 11 ship as a clean "full vault lifecycle" gate rather than mixing in a fundamentally additive layer that benefits from its own design pass.
 
@@ -65,7 +65,7 @@ The round-4-defer call is on a different axis — Compose is **fundamentally add
 
 **Resolution**: **ship `--rebuild` in step 11.** Implementation reuses migration 0004's existing pattern (DELETE chunks_vec, DELETE chunks, UPDATE files SET content_hash = '') applied at the per-vault store boundary, then triggers a rescan to re-embed.
 
-The vault-management spec already commits to `--rebuild` as a body field on `POST /vaults/{name_or_id}/reset` and the CLI flag (see [vault-management.md § reset (step 11)](../../../docs/specs/vault-management.md#reset-step-11): "With `--rebuild`, also drop and rebuild the per-vault `chunks` + `chunks_vec` tables (keeps `files`; preserves outbox)"). The implementation cost is the open question — and it's small:
+The vault-management spec already commits to `--rebuild` as a body field on `POST /vaults/{name_or_id}/reset` and the CLI flag (see [vault-management.md § reset (step 11)](../../../engineering/specs/vault-management.md#reset-step-11): "With `--rebuild`, also drop and rebuild the per-vault `chunks` + `chunks_vec` tables (keeps `files`; preserves outbox)"). The implementation cost is the open question — and it's small:
 
 **Implementation shape** (Task 11.2):
 
@@ -92,7 +92,7 @@ The vault-management spec already commits to `--rebuild` as a body field on `POS
 
 **Resolution**: **hard-remove in step 11.** No deprecation period.
 
-- [`docs/reference/cli.md`](../../../docs/reference/cli.md) already declares: "`hmnd scan` ... was removed in 0.2.0. Equivalent behavior is available via `hmn vault rescan [NAME|ID]` against a running daemon" (text added at step 10's boundary; forward-looking prose). Round 3 ships as v0.2.0 (per Resolution F below + boundary version-bump call); step 11 makes that prose true.
+- [`engineering/reference/cli.md`](../../../engineering/reference/cli.md) already declares: "`hmnd scan` ... was removed in 0.2.0. Equivalent behavior is available via `hmn vault rescan [NAME|ID]` against a running daemon" (text added at step 10's boundary; forward-looking prose). Round 3 ships as v0.2.0 (per Resolution F below + boundary version-bump call); step 11 makes that prose true.
 - Pre-v1.0, the project has no committed deprecation cycle (round 1 / round 2 / round 3 retros never invoked one). Round 3 is the right moment to settle: `hmn vault rescan [NAME|ID]` is the replacement and ships **contemporaneously** in this same step (Task 11.4 CLI / 11.3 HTTP / 11.5 MCP), so an operator pinning `hmnd scan` upgrades to `hmn vault rescan` in the same release that removes the old surface.
 - Operators running `hmnd scan` post-removal get a clean clap "unknown subcommand" error (`hmnd: unknown subcommand 'scan'. Try 'hmnd --help'.`); release notes / CHANGELOG point them at the migration. The round-3 boundary retro records this as the v0.x deprecation precedent.
 
@@ -101,7 +101,7 @@ The vault-management spec already commits to `--rebuild` as a body field on `POS
 - Remove the `Some(Command::Scan) => do_scan(&config).await` arm in `dispatch` ([`src/bin/hmnd.rs:69`](../../../src/bin/hmnd.rs)).
 - Remove the `do_scan` function in `src/bin/hmnd.rs` (and any helpers it pulls in that nothing else uses).
 - Update the `hmnd scan` reference in [`src/watcher/mod.rs:34`](../../../src/watcher/mod.rs) (module docstring) to reference `hmn vault rescan` instead.
-- Verify `docs/reference/cli.md` text is accurate (it already declares removal — the boundary doc agent re-reads it; if any "currently available as `hmnd scan`" prose still exists elsewhere, fix it).
+- Verify `engineering/reference/cli.md` text is accurate (it already declares removal — the boundary doc agent re-reads it; if any "currently available as `hmnd scan`" prose still exists elsewhere, fix it).
 - Verify no integration test still invokes `hmnd scan` (`grep -rn "hmnd scan" tests/`).
 
 This is intentionally a small standalone task (~50 LoC delta) because a clean bisect-anchor for "scan removed" is more valuable than burying it in another lifecycle op.
@@ -158,7 +158,7 @@ This workplan is projected at ~700–900 lines (smaller than step-10's 703 lines
 
 8. **`hmnd scan` reference in [`src/watcher/mod.rs:34`](../../../src/watcher/mod.rs)** module docstring needs update ("symlink inside the vault will be picked up by `hmnd scan` and on the…"). Task 11.6 changes this to reference `hmn vault rescan`.
 
-9. **`docs/reference/cli.md`** declares `hmnd scan` removed in 0.2.0 (lines verified at workplan-write). Task 11.8's boundary-doc agent re-reads to confirm consistency post-removal — applies the round-3-step-10 "soft-flag self-correction at boundary" pattern: verify the prose is actually current before editing.
+9. **`engineering/reference/cli.md`** declares `hmnd scan` removed in 0.2.0 (lines verified at workplan-write). Task 11.8's boundary-doc agent re-reads to confirm consistency post-removal — applies the round-3-step-10 "soft-flag self-correction at boundary" pattern: verify the prose is actually current before editing.
 
 10. **`enum Command`** in `src/cli.rs:30` currently has `Search`, `Status`, `Mcp`, `Vault { op: VaultOp }`. `enum VaultOp` at line 50 currently has `Create`, `List`, `Status`, `Terminate`. Task 11.4 adds five new `VaultOp` variants: `Pause`, `Resume`, `Reset`, `Rename`, `Rescan`. Verified by reading `src/cli.rs` at workplan-write. clap's nested-subcommand pattern carries unchanged from step 10.
 
@@ -488,8 +488,8 @@ The 8-task decomposition matches step 10's density. Per the round-1/2/3 default-
   - `vault_rescan(&self, Parameters(VaultRescanInput))` — input `{target: String}`.
 - Each method short-circuits to the structured `write_tools_disabled` error envelope when `self.enable_write_tools == false` (mirrors step-10 task 10.6's pattern verbatim).
 - Tool descriptions reference the relevant spec section. Examples:
-  - `vault_pause`: `"Pause a vault: stop its watcher and indexer; index preserved; vault silently skipped from default search scope. Disabled when [mcp] enable_write_tools = false. See docs/specs/vault-management.md § pause."`
-  - `vault_reset`: `"Reset a vault: clear last_error and restart watcher + indexer. With rebuild=true, also drop and rebuild chunks + chunks_vec (preserves files + outbox). Disabled when [mcp] enable_write_tools = false. See docs/specs/vault-management.md § reset."`
+  - `vault_pause`: `"Pause a vault: stop its watcher and indexer; index preserved; vault silently skipped from default search scope. Disabled when [mcp] enable_write_tools = false. See engineering/specs/vault-management.md § pause."`
+  - `vault_reset`: `"Reset a vault: clear last_error and restart watcher + indexer. With rebuild=true, also drop and rebuild chunks + chunks_vec (preserves files + outbox). Disabled when [mcp] enable_write_tools = false. See engineering/specs/vault-management.md § reset."`
 - Input types in [`src/api/types.rs`](../../../src/api/types.rs) (or a new `src/mcp/types.rs` module if the surface grows large; coordinator decides at task time):
   ```rust
   pub struct VaultPauseInput { pub target: String }
@@ -522,7 +522,7 @@ The 8-task decomposition matches step 10's density. Per the round-1/2/3 default-
 - Remove the `do_scan` async function (full body; verify via `cargo check` that nothing else calls it).
 - Remove any imports that become unused as a result (e.g., `Scanner`, `Store` imports may stay used by `run_daemon`; verify each at task time).
 - Update the module docstring in [`src/watcher/mod.rs:34`](../../../src/watcher/mod.rs) — replace `hmnd scan` reference with `hmn vault rescan`.
-- Verify `docs/reference/cli.md`'s `hmnd scan` removal note is accurate post-change. (Step-10 already declared "removed in 0.2.0"; this task makes that prose true. Apply the round-3-step-10 "soft-flag self-correction at boundary" pattern: verify the prose is current before editing.)
+- Verify `engineering/reference/cli.md`'s `hmnd scan` removal note is accurate post-change. (Step-10 already declared "removed in 0.2.0"; this task makes that prose true. Apply the round-3-step-10 "soft-flag self-correction at boundary" pattern: verify the prose is current before editing.)
 - Grep `tests/` for any `hmnd scan` references; update or remove. (Verified at workplan-write: no matches in `tests/scan.rs` for `hmnd scan` invocation; the test runs the daemon's scan logic via library APIs, not the CLI subcommand.)
 
 **Tests**:
@@ -587,15 +587,15 @@ The 8-task decomposition matches step 10's density. Per the round-1/2/3 default-
 
 **Scope**:
 
-- [`docs/reference/cli.md`](../../../docs/reference/cli.md):
+- [`engineering/reference/cli.md`](../../../engineering/reference/cli.md):
   - Add full subcommand documentation for `hmn vault {pause,resume,reset,rename,rescan}`. Each with flag reference, examples, exit codes, JSON output mode (`--json`).
   - Document the `--yes` confirmation behavior on `terminate`, `reset --rebuild`, `rescan`. (The existing `terminate --yes` doc carries forward; extend with the new ops.)
   - Verify the `hmnd scan` removal note (already present at doc step-10 boundary; verify-before-editing per step-10's "soft-flag self-correction at boundary" pattern).
-  - Cross-reference to `docs/specs/vault-management.md` for full operation semantics.
-- [`docs/reference/configuration.md`](../../../docs/reference/configuration.md):
+  - Cross-reference to `engineering/specs/vault-management.md` for full operation semantics.
+- [`engineering/reference/configuration.md`](../../../engineering/reference/configuration.md):
   - Verify `[mcp] enable_write_tools` documentation from step 10 still accurate; extend to mention the new write tools (`vault_pause` through `vault_rescan`) are gated by the same flag.
   - Verify `default_vault_name` documentation from step 9 still accurate.
-- [`docs/architecture/overview.md`](../../../docs/architecture/overview.md):
+- [`engineering/architecture/overview.md`](../../../engineering/architecture/overview.md):
   - Extend § Vault Manager / Control Plane (the section step-10 added) with the five new lifecycle ops + the per-vault `op_lock` acquisition pattern + the interior-mutability shape on `VaultRunner.entry`.
   - Document the rescan-channel pattern (if Task 11.2 adds one) under § Watcher / Indexer integration.
 - Update [`notes/roadmap/roadmap-3.md`](../roadmap-3.md) § Step 11 status:
@@ -610,7 +610,7 @@ The 8-task decomposition matches step 10's density. Per the round-1/2/3 default-
 
 **Tests**: doc-only; no code tests in this task. `cargo doc --no-deps` runs cleanly post-edit.
 
-**Files touched**: `docs/reference/cli.md`, `docs/reference/configuration.md`, `docs/architecture/overview.md`, `notes/roadmap/roadmap-3.md`, `notes/backlog.md`. (The workplan archive itself and the round-3 archival are part of the post-task boundary ritual run by the coordinator after this task ships.)
+**Files touched**: `engineering/reference/cli.md`, `engineering/reference/configuration.md`, `engineering/architecture/overview.md`, `notes/roadmap/roadmap-3.md`, `notes/backlog.md`. (The workplan archive itself and the round-3 archival are part of the post-task boundary ritual run by the coordinator after this task ships.)
 
 **Dependencies**: 11.1–11.7. Lands last.
 
@@ -644,8 +644,8 @@ The step ships when **all** of these hold:
 
 - **Compose-style declarative layer** (Resolution A): deferred to round 4. `notes/backlog.md` § Round 4 candidates lists it alongside MCP Streamable HTTP, agent-host integration, etc. The round-4 workplan pins format + merging rules.
 - **Round-4 flake-hardening pass** (carried forward from step-10 retro): pre-existing outbox flake (`tests/outbox.rs::rename_emits_deleted_then_created_lines`) needs investigation against macOS / Linux event-coalescing semantics. Step-11 does not touch this surface.
-- **`flake.nix` dylib provisioning** (carried forward from step-6 boundary): operator prereq for sqlite-vec dylib remains in `docs/reference/configuration.md`. Round-4 candidate.
-- **Cross-platform rename safety** (step-9 boundary follow-up): documented same-filesystem assumption in `docs/reference/configuration.md`. If a Windows operator surfaces, revisit.
+- **`flake.nix` dylib provisioning** (carried forward from step-6 boundary): operator prereq for sqlite-vec dylib remains in `engineering/reference/configuration.md`. Round-4 candidate.
+- **Cross-platform rename safety** (step-9 boundary follow-up): documented same-filesystem assumption in `engineering/reference/configuration.md`. If a Windows operator surfaces, revisit.
 - **CHANGELOG.md adoption**: round-3 shipping gate is a natural moment to settle whether the project starts a CHANGELOG. Round-4 candidate if not adopted at boundary.
 - **Multi-model embedding per vault**: spec § Open Questions; round-4+ if a use-case surfaces.
 - **MCP write-tool gating granularity**: step-10 committed to single `enable_write_tools` flag; per-tool gating is round-4+ if a use-case surfaces.

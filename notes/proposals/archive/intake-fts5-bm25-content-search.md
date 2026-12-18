@@ -20,10 +20,10 @@ Add a third matching strategy — `mode: "ranked"` — to `search_content` so ag
 |---|---|---|
 | `notes/proposals/fts5-bm25-content-search.md` | proposal | primary — defines the request/response contract, schema, validation, edge cases, and integration touchpoints |
 | `notes/proposals/fts5-bm25-content-search-stories.md` | stories | primary — five acceptance-criteria stories covering ranking, exact-search preservation, freshness, validation, cross-vault merge, plus three cross-story guardrails |
-| `docs/specs/content-search.md` | spec | background — canonical content-search contract this proposal amends (substring/regex/`mode` interplay; cross-vault merge; partial-results envelope) |
-| `docs/specs/vault-management.md` § Cross-Vault Search Semantics | spec | background — pinned cross-vault execution rules ranked mode must reuse (vault scope, ordering tie-break, partial-failure envelope, `vaults: []` rejection) |
-| `docs/decisions/0004-three-search-modes-as-peers.md` | ADR | background — three-mode peer model; ranked stays *inside* `search_content`, not a fourth peer |
-| `docs/decisions/0006-outbox-outside-watched-directory.md` | ADR | background — load-bearing: `files_fts` lives in per-vault `index.sqlite`, never the watched vault |
+| `engineering/specs/content-search.md` | spec | background — canonical content-search contract this proposal amends (substring/regex/`mode` interplay; cross-vault merge; partial-results envelope) |
+| `engineering/specs/vault-management.md` § Cross-Vault Search Semantics | spec | background — pinned cross-vault execution rules ranked mode must reuse (vault scope, ordering tie-break, partial-failure envelope, `vaults: []` rejection) |
+| `engineering/decisions/0004-three-search-modes-as-peers.md` | ADR | background — three-mode peer model; ranked stays *inside* `search_content`, not a fourth peer |
+| `engineering/decisions/0006-outbox-outside-watched-directory.md` | ADR | background — load-bearing: `files_fts` lives in per-vault `index.sqlite`, never the watched vault |
 | `notes/qmd-comparison.md` | comparison note | background — confirms FTS5 ships with `rusqlite` bundled SQLite (no new crate) and frames the retrieval-quality motivation |
 | `Cargo.toml` (`rusqlite = { … features = ["bundled", "load_extension"] }`) | manifest | background — FTS5 dependency already satisfied in tree |
 | `src/search/content.rs` | code | background — current substring/regex matcher, `ContentQuery` shape, `spawn_blocking` boundary, negative-fingerprint targets named in the proposal |
@@ -85,7 +85,7 @@ Land an additive `mode: "ranked"` for `search_content` backed by an external-con
 - [ ] Cross-vault merge for ranked mode: per-vault candidates collected up to `limit`, then merged by `(score asc, path asc, vault_id asc)`, then truncated to global `limit`; `truncated`, paused/errored skipping, and `partial_results` envelope reuse the existing cross-vault contract from `vault-management.md`.
 - [ ] `hmn search content "<query>" --mode ranked` works; legacy `--regex` (if present in the CLI) maps to `--mode regex`. No double-flagging accepted.
 - [ ] HTTP, stdio MCP, and HTTP MCP all expose the same request/response shape; transport layers do not fork ranked-mode behavior.
-- [ ] `docs/specs/content-search.md` updated to canonically describe `mode`, ranked semantics, the BM25 sign convention, the `score` / `rank` fields, the additional validation rules, and the additive amendment story.
+- [ ] `engineering/specs/content-search.md` updated to canonically describe `mode`, ranked semantics, the BM25 sign convention, the `score` / `rank` fields, the additional validation rules, and the additive amendment story.
 - [ ] All five Story acceptance criteria pass (ranking, exact-search preservation, freshness, validation, cross-vault merge).
 - [ ] All three cross-story guardrails verified manually at gate time.
 - [ ] Negative fingerprint clean: `rg "SELECT path, content FROM files" src/search/content.rs` is not the only content-search query path; `rg "ORDER BY path ASC" src/search/content.rs` is not the ordering used by `mode: "ranked"`; `rg "files_fts|bm25" src | rg -v "spawn_blocking|schema|test"` reviewed by hand.
@@ -100,7 +100,7 @@ Land an additive `mode: "ranked"` for `search_content` backed by an external-con
 
 - Decision: Tokenizer choice — `porter unicode61` vs plain `unicode61`
   - Source: Proposal § Open Questions, Story 1
-  - Why this step: Proposal draft uses `porter unicode61` because qmd does and Markdown notes are mostly prose. Code-heavy vaults may prefer no stemming. Resolve at workplan time with a small fixture comparison; the chosen value is the spec-canonical default and lives in `docs/specs/content-search.md`. A schema field for per-vault tokenizer override is **out of scope** for this step.
+  - Why this step: Proposal draft uses `porter unicode61` because qmd does and Markdown notes are mostly prose. Code-heavy vaults may prefer no stemming. Resolve at workplan time with a small fixture comparison; the chosen value is the spec-canonical default and lives in `engineering/specs/content-search.md`. A schema field for per-vault tokenizer override is **out of scope** for this step.
 
 - Decision: Whether ranked mode becomes the CLI default
   - Source: Proposal § Open Questions
@@ -164,7 +164,7 @@ No async/SQLite hazards beyond the standard `spawn_blocking` rule, which the pro
 | Proposal § Integration Points — Indexer | Step N | planned | Upsert/delete paths in `src/indexer/mod.rs` ~lines 533/540/556–586 |
 | Proposal § Integration Points — Search API | Step N | planned | HTTP + stdio MCP + HTTP MCP wire-shape parity |
 | Proposal § Integration Points — CLI | Step N | planned | `hmn search content … --mode ranked`; `--regex` legacy alias maps to `--mode regex` |
-| Proposal § Edge Cases — Tokenized search is not exact search | Step N (spec) | planned | Spec text in `docs/specs/content-search.md` documents this explicitly |
+| Proposal § Edge Cases — Tokenized search is not exact search | Step N (spec) | planned | Spec text in `engineering/specs/content-search.md` documents this explicitly |
 | Proposal § Edge Cases — FTS index drift | Step N | planned | Migration backfill + transactional upsert guarantees freshness |
 | Proposal § Edge Cases — Prefix-scoped ranked search | Step N | planned | Prefix range filter applied to FTS candidate set before per-vault truncation |
 | Proposal § Edge Cases — SQLite score direction | Step N (spec) | planned | Spec documents BM25 sign convention; `rank` is the consumer-stable display field |
@@ -192,17 +192,17 @@ No async/SQLite hazards beyond the standard `spawn_blocking` rule, which the pro
   - Revisit trigger: A future proposal explicitly extending ranked search beyond file bodies.
 
 - Item: Frontmatter-only vs body-only match distinction
-  - Source: `docs/specs/content-search.md` § Open Questions
+  - Source: `engineering/specs/content-search.md` § Open Questions
   - Reason: Pre-existing question on the substring/regex side; ranked mode does not solve or worsen it. Out of scope.
   - Revisit trigger: A user surfaces a query case where frontmatter-vs-body distinction is load-bearing.
 
 - Item: Pagination / cursor across N independent FTS indexes
-  - Source: `docs/specs/content-search.md` § Open Questions, `docs/specs/vault-management.md` § Open Questions
+  - Source: `engineering/specs/content-search.md` § Open Questions, `engineering/specs/vault-management.md` § Open Questions
   - Reason: Cross-vault pagination is already deferred for substring/regex; ranked mode reuses the same `truncated: bool` envelope and inherits the deferral.
   - Revisit trigger: A future cross-vault search pagination round (already on the backlog).
 
 - Item: Streaming response shapes (chunked HTTP / SSE / NDJSON) for ranked mode
-  - Source: `docs/specs/content-search.md` § Open Questions
+  - Source: `engineering/specs/content-search.md` § Open Questions
   - Reason: Already deferred for the existing modes; ranked mode inherits the deferral.
   - Revisit trigger: High-vault-count deployments that need streaming.
 
@@ -213,7 +213,7 @@ No async/SQLite hazards beyond the standard `spawn_blocking` rule, which the pro
 
 - Item: A new ADR for the additive `mode` parameter
   - Source: This intake (LDS layer question)
-  - Reason: ADR-0004 already pins three search modes as peers and explicitly leaves matcher choice inside `search_content` open. Ranked mode is an additive matcher inside one peer, not a fourth peer — a spec amendment in `docs/specs/content-search.md` is the right LDS layer. An ADR is only needed if the design expands beyond the additive `mode` shape (e.g. promoting ranked to a fourth peer; ranked across `search_filesystem`).
+  - Reason: ADR-0004 already pins three search modes as peers and explicitly leaves matcher choice inside `search_content` open. Ranked mode is an additive matcher inside one peer, not a fourth peer — a spec amendment in `engineering/specs/content-search.md` is the right LDS layer. An ADR is only needed if the design expands beyond the additive `mode` shape (e.g. promoting ranked to a fourth peer; ranked across `search_filesystem`).
   - Revisit trigger: Workplan-time discovery that the additive shape doesn't survive contact with implementation.
 
 ---
@@ -227,7 +227,7 @@ No async/SQLite hazards beyond the standard `spawn_blocking` rule, which the pro
 
 - Question: What's the right tokenizer default — `porter unicode61` or `unicode61`?
   - Why it matters: Porter stemming improves prose-style query recall but conflates code identifiers (`searches` and `searched` would match `search`). Hypomnema vaults are mixed.
-  - Blocks roadmap? **No** — workplan-time deferred decision. Resolve with a small fixture comparison and pin the choice in `docs/specs/content-search.md`.
+  - Blocks roadmap? **No** — workplan-time deferred decision. Resolve with a small fixture comparison and pin the choice in `engineering/specs/content-search.md`.
   - Suggested owner: Task agent at workplan time.
 
 - Question: How are `files_fts` rows kept in sync during schema migration 0005's backfill on large vaults?
@@ -269,7 +269,7 @@ Rationale:
 5. **Risk is medium, not low.** Schema migration touches every existing vault, external-content FTS5 has a real-but-contained correctness hazard around rowid coupling, and indexer maintenance must be transactional. None of these are blockers — they are workplan-time deferred decisions with explicit fallbacks (contentless / duplicated-content; rebuild path). But this is heavier than the round-7 (deps-only) or round-8 (response-shaping-only) shape.
 
 6. **LDS layers touched**:
-   - Spec amendment in `docs/specs/content-search.md` (canonical)
+   - Spec amendment in `engineering/specs/content-search.md` (canonical)
    - **No new ADR needed** — additive matcher inside an existing peer; ADR-0004 still holds
    - Code in `src/store/schema.rs` (migration 0005), `src/store/mod.rs` (if FTS-aware helpers), `src/indexer/mod.rs` (upsert/delete maintenance), `src/search/content.rs` (ranked query path), `src/api/types.rs` + `src/api/search.rs` (wire shape + validation), `src/mcp/server.rs` + `src/mcp/backend*.rs` (MCP parity), `src/bin/hmn.rs` (CLI surface)
    - Tests: extend `src/search/content.rs` `#[cfg(test)]` for ranked-mode unit tests; add integration tests covering freshness (Story 3) and cross-vault merge (Story 5); update `src/api/tests.rs` for validation-error shapes; update `src/mcp/server.rs` round-trip tests for ranked mode.

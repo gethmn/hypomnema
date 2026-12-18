@@ -58,8 +58,8 @@ Two independent steps, can start in parallel:
 - All rusqlite access wrapped in `tokio::task::spawn_blocking`.
 - Negative fingerprint: `rg 'fs::read|tokio::fs::read|File::open' src/api src/search` returns no matches in content-retrieval handler path.
 - All nine intake stories pass acceptance criteria.
-- `docs/specs/content-retrieval.md` published (promoted from proposal).
-- `docs/specs/mcp-streamable-http.md` tool surface table amended to include `content_get`.
+- `engineering/specs/content-retrieval.md` published (promoted from proposal).
+- `engineering/specs/mcp-streamable-http.md` tool surface table amended to include `content_get`.
 - `cargo test` green; `cargo clippy -- -D warnings` clean.
 - Manual-testing fixture exercised.
 
@@ -93,7 +93,7 @@ Two independent steps, can start in parallel:
 - Cross-vault merge for ranked mode: collect per-vault candidates, merge by `(score asc, path asc, vault_id asc)`, truncate to global `limit`. Reuses existing partial-results envelope.
 - CLI: `hmn search content "<query>" --mode ranked` (no `--regex` flag in this step; legacy `regex: true` survives on wire).
 - HTTP, stdio MCP, HTTP MCP expose same request/response shape.
-- `docs/specs/content-search.md` updated to canonically describe `mode`, ranked semantics, BM25 sign convention, `score`/`rank` fields, validation rules.
+- `engineering/specs/content-search.md` updated to canonically describe `mode`, ranked semantics, BM25 sign convention, `score`/`rank` fields, validation rules.
 - All five intake stories pass acceptance criteria.
 - All three cross-story guardrails verified at gate time.
 - Negative fingerprints: `rg "SELECT path, content FROM files" src/search/content.rs` is not the only content-search query path; `rg "ORDER BY path ASC" src/search/content.rs` is not the ordering for ranked mode; `rg "files_fts|bm25" src | rg -v "spawn_blocking|schema|test"` reviewed by hand.

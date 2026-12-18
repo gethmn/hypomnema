@@ -54,7 +54,7 @@
 - The spec's preferred answer is immediate removal "before public release"; the project clearly meets that bar.
 - Story 3 has explicit acceptance criteria for the immediate-removal branch ("a config containing `embedding.extension_path` fails with an actionable unknown-field message that says sqlite-vec is bundled"). The serde error names the field; the docs and manual-testing fixture call out the migration path.
 
-**Files affected**: `src/config.rs` (drop the field, default fn, `VEC_EXT_PATH_ENV` const, `resolved_extension_path()` method); `tests/config.rs` (add a regression test for the unknown-field rejection); `docs/reference/configuration.md` (drop both the example and the env-var mapping table row); `notes/manual-testing/00-setup.md` (drop the sqlite-vec section); `notes/backlog.md` (strikethrough closure).
+**Files affected**: `src/config.rs` (drop the field, default fn, `VEC_EXT_PATH_ENV` const, `resolved_extension_path()` method); `tests/config.rs` (add a regression test for the unknown-field rejection); `engineering/reference/configuration.md` (drop both the example and the env-var mapping table row); `notes/manual-testing/00-setup.md` (drop the sqlite-vec section); `notes/backlog.md` (strikethrough closure).
 
 ### Decision 3 — Compile-time feature flag for dynamic loading
 
@@ -86,13 +86,13 @@
 
 ### Decision 5 — C-toolchain prerequisite documentation
 
-**Resolved**: Document the C-toolchain prerequisite for source installs in `docs/reference/configuration.md` § Prerequisites, alongside the `cargo install hypomnema` mention. The project does not have a dedicated `docs/installing.md` (verified by `find docs -maxdepth 2 -name 'install*'` — zero results); the closest install-context surface is `docs/reference/configuration.md` (which currently mentions extension_path as a prerequisite and will lose that text). Add a one-liner in the same prerequisites region.
+**Resolved**: Document the C-toolchain prerequisite for source installs in `engineering/reference/configuration.md` § Prerequisites, alongside the `cargo install hypomnema` mention. The project does not have a dedicated `docs/installing.md` (verified by `find docs -maxdepth 2 -name 'install*'` — zero results); the closest install-context surface is `engineering/reference/configuration.md` (which currently mentions extension_path as a prerequisite and will lose that text). Add a one-liner in the same prerequisites region.
 
-**One-liner content** (insert near the top of `docs/reference/configuration.md`):
+**One-liner content** (insert near the top of `engineering/reference/configuration.md`):
 
 > **Source-install prerequisite**: `cargo install hypomnema` builds sqlite-vec from C source via the `sqlite-vec` crate's `cc` build script. A working C compiler must be present on the host — `cc`/`clang`/`gcc` on Linux/macOS (Xcode Command Line Tools on macOS, `build-essential` on Debian/Ubuntu). Prebuilt-binary distributions, when they exist, hide this requirement.
 
-**Files affected**: `docs/reference/configuration.md`.
+**Files affected**: `engineering/reference/configuration.md`.
 
 ---
 
@@ -304,25 +304,25 @@ Tasks are numbered by phase and ordered by dependency. Each task names: file tar
 #### Task 5.1 — Update LDS canon for static bundling
 
 - **Files** (each is a discrete edit; one task because they all describe the same change and must move together):
-  - `docs/decisions/0007-sqlite-vec-over-alternatives.md` — append a `## Amendments` entry (or extend the existing one if present) noting that as of round 11, sqlite-vec is statically linked via the `sqlite-vec` Rust crate and registered with `sqlite3_auto_extension`; the vector store choice is unchanged. Update the "Two files" framing in the Decision section if it says the deployment is "Hypomnema binary plus sqlite-vec extension" — replace with "two binaries (`hmn` + `hmnd`) per ADR-0008; sqlite-vec is statically linked" (line 30 currently says "Two files. No service architecture.").
-  - `docs/reference/configuration.md` —
+  - `engineering/decisions/0007-sqlite-vec-over-alternatives.md` — append a `## Amendments` entry (or extend the existing one if present) noting that as of round 11, sqlite-vec is statically linked via the `sqlite-vec` Rust crate and registered with `sqlite3_auto_extension`; the vector store choice is unchanged. Update the "Two files" framing in the Decision section if it says the deployment is "Hypomnema binary plus sqlite-vec extension" — replace with "two binaries (`hmn` + `hmnd`) per ADR-0008; sqlite-vec is statically linked" (line 30 currently says "Two files. No service architecture.").
+  - `engineering/reference/configuration.md` —
     - Drop the `extension_path = "..."` example in the embedding section (line 61).
     - Drop the `extension_path` row from the field table (line 186).
     - Drop the env-var override row in the env-var mapping table (line 257).
     - Drop the "**sqlite-vec extension prerequisite**" paragraph (line 193).
     - Add the C-toolchain prerequisite one-liner from Decision 5 in a Prerequisites region near the top of the file.
-  - `docs/architecture/overview.md` —
+  - `engineering/architecture/overview.md` —
     - Line 51: change `Dynamic library loaded in-process` → `Statically linked into hmnd; registered with SQLite at startup`.
     - Line 290 (Deployability table): replace `Two self-contained binaries plus one extension file` with `Two self-contained binaries (sqlite-vec is statically linked into both)`. Drop the trailing `sqlite-vec as a .so/.dylib/.dll` clause.
-  - `docs/implementation/tech-stack.md` —
+  - `engineering/implementation/tech-stack.md` —
     - Line 21 (prose): change `persistence is rusqlite with the sqlite-vec extension loaded at runtime` → `persistence is rusqlite with sqlite-vec statically linked into the daemon and registered at startup`.
     - Lines 56–57 (Cargo snippet): drop `load_extension` from the rusqlite features; add a `sqlite-vec = "=0.1.10-alpha.3"` line under it; update the surrounding comment.
     - Line 113: change the rusqlite description to drop `load_extension` mention; add a row for `sqlite-vec` (Rust crate) noting it's the static extension build.
     - Line 115 (sqlite-vec runtime extension row): change to `sqlite-vec (Rust crate, static extension build)` — drop "loaded as `.so`/`.dylib`/`.dll` at daemon startup into each connection".
     - Line 186 (project structure comment): change `pool.rs # r2d2 pool, load_extension hook` → `pool.rs # r2d2 pool, WAL + synchronous=NORMAL pragmas`.
-  - `docs/specs/ci-pipeline.md` —
+  - `engineering/specs/ci-pipeline.md` —
     - Drop the entire "Install sqlite-vec extension" code block (lines 116–138 in the spec) and the surrounding prose that frames it as a required setup step. Replace with a one-paragraph note that sqlite-vec is statically linked via the `sqlite-vec` crate and that CI requires only the platform C toolchain (which both runners provide by default).
-  - `docs/decisions/0008-two-binary-daemon-plus-cli.md` —
+  - `engineering/decisions/0008-two-binary-daemon-plus-cli.md` —
     - Line 39: keep "binary weight" framing but drop "sqlite-vec loading" from the heavy-dependency list and replace with "sqlite-vec C build".
     - Line 58: replace `single binary in the Rust sense ... ship the file ... two files (plus the sqlite-vec extension)` → `... two files. sqlite-vec is statically linked into both` (the parenthetical about the extension goes).
     - Line 77: keep "loads no sqlite-vec extension" framing but rephrase to "links sqlite-vec but never opens a store, so no vec0 tables are touched" (preserving the load-bearing point that `hmn` is a thin shim).
@@ -403,16 +403,16 @@ rg "load_extension|load_extension_enable|load_extension_disable" src
 ### Sweep 2 — Config-surface references removed
 
 ```sh
-rg "extension_path|HYPOMNEMA_VEC_EXT_PATH|VEC_EXT_PATH_ENV" src docs/reference docs/specs .github
+rg "extension_path|HYPOMNEMA_VEC_EXT_PATH|VEC_EXT_PATH_ENV" src engineering/reference engineering/specs .github
 ```
 
-**Scope**: `src/`, `docs/reference/`, `docs/specs/`, `.github/`.
+**Scope**: `src/`, `engineering/reference/`, `engineering/specs/`, `.github/`.
 **Expected matches**: zero (immediate-removal decision; no deprecation-handling code).
 **Where matches exist today**:
 - `src/config.rs` lines 169, 170, 186, 197, 198, 201, 205, 219 — all removed by Task 3.1.
 - `src/store/mod.rs` lines 15, 48, 51, 74, 80, 86 — all removed by Task 2.2.
-- `docs/reference/configuration.md` lines 60, 61, 186, 257 (and `extension_path` substring on a couple of nearby lines) — removed by Task 5.1.
-- `docs/specs/ci-pipeline.md` (none currently — the CI step doesn't use the env var name; Sweep 3 catches that file via the install-step text).
+- `engineering/reference/configuration.md` lines 60, 61, 186, 257 (and `extension_path` substring on a couple of nearby lines) — removed by Task 5.1.
+- `engineering/specs/ci-pipeline.md` (none currently — the CI step doesn't use the env var name; Sweep 3 catches that file via the install-step text).
 - `.github/workflows/ci.yml` — no current matches against this regex (the workflow uses the unbranded `Install sqlite-vec extension` step; Sweep 3 covers it).
 
 **Note on `tests/`**: this sweep is scoped per spec; if `tests/config.rs` Task 3.3 adds a regression test that contains the literal string `extension_path` (it must, by design), that match is *intentional* and lives outside the sweep scope. If the human prefers the sweep to also cover `tests/`, the test should embed the field name as a separate string constant or in a TOML fixture file under `tests/fixtures/` to keep grep clean — flag this as a workplan-time wording-only choice.
@@ -428,7 +428,7 @@ rg "Install sqlite-vec extension|sqlite-vec-.*loadable|vec0\\.(so|dylib|dll)" .g
 
 **Where matches exist today**:
 - `.github/workflows/ci.yml` line 53 — removed by Task 4.1.
-- `docs/specs/ci-pipeline.md` line 116 (and the surrounding tarball-URL block 124–138) — removed by Task 5.1.
+- `engineering/specs/ci-pipeline.md` line 116 (and the surrounding tarball-URL block 124–138) — removed by Task 5.1.
 - `notes/manual-testing/00-setup.md` lines 64, 66, 68 (the `mv ... vec0.{dylib,so,dll}` block) — removed by Task 5.1.
 
 **Active-canon scope clarification**: in practice, run as `rg "..." .github docs notes --glob '!notes/roadmap/archive/**' --glob '!notes/proposals/static-sqlite-vec*' --glob '!notes/proposals/intake-static-sqlite-vec*'`. The fixture-vault file (`notes/manual-testing/fixtures/sample-vault/notes/databases/pgvector.md`) does not match this regex (it discusses sqlite-vec topically; no `loadable`/`vec0.so` substring), so it does not need exclusion.

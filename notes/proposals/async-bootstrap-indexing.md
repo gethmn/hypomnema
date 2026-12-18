@@ -35,10 +35,10 @@ It is a contained, near-term fix — explicitly *not* the larger architectural r
 
 Searching the existing specs/ADRs:
 
-- `docs/decisions/0003-indexing-in-the-daemon.md` decides indexing happens in the daemon. **Silent on bootstrap-vs-serve ordering.**
-- `docs/specs/vault-management.md` describes vault create as "start watcher + indexer, then return" — synchronously. The MVP implicitly assumed startup is fast.
-- `docs/specs/mcp-streamable-http.md` explicitly defers progress notifications during long operations.
-- `docs/specs/semantic-search.md` §263–271 introduces a search-response `hint: "semantic index is building"` for the "files exist but no chunks yet" case. This is the **only** indexing-aware status anywhere in the system, and it is reactive (search-side), not proactive.
+- `engineering/decisions/0003-indexing-in-the-daemon.md` decides indexing happens in the daemon. **Silent on bootstrap-vs-serve ordering.**
+- `engineering/specs/vault-management.md` describes vault create as "start watcher + indexer, then return" — synchronously. The MVP implicitly assumed startup is fast.
+- `engineering/specs/mcp-streamable-http.md` explicitly defers progress notifications during long operations.
+- `engineering/specs/semantic-search.md` §263–271 introduces a search-response `hint: "semantic index is building"` for the "files exist but no chunks yet" case. This is the **only** indexing-aware status anywhere in the system, and it is reactive (search-side), not proactive.
 
 So: a daemon-wide "indexing" state was never specified. The MVP simply assumed startup would not take long enough for clients to notice.
 
@@ -55,7 +55,7 @@ So: a daemon-wide "indexing" state was never specified. The MVP simply assumed s
 - `StatusResponse` (`src/api/types.rs`) — already returns aggregate `indexed_file_count` + `last_indexed_at`. Extending it additively keeps v0 clients working.
 - `EventBus` (`src/control_plane/events.rs`) — could carry a `VaultBootstrapped` event for free if cheap.
 - Per-vault shutdown joiner pattern (`manager.rs:1320-1326`) — reusable so the bootstrap task respects daemon-wide shutdown.
-- Search-side `hint` (`docs/specs/semantic-search.md` §263) — the precedent that "search results during indexing return partial data with a hint" is already accepted by the project.
+- Search-side `hint` (`engineering/specs/semantic-search.md` §263) — the precedent that "search results during indexing return partial data with a hint" is already accepted by the project.
 
 ---
 
@@ -196,10 +196,10 @@ Explicitly **not** in scope for this round (each is a candidate for a future rou
 
 ## Related Documents
 
-- [`docs/decisions/0003-indexing-in-the-daemon.md`](../../docs/decisions/0003-indexing-in-the-daemon.md)
-- [`docs/specs/vault-management.md`](../../docs/specs/vault-management.md)
-- [`docs/specs/semantic-search.md`](../../docs/specs/semantic-search.md) — `hint` precedent
-- [`docs/specs/mcp-streamable-http.md`](../../docs/specs/mcp-streamable-http.md) — deferred progress notifications
+- [`engineering/decisions/0003-indexing-in-the-daemon.md`](../../engineering/decisions/0003-indexing-in-the-daemon.md)
+- [`engineering/specs/vault-management.md`](../../engineering/specs/vault-management.md)
+- [`engineering/specs/semantic-search.md`](../../engineering/specs/semantic-search.md) — `hint` precedent
+- [`engineering/specs/mcp-streamable-http.md`](../../engineering/specs/mcp-streamable-http.md) — deferred progress notifications
 - `src/bin/hmnd.rs:71-195` — startup sequence
 - `src/control_plane/manager.rs:1234-1358` — `spawn_runner_for_row` / `spawn_runner_parts`
 - `src/api/status.rs` — current `/status` handler

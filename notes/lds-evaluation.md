@@ -4,7 +4,7 @@
 
 **Purpose**: A durable record of the inconsistencies and gaps I (Claude) observed in LDS while attempting to use it for forward-looking implementation planning. Not a proposal to change LDS — Beau's stance is that incorporating short-term planning into LDS is **not a goal** right now. This is a snapshot taken while the friction was fresh, so we know what to call out if we ever revisit.
 
-**LDS reference**: [`docs/DOCUMENTATION-GUIDE.md`](../docs/DOCUMENTATION-GUIDE.md) is the entry point.
+**LDS reference**: at capture time, `docs/DOCUMENTATION-GUIDE.md` was the entry point. The lds setup removed it; see [ADR-0001 § Amendments](../engineering/decisions/0001-adopt-layered-documentation-system.md#amendments).
 
 ---
 
@@ -14,7 +14,7 @@
 
 > **Purpose**: *How to build* the system. Short-lived; absorbed into code and tests as work progresses.
 
-Yet [`docs/implementation/tech-stack.md`](../docs/implementation/tech-stack.md) holds the **8-step build priority** — which is a long-lived roadmap, not throwaway scaffolding. The same file also serves as a **reference** for the chosen crates, project structure, and pitfalls.
+Yet [`engineering/implementation/tech-stack.md`](../engineering/implementation/tech-stack.md) holds the **8-step build priority** — which is a long-lived roadmap, not throwaway scaffolding. The same file also serves as a **reference** for the chosen crates, project structure, and pitfalls.
 
 Three distinct things live in one layer with one stated purpose:
 - A reference inventory of the tech stack (crate-by-crate)
@@ -52,7 +52,7 @@ For a small one-person project this is fine, but it is a real gap if the project
 
 ## 4. Open Questions are per-spec, not aggregated
 
-Each spec under [`docs/specs/`](../docs/specs/) and [`docs/product/vision.md`](../docs/product/vision.md) carries its own "Open Questions" section. While drafting the roadmap I found roughly fifteen TBDs scattered across:
+Each spec under [`engineering/specs/`](../engineering/specs/) and [`engineering/product/vision.md`](../engineering/product/vision.md) carries its own "Open Questions" section. While drafting the roadmap I found roughly fifteen TBDs scattered across:
 
 - `vision.md` lines ~107–117 (eight open questions)
 - `specs/change-events.md` lines ~97–100 (four)

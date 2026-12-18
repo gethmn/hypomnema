@@ -33,7 +33,7 @@ The five TBDs from [`roadmap-2.md`](./roadmap-2.md) § Step 8 are resolved below
 
 ### A. Final flag shape and binary placement: `hmnd --mcp-stdio` vs. `hmnd mcp-stdio` vs. `hmn mcp` vs. env-var
 
-**Resolution**: subcommand on `hmn`, not `hmnd`. The shape is `hmn mcp`, a new variant of the existing `Command` enum in [`src/cli.rs`](../../../src/cli.rs) (parallel to the existing `Command::Search` and `Command::Status`). The previously-documented `hmnd --mcp-stdio` flag form is dropped; the documentation in [`docs/reference/cli.md`](../../../docs/reference/cli.md) (lines 54, 62, 77) and [ADR-0008](../../../docs/decisions/0008-two-binary-daemon-plus-cli.md) § Decision is amended in Task 8.5 to resolve a pre-existing internal inconsistency in the ADR (see "ADR-0008 inconsistency" below).
+**Resolution**: subcommand on `hmn`, not `hmnd`. The shape is `hmn mcp`, a new variant of the existing `Command` enum in [`src/cli.rs`](../../../src/cli.rs) (parallel to the existing `Command::Search` and `Command::Status`). The previously-documented `hmnd --mcp-stdio` flag form is dropped; the documentation in [`engineering/reference/cli.md`](../../../engineering/reference/cli.md) (lines 54, 62, 77) and [ADR-0008](../../../engineering/decisions/0008-two-binary-daemon-plus-cli.md) § Decision is amended in Task 8.5 to resolve a pre-existing internal inconsistency in the ADR (see "ADR-0008 inconsistency" below).
 
 The agent host's MCP configuration shape — already a one-liner — becomes:
 
@@ -74,11 +74,11 @@ Line 40's rationale ("the daemon running over stdio") was implicitly assuming a 
 
 **How to apply**: in [`src/cli.rs`](../../../src/cli.rs), add `Command::Mcp` to the `Command` enum (line 30–38). Route in [`src/bin/hmn.rs`](../../../src/bin/hmn.rs) `main()` (line 38–87) to a new `cmd_mcp(&config, override_url)` function. The new function lives in `src/bin/hmn.rs` (top-level, parallel to `cmd_search_filesystem` / `cmd_search_content` / `cmd_search_semantic` / `cmd_status`); it constructs an `rmcp` server over stdio and `await`s it. Body sketch in Task 8.3.
 
-**References**: [ADR-0008 § Decision](../../../docs/decisions/0008-two-binary-daemon-plus-cli.md#decision) (lines 29 and 40 — the inconsistency this resolution settles); [`docs/reference/cli.md`](../../../docs/reference/cli.md) lines 54–77 (currently documents `--mcp-stdio` on `hmnd`; gets fully restructured in Task 8.5 to put MCP on the `hmn` section); [`src/cli.rs:30-38`](../../../src/cli.rs) (existing `Command` enum); [`src/bin/hmn.rs:38-87`](../../../src/bin/hmn.rs) (existing dispatch).
+**References**: [ADR-0008 § Decision](../../../engineering/decisions/0008-two-binary-daemon-plus-cli.md#decision) (lines 29 and 40 — the inconsistency this resolution settles); [`engineering/reference/cli.md`](../../../engineering/reference/cli.md) lines 54–77 (currently documents `--mcp-stdio` on `hmnd`; gets fully restructured in Task 8.5 to put MCP on the `hmn` section); [`src/cli.rs:30-38`](../../../src/cli.rs) (existing `Command` enum); [`src/bin/hmn.rs:38-87`](../../../src/bin/hmn.rs) (existing dispatch).
 
 ### B. MCP tool names
 
-**Resolution**: keep `search_filesystem` / `search_content` / `search_semantic` — exactly as named in [ADR-0004 § Decision](../../../docs/decisions/0004-three-search-modes-as-peers.md#decision) and the architecture overview ([`docs/architecture/overview.md`](../../../docs/architecture/overview.md) line 114). No flatter or shorter naming.
+**Resolution**: keep `search_filesystem` / `search_content` / `search_semantic` — exactly as named in [ADR-0004 § Decision](../../../engineering/decisions/0004-three-search-modes-as-peers.md#decision) and the architecture overview ([`engineering/architecture/overview.md`](../../../engineering/architecture/overview.md) line 114). No flatter or shorter naming.
 
 **Why**: ADR-0004 is the canon and was written specifically with the MCP tool surface in mind. The verb_noun ordering matches MCP convention (`read_file`, `search_files`, `list_directory` in the upstream `@modelcontextprotocol/server-filesystem` and similar reference implementations). Renaming at MCP-time would create a wire-shape divergence between HTTP (`/search/filesystem`) and MCP (`filesystem_search` or similar) for no upside; agents reading the architecture overview would see one set of names in prose and a different set in their tool list.
 
@@ -86,7 +86,7 @@ The flatter-naming alternative (e.g. `filesystem_search`, `content_search`, `sem
 
 **How to apply**: in the `#[tool_router(server_handler)] impl HypomnemaMcpServer` block (Task 8.2), the three methods are named `search_filesystem`, `search_content`, `search_semantic`. The `#[tool(description = "...")]` macro on each takes a description string but the tool *name* derives from the method name. Verify at task time that rmcp 1.5.0's `#[tool]` macro doesn't apply any name-mangling (snake_case → camelCase, etc.); upstream's calculator example (`fn sum`, `fn sub`) uses the method name verbatim.
 
-**References**: [ADR-0004 § Decision](../../../docs/decisions/0004-three-search-modes-as-peers.md#decision); [`docs/architecture/overview.md`](../../../docs/architecture/overview.md) line 114; rmcp 1.5.0 calculator example (`examples/servers/src/common/calculator.rs` upstream).
+**References**: [ADR-0004 § Decision](../../../engineering/decisions/0004-three-search-modes-as-peers.md#decision); [`engineering/architecture/overview.md`](../../../engineering/architecture/overview.md) line 114; rmcp 1.5.0 calculator example (`examples/servers/src/common/calculator.rs` upstream).
 
 ### C. Tool parameter schemas — derive vs hand-author
 
@@ -96,7 +96,7 @@ The flatter-naming alternative (e.g. `filesystem_search`, `content_search`, `sem
 - `ContentQueryJson` (existing — `src/api/types.rs:31-46`)
 - `SemanticQueryJson` (existing — `src/api/types.rs:73-82`)
 
-Per-field `#[schemars(description = "...")]` annotations are added alongside the existing `#[serde(...)]` attributes — agents read these descriptions at tool-list time to understand each parameter. Suggested descriptions track the spec language in [`docs/specs/filesystem-search.md`](../../../docs/specs/filesystem-search.md), [`docs/specs/content-search.md`](../../../docs/specs/content-search.md), and [`docs/specs/semantic-search.md`](../../../docs/specs/semantic-search.md); concrete strings drafted in Task 8.1.
+Per-field `#[schemars(description = "...")]` annotations are added alongside the existing `#[serde(...)]` attributes — agents read these descriptions at tool-list time to understand each parameter. Suggested descriptions track the spec language in [`engineering/specs/filesystem-search.md`](../../../engineering/specs/filesystem-search.md), [`engineering/specs/content-search.md`](../../../engineering/specs/content-search.md), and [`engineering/specs/semantic-search.md`](../../../engineering/specs/semantic-search.md); concrete strings drafted in Task 8.1.
 
 Response types (`FilesystemSearchResponse`, `ContentSearchResponse`, `SemanticSearchResponse` and their per-result shapes) **also** receive `#[derive(schemars::JsonSchema)]` so the same types can be used to populate tool *output* schemas if rmcp 1.5.0 supports tool-output-schema declaration. (rmcp 1.5.0's `#[tool]` macro takes only a description in the calculator example; the agent verifies at Task 8.1 time whether the macro accepts an output-schema attribute, and if not, the response derives are still useful for client-side typing in `tests/mcp.rs`.)
 
@@ -108,7 +108,7 @@ Re-exporting `schemars::JsonSchema` via `rmcp::schemars` (the path used in upstr
 
 **How to apply**: edit `src/api/types.rs` (Task 8.1) — add `#[derive(schemars::JsonSchema)]` (or the verified upstream path) to the three request types and the three response/per-result types. Add `#[schemars(description = "...")]` per field on the request types only (response fields are agent-consumed but don't need descriptions for tool-schema purposes). Add a unit test that calls `schemars::schema_for!(FilesystemQueryJson)` and asserts the schema's `properties` object contains the expected field names; one such test per request type.
 
-**References**: rmcp 1.5.0 upstream `examples/servers/src/common/calculator.rs` (`#[derive(... schemars::JsonSchema)]` on input structs, `rmcp::{handler::server::wrapper::Parameters, schemars, tool, tool_router}` import path); [ADR-0004 § Decision](../../../docs/decisions/0004-three-search-modes-as-peers.md#decision).
+**References**: rmcp 1.5.0 upstream `examples/servers/src/common/calculator.rs` (`#[derive(... schemars::JsonSchema)]` on input structs, `rmcp::{handler::server::wrapper::Parameters, schemars, tool, tool_router}` import path); [ADR-0004 § Decision](../../../engineering/decisions/0004-three-search-modes-as-peers.md#decision).
 
 ### D. Connection lifecycle: stdio (process-per-connection) vs socket (long-lived)
 
@@ -147,7 +147,7 @@ if config.mcp.transport != "stdio" {
 
 The warning is one-shot at startup; no runtime behavior change. The warning lives in `hmnd::run_daemon()` because `mcp.transport` is the long-running daemon's config — the deferred socket transport, when it lands, will be a daemon-side feature. Test in Task 8.3.
 
-**References**: [ADR-0008 § Decision](../../../docs/decisions/0008-two-binary-daemon-plus-cli.md#decision); [`roadmap-2.md`](./roadmap-2.md) § Step 8 deferred decision 4; round-1 retro § "End-of-round retrospective" point 1 ("the system held"); [`notes/project-planning-workflow-notes.md`](../../project-planning-workflow-notes.md) § Step 7 retro § Notes (last bullet, "step 8's MCP transport is structurally similar to step 5's filesystem/content handlers; the load-bearing risk is the agent-integration test").
+**References**: [ADR-0008 § Decision](../../../engineering/decisions/0008-two-binary-daemon-plus-cli.md#decision); [`roadmap-2.md`](./roadmap-2.md) § Step 8 deferred decision 4; round-1 retro § "End-of-round retrospective" point 1 ("the system held"); [`notes/project-planning-workflow-notes.md`](../../project-planning-workflow-notes.md) § Step 7 retro § Notes (last bullet, "step 8's MCP transport is structurally similar to step 5's filesystem/content handlers; the load-bearing risk is the agent-integration test").
 
 ### E. Authentication on the socket transport
 
@@ -155,7 +155,7 @@ The warning is one-shot at startup; no runtime behavior change. The warning live
 
 **Why filesystem permissions**: the trust boundary is the user's home directory. Anyone who can read the socket file at `~/.local/share/hypomnema/mcp.sock` already has access to `~/.config/hypomnema/config.toml` (which contains the daemon URL and any embedding-service `api_key`) and `~/.local/share/hypomnema/index.sqlite` (which contains every chunk's text). Adding token auth would be theater — the keys would have to live in the same trust boundary as the socket they protect.
 
-The HTTP server is loopback-only with no auth (`docs/reference/configuration.md` line 103); mode-0600 on the socket is the structural equivalent (loopback for sockets is "same user only"). The trust model is consistent across transports.
+The HTTP server is loopback-only with no auth (`engineering/reference/configuration.md` line 103); mode-0600 on the socket is the structural equivalent (loopback for sockets is "same user only"). The trust model is consistent across transports.
 
 **Why no token**: tokens add a configuration burden, a key-rotation question, and a place for misconfiguration (writing the token to disk world-readable, sharing it in environment variables that leak via `ps`, etc.). For a local daemon serving a local user, mode-0600 is sufficient and self-evidently auditable (`ls -l ~/.local/share/hypomnema/mcp.sock` is the audit).
 
@@ -174,7 +174,7 @@ let listener = tokio::net::UnixListener::bind(&config.mcp.socket.0)?;
 
 (Verify against current tokio + std semantics at the future task time.)
 
-**References**: [`docs/reference/configuration.md`](../../../docs/reference/configuration.md) line 103 ("Loopback-only by default; v0 does not implement auth"); [`docs/decisions/0005-local-everything.md`](../../../docs/decisions/0005-local-everything.md) § Decision (the local-everything trust boundary).
+**References**: [`engineering/reference/configuration.md`](../../../engineering/reference/configuration.md) line 103 ("Loopback-only by default; v0 does not implement auth"); [`engineering/decisions/0005-local-everything.md`](../../../engineering/decisions/0005-local-everything.md) § Decision (the local-everything trust boundary).
 
 ### Resolved as part of this step (not pre-flagged in the roadmap)
 
@@ -201,7 +201,7 @@ match self.client.search_filesystem(&input).await {
 
 Where `error_envelope_from_anyhow` parses the `anyhow::Error`'s `Display` to recover the `{code, message}` shape. The existing `decode_response` in `src/client.rs:73-90` already produces an `anyhow!("{}: {}", env.error.code, env.error.message)` chain; the MCP shim does the inverse (split on the first `": "`). For connect errors (per `is_connect_error()`), synthesize `{ code: "daemon_unreachable", message: format!("{} did not respond: {err:#}", self.client.base_url()) }`.
 
-**References**: rmcp 1.5.0 `CallToolResult` (`structured` / `structured_error` constructors); `src/client.rs:73-98` (existing HTTP error decoding); [ADR-0004 § Decision](../../../docs/decisions/0004-three-search-modes-as-peers.md#decision) (HTTP and MCP are peers — same wire shapes).
+**References**: rmcp 1.5.0 `CallToolResult` (`structured` / `structured_error` constructors); `src/client.rs:73-98` (existing HTTP error decoding); [ADR-0004 § Decision](../../../engineering/decisions/0004-three-search-modes-as-peers.md#decision) (HTTP and MCP are peers — same wire shapes).
 
 #### G. Logging during `hmn mcp` mode — stderr-only
 
@@ -351,7 +351,7 @@ Five tasks. Each landing as its own commit per the round-1/round-2 convention (o
   impl HypomnemaMcpServer {
       #[tool(description = "List vault files matching a path prefix and/or glob. \
                             Cheapest of the three search modes; the typical first step \
-                            when exploring an unfamiliar vault. See docs/specs/filesystem-search.md.")]
+                            when exploring an unfamiliar vault. See engineering/specs/filesystem-search.md.")]
       async fn search_filesystem(
           &self,
           Parameters(input): Parameters<FilesystemQueryJson>,
@@ -366,7 +366,7 @@ Five tasks. Each landing as its own commit per the round-1/round-2 convention (o
 
       #[tool(description = "Search file contents by substring or regex. Grep-shaped — \
                             answers \"which files contain this exact phrase?\". \
-                            See docs/specs/content-search.md.")]
+                            See engineering/specs/content-search.md.")]
       async fn search_content(
           &self,
           Parameters(input): Parameters<ContentQueryJson>,
@@ -376,7 +376,7 @@ Five tasks. Each landing as its own commit per the round-1/round-2 convention (o
 
       #[tool(description = "Semantic search via cosine similarity over indexed chunk \
                             embeddings. Answers \"what in this vault is conceptually \
-                            similar to this idea?\". See docs/specs/semantic-search.md.")]
+                            similar to this idea?\". See engineering/specs/semantic-search.md.")]
       async fn search_semantic(
           &self,
           Parameters(input): Parameters<SemanticQueryJson>,
@@ -542,7 +542,7 @@ This task touches **both binaries** by intent: `hmn` gains the `mcp` subcommand 
   }
   ```
 
-- `docs/reference/cli.md` (no change here — full update in Task 8.5).
+- `engineering/reference/cli.md` (no change here — full update in Task 8.5).
 
 **Tests**:
 - `src/cli.rs::tests` (extend) — the `parses_mcp_subcommand` test above.
@@ -634,7 +634,7 @@ The test helper for MCP framing lives inline in `tests/mcp.rs` (no new shared `t
 ### Task 8.5 — Reference docs + ADR amendments + manual agent-integration test (round-2 shipping gate)
 
 **Files**:
-- `docs/reference/cli.md` (substantial restructure) — the `--mcp-stdio` flag prose currently lives under the `hmnd` section (lines 54, 62, 77). It must be **removed from the `hmnd` section entirely** and **added as a new `hmn mcp` subcommand under the `hmn` section**. Concrete edits:
+- `engineering/reference/cli.md` (substantial restructure) — the `--mcp-stdio` flag prose currently lives under the `hmnd` section (lines 54, 62, 77). It must be **removed from the `hmnd` section entirely** and **added as a new `hmn mcp` subcommand under the `hmn` section**. Concrete edits:
   - Line 54 (`hmnd` Usage): remove `[--mcp-stdio]` from the synopsis. The `hmnd` default-mode usage becomes `hmnd [--rescan]` only.
   - Line 62 (`hmnd` Options table): remove the `--mcp-stdio` row entirely.
   - Line 77 (`hmnd` Example block): remove the `hmnd --mcp-stdio` example.
@@ -664,9 +664,9 @@ The test helper for MCP framing lives inline in `tests/mcp.rs` (no new shared `t
     { "command": "hmn", "args": ["mcp"] }
     ```
     ```
-- `docs/reference/configuration.md` (touch) — line 113–114 (the `[mcp]` table) — replace the existing `transport` and `socket` row descriptions to clarify v0 state: "v0 implements only `transport = \"stdio\"` via the **`hmn mcp` subcommand on the CLI binary**. `transport = \"socket\"` parses and validates but is not yet bound; the `hmnd` daemon emits a `WARN` log at startup when set to a non-`stdio` value. See [step-08 workplan § Resolution D](../roadmap/step-08-workplan.md#d-connection-lifecycle-stdio-process-per-connection-vs-socket-long-lived) for the deferral rationale and the binary-placement reasoning."
-- `docs/architecture/overview.md` (touch) — line 60 (Consumers table — agents row) and line 110 (Control-plane API — Axum + rmcp) — clarify the rmcp mention to indicate that v0 ships MCP via `hmn mcp` (CLI-side stdio shim) and that the daemon's socket-MCP transport is deferred. The Search API row (line 114) gets a similar forward-compat note.
-- `docs/decisions/0008-two-binary-daemon-plus-cli.md` § Amendments (line 64) — add a substantial amendment that resolves the line-29-vs-line-40 inconsistency this workplan settled:
+- `engineering/reference/configuration.md` (touch) — line 113–114 (the `[mcp]` table) — replace the existing `transport` and `socket` row descriptions to clarify v0 state: "v0 implements only `transport = \"stdio\"` via the **`hmn mcp` subcommand on the CLI binary**. `transport = \"socket\"` parses and validates but is not yet bound; the `hmnd` daemon emits a `WARN` log at startup when set to a non-`stdio` value. See [step-08 workplan § Resolution D](../roadmap/step-08-workplan.md#d-connection-lifecycle-stdio-process-per-connection-vs-socket-long-lived) for the deferral rationale and the binary-placement reasoning."
+- `engineering/architecture/overview.md` (touch) — line 60 (Consumers table — agents row) and line 110 (Control-plane API — Axum + rmcp) — clarify the rmcp mention to indicate that v0 ships MCP via `hmn mcp` (CLI-side stdio shim) and that the daemon's socket-MCP transport is deferred. The Search API row (line 114) gets a similar forward-compat note.
+- `engineering/decisions/0008-two-binary-daemon-plus-cli.md` § Amendments (line 64) — add a substantial amendment that resolves the line-29-vs-line-40 inconsistency this workplan settled:
   ```markdown
   ### 2026-MM-DD: MCP-over-stdio lives on `hmn`, not `hmnd`
 
@@ -713,8 +713,8 @@ The test helper for MCP framing lives inline in `tests/mcp.rs` (no new shared `t
   *which* thin client owns the MCP surface, not whether the project
   uses thin clients.
   ```
-- `docs/specs/filesystem-search.md`, `docs/specs/content-search.md`, `docs/specs/semantic-search.md` (touch) — verify each spec's "Behavior" section reads correctly for both HTTP and MCP transports (the existing prose says "via HTTP or MCP" or similar; round-2 step 7 left this language in place for semantic). No structural changes expected; the spec wire shapes are by construction the same across transports per ADR-0004 and Resolution C.
-- New ADR (likely **ADR-0012** — verify next ADR number against `docs/decisions/`) — *MCP transport: stdio on `hmn` in v0; socket on `hmnd` deferred*. Captures Resolution D's deferral and the forward-compat decision (Resolution E) for socket auth via filesystem permissions, plus Resolution A's binary placement. The ADR is short (one page) — context (the deferred decisions from roadmap-2.md and the ADR-0008 inconsistency), decision (stdio on `hmn`, socket on `hmnd` deferred), consequences (positive: each transport in the binary that matches its lifetime, focused shipping gate; negative: agents need to read both ADR-0008's amendment and this ADR to fully understand the v0 surface; neutral: `mcp.transport` config knob continues to parse). Cross-references ADR-0004, ADR-0008.
+- `engineering/specs/filesystem-search.md`, `engineering/specs/content-search.md`, `engineering/specs/semantic-search.md` (touch) — verify each spec's "Behavior" section reads correctly for both HTTP and MCP transports (the existing prose says "via HTTP or MCP" or similar; round-2 step 7 left this language in place for semantic). No structural changes expected; the spec wire shapes are by construction the same across transports per ADR-0004 and Resolution C.
+- New ADR (likely **ADR-0012** — verify next ADR number against `engineering/decisions/`) — *MCP transport: stdio on `hmn` in v0; socket on `hmnd` deferred*. Captures Resolution D's deferral and the forward-compat decision (Resolution E) for socket auth via filesystem permissions, plus Resolution A's binary placement. The ADR is short (one page) — context (the deferred decisions from roadmap-2.md and the ADR-0008 inconsistency), decision (stdio on `hmn`, socket on `hmnd` deferred), consequences (positive: each transport in the binary that matches its lifetime, focused shipping gate; negative: agents need to read both ADR-0008's amendment and this ADR to fully understand the v0 surface; neutral: `mcp.transport` config knob continues to parse). Cross-references ADR-0004, ADR-0008.
 - `notes/project-planning-workflow-notes.md` (extend at boundary) — Task 8.5 doesn't write the retro itself, but the boundary ritual (post-shipping, before the round-2 retro) appends:
   - Step 8 retrospective (per the retro template; coordinator + human collaborate per the playbook).
   - End-of-round-2 retrospective (after the per-step retro). The end-of-round retro answers: *did the roadmap → workplan → build cadence still work at higher risk?* and *what surprised us about embedding/sqlite-vec/MCP that the docs did not predict?* (per `roadmap-2.md` § "After step 8" line 98).
@@ -727,7 +727,7 @@ This test runs at boundary, after the unit and integration tests are green and b
 **Procedure**:
 
 1. Build `hmnd` and `hmn` in release mode (or the dev-shell-equivalent). Confirm the binaries are at known paths.
-2. Configure a test vault with three to five seeded `.md` files (suggested: copy a subset of `docs/specs/*.md` into a temp directory). Start a long-running `hmnd` against this vault.
+2. Configure a test vault with three to five seeded `.md` files (suggested: copy a subset of `engineering/specs/*.md` into a temp directory). Start a long-running `hmnd` against this vault.
 3. **Configure Claude Code's MCP client to invoke `hmn mcp`**:
    ```json
    {
@@ -798,7 +798,7 @@ This test runs at boundary, after the unit and integration tests are green and b
 **Cross-platform notes**:
 - Stdio MCP works identically on macOS, Linux, and Windows (no Unix-specific syscalls in v0).
 - The deferred socket transport would be Unix-only (no `tokio::net::UnixListener` on Windows in stable tokio); when it ships, the `mcp.socket` config will be Unix-only and the parse should reject it on Windows or no-op silently. v0 doesn't ship the socket binding so this isn't a concern.
-- The rmcp dependency must build on macOS, Linux (the project's two reference platforms per the existing `flake.nix` shape) and Windows (the project's third declared platform per `docs/reference/configuration.md` line 53–55). Verify at Task 8.1 time that the `transport-io` feature flag is platform-portable.
+- The rmcp dependency must build on macOS, Linux (the project's two reference platforms per the existing `flake.nix` shape) and Windows (the project's third declared platform per `engineering/reference/configuration.md` line 53–55). Verify at Task 8.1 time that the `transport-io` feature flag is platform-portable.
 
 **Anti-flake rules** (carried forward from round 1 and round 2):
 - Do **not** introduce a polling-loop helper that hides timing in `tests/mcp.rs` — flakes on a non-deterministic boundary are signal, per the step-3 retro and steps 6/7 precedent.
@@ -823,9 +823,9 @@ This test runs at boundary, after the unit and integration tests are green and b
 - [ ] All eight integration cases in `tests/mcp.rs` cover the documented MCP wire shapes (Task 8.4).
 - [ ] All step-1 through step-7 tests still pass (no regression on filesystem/content/semantic search, HTTP plumbing, indexer, schema, outbox, watcher).
 - [ ] `cargo clippy --all-targets -- -D warnings` clean; `cargo fmt --check` clean.
-- [ ] `docs/reference/cli.md` reflects the `hmn mcp` subcommand (moved out of the `hmnd` section into the `hmn` section; Task 8.5).
-- [ ] `docs/reference/configuration.md` § `[mcp]` notes the v0-stdio-via-`hmn`-only state with link to this workplan (Task 8.5).
-- [ ] `docs/decisions/0008-two-binary-daemon-plus-cli.md` § Amendments records both the subcommand resolution AND the binary-placement (`hmn` not `hmnd`) resolution that settles the line-29-vs-line-40 inconsistency (Task 8.5).
+- [ ] `engineering/reference/cli.md` reflects the `hmn mcp` subcommand (moved out of the `hmnd` section into the `hmn` section; Task 8.5).
+- [ ] `engineering/reference/configuration.md` § `[mcp]` notes the v0-stdio-via-`hmn`-only state with link to this workplan (Task 8.5).
+- [ ] `engineering/decisions/0008-two-binary-daemon-plus-cli.md` § Amendments records both the subcommand resolution AND the binary-placement (`hmn` not `hmnd`) resolution that settles the line-29-vs-line-40 inconsistency (Task 8.5).
 - [ ] New ADR (likely `0012-mcp-transport-stdio-v0.md`) records the stdio-on-`hmn` shipped / socket-on-`hmnd` deferred decision (Task 8.5).
 - [ ] Step 8 retrospective and end-of-round-2 retrospective appended to `notes/project-planning-workflow-notes.md` (per the retro template; coordinator + human collaborate per the playbook).
 - [ ] `notes/roadmap/archive/roadmap-2.md` § Step 8 marked `**Status**: shipped <date>`.
@@ -842,14 +842,14 @@ This test runs at boundary, after the unit and integration tests are green and b
 - [`.claude/skills/rusqlite-in-async/`](../../../.claude/skills/rusqlite-in-async/SKILL.md) — not directly relevant to step 8 (the MCP shim doesn't touch SQLite — that's the daemon's job, accessed via HTTP). Carrying forward as a project-wide standing reference.
 
 **ADRs**:
-- [`docs/decisions/0001-adopt-layered-documentation-system.md`](../../../docs/decisions/0001-adopt-layered-documentation-system.md) — the LDS framing under which the new ADR-0012 (Resolution D) lands.
-- [`docs/decisions/0004-three-search-modes-as-peers.md`](../../../docs/decisions/0004-three-search-modes-as-peers.md) — the canonical names for the three tools (Resolution B); the canonical claim that HTTP and MCP are peers (Resolutions C and F).
-- [`docs/decisions/0005-local-everything.md`](../../../docs/decisions/0005-local-everything.md) — the local-everything trust boundary that justifies mode-0600 socket auth (Resolution E, deferred).
-- [`docs/decisions/0008-two-binary-daemon-plus-cli.md`](../../../docs/decisions/0008-two-binary-daemon-plus-cli.md) — the daemon-shape framing; amended in Task 8.5 with the subcommand resolution (Resolution A).
-- [`docs/decisions/0011-vault-management-on-hmn.md`](../../../docs/decisions/0011-vault-management-on-hmn.md) — extends ADR-0008's `hmn`-as-CLI claim; informs the round-3 forward-compat thinking on what the *next* MCP tool surface looks like.
+- [`engineering/decisions/0001-adopt-layered-documentation-system.md`](../../../engineering/decisions/0001-adopt-layered-documentation-system.md) — the LDS framing under which the new ADR-0012 (Resolution D) lands.
+- [`engineering/decisions/0004-three-search-modes-as-peers.md`](../../../engineering/decisions/0004-three-search-modes-as-peers.md) — the canonical names for the three tools (Resolution B); the canonical claim that HTTP and MCP are peers (Resolutions C and F).
+- [`engineering/decisions/0005-local-everything.md`](../../../engineering/decisions/0005-local-everything.md) — the local-everything trust boundary that justifies mode-0600 socket auth (Resolution E, deferred).
+- [`engineering/decisions/0008-two-binary-daemon-plus-cli.md`](../../../engineering/decisions/0008-two-binary-daemon-plus-cli.md) — the daemon-shape framing; amended in Task 8.5 with the subcommand resolution (Resolution A).
+- [`engineering/decisions/0011-vault-management-on-hmn.md`](../../../engineering/decisions/0011-vault-management-on-hmn.md) — extends ADR-0008's `hmn`-as-CLI claim; informs the round-3 forward-compat thinking on what the *next* MCP tool surface looks like.
 
 **Specs**:
-- [`docs/specs/filesystem-search.md`](../../../docs/specs/filesystem-search.md), [`docs/specs/content-search.md`](../../../docs/specs/content-search.md), [`docs/specs/semantic-search.md`](../../../docs/specs/semantic-search.md) — the three response/error wire shapes the MCP tools round-trip. No structural changes expected; minor doc updates possible at Task 8.5.
+- [`engineering/specs/filesystem-search.md`](../../../engineering/specs/filesystem-search.md), [`engineering/specs/content-search.md`](../../../engineering/specs/content-search.md), [`engineering/specs/semantic-search.md`](../../../engineering/specs/semantic-search.md) — the three response/error wire shapes the MCP tools round-trip. No structural changes expected; minor doc updates possible at Task 8.5.
 
 **Prior workplans / retros**:
 - [`notes/roadmap/archive/step-07-workplan.md`](./step-07-workplan.md) — the immediately prior step. The `search_*` HTTP handlers this MCP shim wraps; the `embedding_unavailable` error envelope (step-7 Resolution E) flows through unchanged. Step 7's retro recommended a workplan-time decision on flag shape and tool names (both pulled forward here in Resolutions A and B).
@@ -860,7 +860,7 @@ This test runs at boundary, after the unit and integration tests are green and b
 
 **Roadmap and tech-stack**:
 - [`notes/roadmap/archive/roadmap-2.md`](./roadmap-2.md) § Step 8 — the contract this workplan resolves. Shipping criterion 4 is rescoped at workplan time per Resolution D; see [§ Shipping criteria (rescoped)](#shipping-criteria-rescoped) below for the full rescoped list.
-- [`docs/implementation/tech-stack.md`](../../../docs/implementation/tech-stack.md) — semantic search composes the same SQLite + sqlite-vec stack steps 1–6 built; the MCP wrapper composes the HTTP surface step 5/7 built. No new top-level components.
+- [`engineering/implementation/tech-stack.md`](../../../engineering/implementation/tech-stack.md) — semantic search composes the same SQLite + sqlite-vec stack steps 1–6 built; the MCP wrapper composes the HTTP surface step 5/7 built. No new top-level components.
 
 ---
 
@@ -946,7 +946,7 @@ This workplan came in at ~1000+ lines, at or above the round-1-boundary heuristi
 - Whether the `#[tool]` macro accepts an output-schema attribute (Task 8.1 verifies; if not, the response types still derive JsonSchema for client-side use, but the tool descriptor carries `inputSchema` only).
 - The exact stdio-framing format used by `rmcp::transport::stdio()` — newline-delimited JSON-RPC vs Content-Length headers (Task 8.4 verifies for the integration-test framing helper).
 - Whether `src/logging.rs` already supports stderr-redirected output or needs a small extension (Task 8.3 verifies).
-- The exact next ADR number (likely 0012; verified against `docs/decisions/`) at Task 8.5 time.
+- The exact next ADR number (likely 0012; verified against `engineering/decisions/`) at Task 8.5 time.
 - The exact MCP-server-configuration shape Claude Code currently expects (Task 8.5 verifies at test time).
 
 These are *narrow* escape hatches; the verification gates are in the tasks themselves, not deferred to soft-flag. If the agent's verification finds something the workplan didn't anticipate (e.g. rmcp 1.5.0 has an `inspectable_handler` requirement that the macros don't auto-generate, or Claude Code now requires a different MCP version), that's a `coordinator-only` soft flag worth surfacing at task close.

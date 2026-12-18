@@ -1,5 +1,7 @@
 # Round 12 — Release Process (local-cut, cargo-release-driven)
 
+> **Moved:** `notes/release-process.md` moved to [`engineering/implementation/release-process.md`](../../../engineering/implementation/release-process.md) in the lds setup (#36).
+
 **Status**: Planning phase  
 **Date**: 2026-05-03  
 **Steps**: 23  
@@ -51,7 +53,7 @@ All items below must be complete and passing before the step is marked shipped:
   - Researcher decides: nixpkgs-stable pin vs. unstable
   - `nix develop` provides `cargo-release` after this change
 
-- [ ] **`notes/release-process.md` authored**
+- [ ] **Release runbook authored**
   - Hypomnema-specific runbook (two binaries: `hmn` CLI + `hmnd` daemon)
   - Sections: pre-cut checklist, cut command (`cargo release <level>`), push policy (manual — maintainer pushes after cargo-release commits and tags), versioning notes
   - Versioning notes must include: "Versions are decided at cut time from merged history. Do not pre-assign versions to rounds or steps in the roadmap."
@@ -59,7 +61,7 @@ All items below must be complete and passing before the step is marked shipped:
   - No version numbers appear anywhere in the runbook
 
 - [ ] **No version-specific assumptions in any doc produced this round**
-  - Negative fingerprint: `rg "\bv[0-9]+\.[0-9]+\.[0-9]+\b" notes/roadmap/roadmap-12.md notes/release-process.md` returns zero matches (placeholders like `X.Y.Z` are fine)
+  - Negative fingerprint: `rg "\bv[0-9]+\.[0-9]+\.[0-9]+\b"` over `notes/roadmap/roadmap-12.md` and the release runbook returns zero matches (placeholders like `X.Y.Z` are fine)
 
 - [ ] **Build verification**
   - `cargo test` passes
@@ -83,7 +85,7 @@ All items below must be complete and passing before the step is marked shipped:
 
 1. **nixpkgs source for `cargo-release`** — stable pin or unstable?
 2. **cliff.toml commit-parser tuning** — verify via `git cliff --unreleased`; adjust only if output is noisy.
-3. **Runbook fallback path** — should `notes/release-process.md` document a manual fallback if `cargo-release` itself fails? Recommend: no fallback in this round; add only if a real failure mode surfaces during testing.
+3. **Runbook fallback path** — should the release runbook document a manual fallback if `cargo-release` itself fails? Recommend: no fallback in this round; add only if a real failure mode surfaces during testing.
 
 ---
 

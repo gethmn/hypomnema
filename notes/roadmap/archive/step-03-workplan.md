@@ -68,7 +68,7 @@ before pushing them onto the channel. The downstream consumer sees two events
 and processes them as two independent updates against the index.
 
 **Why**: this matches the existing language in
-[`docs/specs/change-events.md`](../../../docs/specs/change-events.md) (line 42:
+[`engineering/specs/change-events.md`](../../../engineering/specs/change-events.md) (line 42:
 "Renames are observed as a `deleted` + `created` pair in v0; fused rename
 detection is an open question") and avoids introducing a third
 `WatchEvent::Renamed` variant whose only consumer in v0 would be the indexer
@@ -102,7 +102,7 @@ cleanup for step 3 to gate on; the first task here is real watcher work.
 **Files**:
 - `src/config.rs` — `default_debounce_ms()` returns `500` instead of `400`.
 - `tests/config.rs` — flip the two `400` literals to `500`.
-- `docs/reference/configuration.md` — change the `debounce_ms` row's default
+- `engineering/reference/configuration.md` — change the `debounce_ms` row's default
   to `500`; update the sample TOML block; add one prose line that sync tools
   occasionally justify bumping to 1–2s.
 - `src/lib.rs` — `pub mod watcher;`
@@ -372,18 +372,18 @@ covered; Windows out of v0.
 ### Task 3.6 — Reference docs reflect step-3 resolutions
 
 **Files**:
-- `docs/reference/configuration.md`
+- `engineering/reference/configuration.md`
   - `[watcher]` table: `debounce_ms` default flips `400` → `500`. Sample
     TOML block updates the literal. New short prose line: "Sync tools that
     burst-write across more than the debounce window may justify
     `debounce_ms = 1000` or `2000`; do not raise it speculatively — the
     watcher logs backpressure, raise it when you see those logs."
-- `docs/reference/cli.md`
+- `engineering/reference/cli.md`
   - `hmnd` (no subcommand) section: tighten "starts the watcher" by adding
     one line: "Implemented in step 3; the watcher runs for the daemon's
     lifetime, debounces filesystem events, and updates the index in place
     for files whose content hash changed."
-- `docs/specs/change-events.md`
+- `engineering/specs/change-events.md`
   - Line 42 parenthetical "(Renames are observed as a `deleted` + `created`
     pair in v0; fused rename detection is an open question.)" is upgraded
     to a full sentence with a back-link to this workplan's deferred
@@ -391,7 +391,7 @@ covered; Windows out of v0.
     a `deleted` + `created` pair. Fused rename detection remains open
     (line 98)."
   - The corresponding open question on line 98 stays open.
-- `docs/architecture/overview.md`
+- `engineering/architecture/overview.md`
   - § Watcher: keep the existing prose; add one short line confirming
     step 3 ships the implementation behind it.
 - `notes/roadmap/archive/roadmap-1.md`
@@ -459,8 +459,8 @@ v0 scope; rename / symlink tests gate on `#[cfg(unix)]` per step 2.
       `src/watcher/mod.rs`.
 - [ ] `cargo test`, `cargo clippy --all-targets -- -D warnings`,
       `cargo fmt --all -- --check` all pass.
-- [ ] `docs/reference/configuration.md`, `docs/reference/cli.md`, and
-      `docs/specs/change-events.md` reflect the resolutions.
+- [ ] `engineering/reference/configuration.md`, `engineering/reference/cli.md`, and
+      `engineering/specs/change-events.md` reflect the resolutions.
 - [ ] Roadmap marks Step 3 shipped with the date.
 - [ ] Step 3 retrospective appended to
       `notes/project-planning-workflow-notes.md` (using the retro template).
@@ -470,20 +470,20 @@ v0 scope; rename / symlink tests gate on `#[cfg(unix)]` per step 2.
 ## Cross-references
 
 **Specs / decisions**:
-- [`specs/change-events.md`](../../../docs/specs/change-events.md) — line 42 (rename
+- [`specs/change-events.md`](../../../engineering/specs/change-events.md) — line 42 (rename
   v0 behavior, tightened in Task 3.6); line 98 (fused-rename open question,
   unchanged).
-- [ADR-0003: Indexing in the daemon](../../../docs/decisions/0003-indexing-in-the-daemon.md)
+- [ADR-0003: Indexing in the daemon](../../../engineering/decisions/0003-indexing-in-the-daemon.md)
   — the watcher is the streaming half of "indexing in the daemon."
-- [ADR-0006: Outbox outside watched dir](../../../docs/decisions/0006-outbox-outside-watched-directory.md)
+- [ADR-0006: Outbox outside watched dir](../../../engineering/decisions/0006-outbox-outside-watched-directory.md)
   — the watcher reads from the vault and writes only to the data-dir
   SQLite file, by construction.
 
 **Reference docs (updated by this step)**:
-- [Configuration reference](../../../docs/reference/configuration.md)
-- [CLI reference](../../../docs/reference/cli.md)
-- [Change-events spec](../../../docs/specs/change-events.md)
-- [Architecture overview](../../../docs/architecture/overview.md)
+- [Configuration reference](../../../engineering/reference/configuration.md)
+- [CLI reference](../../../engineering/reference/cli.md)
+- [Change-events spec](../../../engineering/specs/change-events.md)
+- [Architecture overview](../../../engineering/architecture/overview.md)
 
 **Pitfalls touched**:
 - #1 *Blocking the async runtime with rusqlite* — single-file ops also use

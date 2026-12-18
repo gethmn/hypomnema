@@ -57,8 +57,8 @@ One step. The five stories form a tightly coupled deliverable: the Cargo/registr
 - A test opens at least two independent store connections through the production code path and verifies `SELECT vec_version()` succeeds on both.
 - `embedding.extension_path` is removed from the accepted config schema (deprecation window vs. immediate removal — workplan-time decision); `HYPOMNEMA_VEC_EXT_PATH` is removed from the runtime contract.
 - `cargo install hypomnema` on a clean host (no `~/.local/share/hypomnema/sqlite-vec.<ext>`) produces runnable `hmn` + `hmnd`; daemon opens a fresh vault store and applies `chunks_vec` migrations without filesystem-side sqlite-vec.
-- CI workflow stops downloading sqlite-vec tarballs; Linux and macOS jobs are green; `docs/specs/ci-pipeline.md` amended.
-- ADR-0007 amendment documents the static-linkage choice; `docs/reference/configuration.md`, `docs/architecture/overview.md`, and `docs/implementation/tech-stack.md` updated.
+- CI workflow stops downloading sqlite-vec tarballs; Linux and macOS jobs are green; `engineering/specs/ci-pipeline.md` amended.
+- ADR-0007 amendment documents the static-linkage choice; `engineering/reference/configuration.md`, `engineering/architecture/overview.md`, and `engineering/implementation/tech-stack.md` updated.
 - Negative fingerprints from spec § Implementation Notes return zero matches in active code/canon: `load_extension*`, `extension_path|HYPOMNEMA_VEC_EXT_PATH|VEC_EXT_PATH_ENV`, `Install sqlite-vec extension|sqlite-vec-.*loadable|vec0\.(so|dylib|dll)`.
 - `cargo test` green; `cargo clippy -- -D warnings` clean.
 - Manual-testing fixture (`notes/manual-testing/`) updated.

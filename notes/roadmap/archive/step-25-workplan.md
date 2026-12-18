@@ -126,18 +126,18 @@ Five tasks with dependency chain: **Task 1 -> Task 2 -> Task 3 -> Tasks 4 & 5**.
 - [ ] MCP descriptions explain:
   - document granularity for "which notes are relevant?"
   - chunk granularity for "which passages are relevant?"
-- [ ] `docs/specs/semantic-search.md` describes request fields, response variants, scoring, candidate depth, truncation, and validation
-- [ ] `docs/reference/configuration.md` documents `[search.semantic]`
-- [ ] `docs/reference/cli.md` documents new flags and text output behavior
+- [ ] `engineering/specs/semantic-search.md` describes request fields, response variants, scoring, candidate depth, truncation, and validation
+- [ ] `engineering/reference/configuration.md` documents `[search.semantic]`
+- [ ] `engineering/reference/cli.md` documents new flags and text output behavior
 
 **Files**:
 - `src/bin/hmn.rs`
 - `src/client.rs`
 - `src/mcp/backend.rs`
 - `src/mcp/server.rs`
-- `docs/specs/semantic-search.md`
-- `docs/reference/configuration.md`
-- `docs/reference/cli.md`
+- `engineering/specs/semantic-search.md`
+- `engineering/reference/configuration.md`
+- `engineering/reference/cli.md`
 - `tests/cli.rs`
 - `tests/mcp.rs`
 - `tests/mcp_http.rs`
@@ -221,10 +221,10 @@ None for planning. The maintainer already resolved the only rollout blocker on 2
 - **Roadmap**: `notes/roadmap/roadmap-14.md`
 - **Proposal**: `notes/proposals/semantic-search-document-results.md`
 - **Intake**: `notes/proposals/semantic-search-document-results-intake.md`
-- **Current semantic spec**: `docs/specs/semantic-search.md`
-- **Config reference**: `docs/reference/configuration.md`
-- **CLI reference**: `docs/reference/cli.md`
-- **Content retrieval boundary**: `docs/specs/content-retrieval.md`
+- **Current semantic spec**: `engineering/specs/semantic-search.md`
+- **Config reference**: `engineering/reference/configuration.md`
+- **CLI reference**: `engineering/reference/cli.md`
+- **Content retrieval boundary**: `engineering/specs/content-retrieval.md`
 - **Core semantic search**: `src/search/semantic.rs`
 - **API aggregation**: `src/api/search.rs`
 - **Schema types**: `src/api/types.rs`

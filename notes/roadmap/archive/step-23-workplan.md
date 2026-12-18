@@ -1,5 +1,7 @@
 # Step 23 Workplan — Release Process (local-cut, cargo-release-driven)
 
+> **Moved:** `notes/release-process.md` moved to [`engineering/implementation/release-process.md`](../../../engineering/implementation/release-process.md) in the lds setup (#36).
+
 **Researcher**: step-23-researcher (process 360)
 **Step**: 23 (Round 12)
 **Date**: 2026-05-03
@@ -109,7 +111,7 @@ The commit-parser regexes do not need adjustment. Leave `cliff.toml` untouched.
 
 **Recommendation: no fallback in this round.**
 
-**Rationale:** `cargo-release` is a well-tested, widely deployed tool. In the event of a failure during a release run, the maintainer already has all the primitives needed (`git tag`, `git commit --amend`, `git reset`) to recover manually from any intermediate state. Documenting a fallback path now would require speculating about failure modes that haven't occurred, and would increase the maintenance surface of `notes/release-process.md` without benefit. If a real failure mode surfaces during testing (Task 1 includes `nix develop --command cargo release --help` as a smoke test), the builder should note it and the coordinator should escalate rather than adding speculative content. This is consistent with the roadmap's stated recommendation (roadmap-12.md line 83).
+**Rationale:** `cargo-release` is a well-tested, widely deployed tool. In the event of a failure during a release run, the maintainer already has all the primitives needed (`git tag`, `git commit --amend`, `git reset`) to recover manually from any intermediate state. Documenting a fallback path now would require speculating about failure modes that haven't occurred, and would increase the maintenance surface of the release runbook without benefit. If a real failure mode surfaces during testing (Task 1 includes `nix develop --command cargo release --help` as a smoke test), the builder should note it and the coordinator should escalate rather than adding speculative content. This is consistent with the roadmap's stated recommendation (roadmap-12.md line 83).
 
 ---
 
@@ -157,28 +159,27 @@ Insert `cargo-release` into the `packages` list in `devShells.default` in `flake
 
 ---
 
-### Task C — Author `notes/release-process.md`
+### Task C — Author the release runbook
 
 **Title**: Write the Hypomnema maintainer release runbook
 
 **Description:**
 
-Create `notes/release-process.md` as a concrete, Hypomnema-specific release runbook. The template exists in hypomnema-app at `notes/release-process.md` but is mostly placeholder text. This task authors the real content for Hypomnema's two-binary shape (`hmn` + `hmnd`).
+Create a concrete, Hypomnema-specific release runbook. The template exists in hypomnema-app at `notes/release-process.md` but is mostly placeholder text. This task authors the real content for Hypomnema's two-binary shape (`hmn` + `hmnd`).
 
 See the **Content Outline** section below for section structure and per-section direction.
 
 **Acceptance criteria:**
 
-- [ ] File exists at `notes/release-process.md`
 - [ ] All sections from the outline are present (pre-cut checklist, cut command, push policy, versioning notes)
 - [ ] Versioning notes include verbatim: "Versions are decided at cut time from merged history. Do not pre-assign versions to rounds or steps in the roadmap."
 - [ ] Non-nix install one-liner `cargo install cargo-release` is present
-- [ ] `rg "\bv[0-9]+\.[0-9]+\.[0-9]+\b" notes/release-process.md` returns zero matches
+- [ ] `rg "\bv[0-9]+\.[0-9]+\.[0-9]+\b"` over the runbook returns zero matches
 - [ ] No fallback procedures included (per Decision 3)
 
 ---
 
-## `notes/release-process.md` Content Outline
+## Release Runbook Content Outline
 
 The builder writes prose. This outline gives section structure and one-sentence direction per section. Do not deviate from the section order.
 
@@ -224,7 +225,7 @@ Short note that this crate produces two binaries (`hmnd` and `hmn`) from a singl
 Run this after all tasks are complete. Expected result: zero matches.
 
 ```
-rg "\bv[0-9]+\.[0-9]+\.[0-9]+\b" notes/roadmap/roadmap-12.md notes/release-process.md
+rg "\bv[0-9]+\.[0-9]+\.[0-9]+\b" notes/roadmap/roadmap-12.md <release runbook>
 ```
 
 This confirms no version literals (e.g. `v0.5.0`, `v1.0.0`) appear in either file. Placeholders like `X.Y.Z` are acceptable and will not match.

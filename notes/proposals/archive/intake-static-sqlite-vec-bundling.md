@@ -23,9 +23,9 @@ Move sqlite-vec from an operator-provisioned dynamic loadable extension to a sta
 | `notes/backlog.md` § Round-6 carry-over | backlog | supporting — flags urgency ("recurring install/dev-shell/CI footgun") and aligns with the self-contained Rust deployment rationale |
 | ADR-0007 (sqlite-vec over alternatives) | decision | background — vector-store choice unchanged; this round amends rather than replaces |
 | ADR-0008 (two binaries, one crate) | decision | background — single-crate shape preserved; `hmn` linking sqlite-vec is acceptable |
-| `docs/specs/ci-pipeline.md` | spec | background — CI workflow currently downloads sqlite-vec tarballs; this round amends the spec |
-| `docs/reference/configuration.md` § embedding | reference | background — `extension_path` / `HYPOMNEMA_VEC_EXT_PATH` documented today; this round removes them |
-| `docs/architecture/overview.md` § system components | architecture | background — describes sqlite-vec as a dynamic library loaded in-process; this round updates that wording |
+| `engineering/specs/ci-pipeline.md` | spec | background — CI workflow currently downloads sqlite-vec tarballs; this round amends the spec |
+| `engineering/reference/configuration.md` § embedding | reference | background — `extension_path` / `HYPOMNEMA_VEC_EXT_PATH` documented today; this round removes them |
+| `engineering/architecture/overview.md` § system components | architecture | background — describes sqlite-vec as a dynamic library loaded in-process; this round updates that wording |
 
 ## Candidate Outcomes
 
@@ -42,12 +42,12 @@ Move sqlite-vec from an operator-provisioned dynamic loadable extension to a sta
 - **Outcome: Configuration surface no longer references the extension path**
   - Source: Story 3
   - User-visible result: Default `[embedding]` config has no `extension_path`; `HYPOMNEMA_VEC_EXT_PATH` is not required for tests, manual smoke, or daemon startup.
-  - Verification signal: Negative fingerprint `rg "extension_path|HYPOMNEMA_VEC_EXT_PATH|VEC_EXT_PATH_ENV" src docs/reference docs/specs .github` returns zero matches (modulo intentional deprecation-handling code if a deprecation window is selected).
+  - Verification signal: Negative fingerprint `rg "extension_path|HYPOMNEMA_VEC_EXT_PATH|VEC_EXT_PATH_ENV" src engineering/reference engineering/specs .github` returns zero matches (modulo intentional deprecation-handling code if a deprecation window is selected).
 
 - **Outcome: CI validates the bundled path, not a tarball download**
   - Source: Story 4
   - User-visible result: CI exercises the same code path source installs use; packaging regressions fail in CI before release.
-  - Verification signal: CI workflow no longer downloads sqlite-vec tarballs or writes `~/.local/share/hypomnema/sqlite-vec.{so,dylib}`; Linux + macOS jobs pass with no dylib present; `docs/specs/ci-pipeline.md` describes static validation.
+  - Verification signal: CI workflow no longer downloads sqlite-vec tarballs or writes `~/.local/share/hypomnema/sqlite-vec.{so,dylib}`; Linux + macOS jobs pass with no dylib present; `engineering/specs/ci-pipeline.md` describes static validation.
 
 - **Outcome: LDS canon describes sqlite-vec as bundled**
   - Source: Story 5
@@ -70,8 +70,8 @@ Single round, single step. The five stories form a tightly coupled deliverable: 
 - [ ] A test opens at least two independent store connections through the production code path and verifies `SELECT vec_version()` succeeds on both.
 - [ ] `embedding.extension_path` is removed from the accepted config schema (or accepted-with-warning if a deprecation window is chosen — see deferred decision 1); `HYPOMNEMA_VEC_EXT_PATH` is removed from the runtime contract.
 - [ ] `cargo install hypomnema` on a clean host (no `~/.local/share/hypomnema/sqlite-vec.<ext>`) produces runnable `hmn` + `hmnd`; daemon opens a fresh vault store and applies `chunks_vec` migrations without filesystem-side sqlite-vec.
-- [ ] CI workflow stops downloading sqlite-vec tarballs and stops creating `~/.local/share/hypomnema/sqlite-vec.{so,dylib}`; Linux and macOS jobs are green; `docs/specs/ci-pipeline.md` is amended.
-- [ ] ADR-0007 amendment documents the static-linkage choice; `docs/reference/configuration.md`, `docs/architecture/overview.md`, and `docs/implementation/tech-stack.md` updated.
+- [ ] CI workflow stops downloading sqlite-vec tarballs and stops creating `~/.local/share/hypomnema/sqlite-vec.{so,dylib}`; Linux and macOS jobs are green; `engineering/specs/ci-pipeline.md` is amended.
+- [ ] ADR-0007 amendment documents the static-linkage choice; `engineering/reference/configuration.md`, `engineering/architecture/overview.md`, and `engineering/implementation/tech-stack.md` updated.
 - [ ] Negative fingerprints (from spec § Implementation Notes) all return zero matches in active code/canon: `load_extension*`, `extension_path|HYPOMNEMA_VEC_EXT_PATH|VEC_EXT_PATH_ENV`, `Install sqlite-vec extension|sqlite-vec-.*loadable|vec0\.(so|dylib|dll)`.
 - [ ] `cargo test` green; `cargo clippy -- -D warnings` clean.
 - [ ] Manual-testing fixture (`notes/manual-testing/`) updated: install steps no longer mention provisioning sqlite-vec; smoke path validates `vec_version()` through `hmnd`.
@@ -114,8 +114,8 @@ Single round, single step. The five stories form a tightly coupled deliverable: 
 | Story 1 (source install produces runnable binaries) | Step N | planned | Verified via `cargo install` on a clean host + `vec_version()` probe. |
 | Story 2 (store init uses static registration) | Step N | planned | Two-connection probe + `load_extension` negative fingerprint. |
 | Story 3 (obsolete config removed/deprecated) | Step N | planned | Deferred decision 2 picks deprecation window vs. immediate removal. |
-| Story 4 (CI validates bundled path) | Step N | planned | `docs/specs/ci-pipeline.md` amendment + `.github/workflows/*.yml` edits. |
-| Story 5 (LDS canon matches new contract) | Step N | planned | ADR-0007 amendment + `docs/reference/configuration.md` + `docs/architecture/overview.md` + `docs/implementation/tech-stack.md`. |
+| Story 4 (CI validates bundled path) | Step N | planned | `engineering/specs/ci-pipeline.md` amendment + `.github/workflows/*.yml` edits. |
+| Story 5 (LDS canon matches new contract) | Step N | planned | ADR-0007 amendment + `engineering/reference/configuration.md` + `engineering/architecture/overview.md` + `engineering/implementation/tech-stack.md`. |
 | Spec § Open Question Q1 (deprecation window) | Step N | planned | Resolved at workplan-write (deferred decision 2). |
 | Spec § Open Question Q2 (compile-time dynamic-loading feature flag) | Step N | planned | Resolved at workplan-write (deferred decision 3). |
 | Spec § Open Question Q3 (exact crate version) | Step N | planned | Resolved at workplan-write (deferred decision 1). |

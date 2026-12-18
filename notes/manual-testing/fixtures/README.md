@@ -183,7 +183,7 @@ that doesn't resolve, the unknown entry lands in
 `partial_results.failed` with `code: "vault_not_found"` and the
 search continues against the recognized subset. See
 [`../03-search.md`](../03-search.md) §Cross-vault search and
-[`docs/specs/vault-management.md` § Cross-Vault Search Semantics](../../../docs/specs/vault-management.md#cross-vault-search-semantics).
+[`engineering/specs/vault-management.md` § Cross-Vault Search Semantics](../../../engineering/specs/vault-management.md#cross-vault-search-semantics).
 
 ## Outbox events
 

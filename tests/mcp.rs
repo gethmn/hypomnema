@@ -385,8 +385,8 @@ async fn mcp_initialize_returns_server_info() {
     let result = &resp["result"];
     // Brand-identity override (ADR-0012): the `#[tool_handler(name = "hypomnema")]`
     // attribute on `impl ServerHandler for HypomnemaMcpServer` overrides rmcp's
-    // auto-derived `Implementation::from_build_env()` so MCP hosts (Claude Code,
-    // Iris) see "hypomnema" rather than "rmcp" in their tool listing. Version is
+    // auto-derived `Implementation::from_build_env()` so MCP hosts (e.g. Claude
+    // Code) see "hypomnema" rather than "rmcp" in their tool listing. Version is
     // auto-filled by the macro from `env!("CARGO_PKG_VERSION")` when `name` is
     // provided without an explicit `version`.
     assert_eq!(

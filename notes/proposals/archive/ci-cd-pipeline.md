@@ -355,7 +355,7 @@ All checks passed - ready to merge
 
 ## Related Documents
 
-- [Vision](../docs/product/vision.md) — solo-local-cli scope and local-everything principles
-- [Architecture Overview](../docs/architecture/overview.md) — system structure and quality attributes  
-- [Tech Stack](../docs/implementation/tech-stack.md) — existing toolchain (Justfile, cargo-nextest, clippy)
+- [Vision](../engineering/product/vision.md) — solo-local-cli scope and local-everything principles
+- [Architecture Overview](../engineering/architecture/overview.md) — system structure and quality attributes  
+- [Tech Stack](../engineering/implementation/tech-stack.md) — existing toolchain (Justfile, cargo-nextest, clippy)
 - [Xcind CI Reference](https://github.com/scinddev/xcind/tree/main/.github/workflows) — security practices and workflow patterns
