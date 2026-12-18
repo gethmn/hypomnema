@@ -16,7 +16,7 @@
 
 ## Goal recap
 
-Axum exposes `POST /search/semantic` returning the response shape from [`docs/specs/semantic-search.md`](../../../docs/specs/semantic-search.md). The handler embeds the query via the same [`EmbeddingClient`](../../../src/embedding.rs) that step 6 wired into the indexer, runs a `chunks_vec` nearest-neighbor query (cosine distance via the schema-baked metric — see resolution F), joins back to `chunks` for path / heading / text metadata, and returns the top-N results with similarity scores in `[0.0, 1.0]`.
+Axum exposes `POST /search/semantic` returning the response shape from [`engineering/specs/semantic-search.md`](../../../engineering/specs/semantic-search.md). The handler embeds the query via the same [`EmbeddingClient`](../../../src/embedding.rs) that step 6 wired into the indexer, runs a `chunks_vec` nearest-neighbor query (cosine distance via the schema-baked metric — see resolution F), joins back to `chunks` for path / heading / text metadata, and returns the top-N results with similarity scores in `[0.0, 1.0]`.
 
 `hmn search semantic <query>` lights up — the round-1 stub (`src/bin/hmn.rs:69-72` "lands in step 7") becomes a real HTTP-backed command parallel to `hmn search filesystem` and `hmn search content`.
 
@@ -38,7 +38,7 @@ The five TBDs from [`roadmap-2.md`](./roadmap-2.md) § Step 7 are resolved below
 
 **How to apply**: `SemanticQuery::min_similarity` defaults to `0.0` in `src/search/semantic.rs`. The handler in `src/api/search.rs` clamps to `[0.0, 1.0]` after deserialization; the SQL projects `score` and filters `WHERE score >= ?min_similarity` after the kNN match. Filtering happens after kNN, not before — the kNN search itself uses `k = ?limit` and surfaces the top-`limit` regardless of similarity; the `min_similarity` filter is then applied to that result set. Consumers thus see at most `limit` results, possibly fewer if `min_similarity` removes some.
 
-**References**: [`docs/specs/semantic-search.md`](../../../docs/specs/semantic-search.md) line 56 (`min_similarity: 0.3` example, "default 0.0").
+**References**: [`engineering/specs/semantic-search.md`](../../../engineering/specs/semantic-search.md) line 56 (`min_similarity: 0.3` example, "default 0.0").
 
 ### B. Behavior when `chunks_vec` is empty but `files` is not
 
@@ -52,7 +52,7 @@ The two-table count is two short SQL statements, both `O(1)` against SQLite's ro
 
 **How to apply**: `search_semantic()` runs the kNN query first; if the result set is empty, runs `SELECT count(*) FROM chunks_vec` and `SELECT count(*) FROM files` (both inside the same `spawn_blocking`). Sets `hint = Some("semantic index is building".to_string())` if `chunks_vec_count == 0 && files_count > 0`. Returns the `(Vec<SemanticResult>, Option<String>)` pair to the handler.
 
-**References**: [`docs/specs/semantic-search.md`](../../../docs/specs/semantic-search.md) § Edge Cases — Empty index (line 90–92); [`notes/roadmap/archive/roadmap-2.md`](./roadmap-2.md) § Step 7 shipping criterion 3.
+**References**: [`engineering/specs/semantic-search.md`](../../../engineering/specs/semantic-search.md) § Edge Cases — Empty index (line 90–92); [`notes/roadmap/archive/roadmap-2.md`](./roadmap-2.md) § Step 7 shipping criterion 3.
 
 ### C. Result ordering across ties
 
@@ -99,7 +99,7 @@ Alternative considered: separate codes (`embedding_dimension_mismatch` 503 vs `e
 
 **How to apply**: extend `src/api/error.rs::From<anyhow::Error>` (or — likely cleaner — add a new `From<SemanticSearchError>` impl) to map `SemanticSearchError::EmbeddingUnavailable { .. }` → `ApiError { status: 503, code: "embedding_unavailable", message: <detail> }` and `SemanticSearchError::Internal { .. }` → `ApiError::internal()`. The `SemanticSearchError` enum lives in `src/search/semantic.rs` and is the contract the HTTP handler maps from.
 
-**References**: [`docs/specs/semantic-search.md`](../../../docs/specs/semantic-search.md) § Edge Cases — Embedding service unavailable (line 92–96); [`notes/roadmap/archive/step-06-workplan.md`](./step-06-workplan.md) § Build-time amendment 3 (Task 6.4r1 reclassified DimensionMismatch as skip-and-log at index time); [`src/api/error.rs:46-77`](../../../src/api/error.rs) for the existing error-envelope shape and pattern.
+**References**: [`engineering/specs/semantic-search.md`](../../../engineering/specs/semantic-search.md) § Edge Cases — Embedding service unavailable (line 92–96); [`notes/roadmap/archive/step-06-workplan.md`](./step-06-workplan.md) § Build-time amendment 3 (Task 6.4r1 reclassified DimensionMismatch as skip-and-log at index time); [`src/api/error.rs:46-77`](../../../src/api/error.rs) for the existing error-envelope shape and pattern.
 
 ### Resolved as part of this step (not pre-flagged in the roadmap)
 
@@ -133,7 +133,7 @@ This is a step-6 schema decision that's being amended at step-7 workplan time. T
 
 **Score conversion in code**: `src/search/semantic.rs` projects `v.distance` from the kNN query and computes `score = (1.0 - (distance as f32) / 2.0).clamp(0.0, 1.0)` per row. The conversion is a one-line helper for testability.
 
-**References**: [`docs/specs/semantic-search.md`](../../../docs/specs/semantic-search.md) line 11 ("cosine similarity") and the response field table (line 75–82 — score as cosine in `[0.0, 1.0]`); [`docs/decisions/0007-sqlite-vec-over-alternatives.md`](../../../docs/decisions/0007-sqlite-vec-over-alternatives.md) lines 27–28 (dimension is schema-level — same shape as distance metric); [`.claude/skills/sqlite-vec-extension/SKILL.md`](../../../.claude/skills/sqlite-vec-extension/SKILL.md) line 105 ("MATCH and k pseudo-column are sqlite-vec idioms; the API has moved around — verify against upstream"); upstream sqlite-vec docs at https://github.com/asg017/sqlite-vec (the agent verifies the `distance_metric=cosine` clause syntax at Task 7.1 time).
+**References**: [`engineering/specs/semantic-search.md`](../../../engineering/specs/semantic-search.md) line 11 ("cosine similarity") and the response field table (line 75–82 — score as cosine in `[0.0, 1.0]`); [`engineering/decisions/0007-sqlite-vec-over-alternatives.md`](../../../engineering/decisions/0007-sqlite-vec-over-alternatives.md) lines 27–28 (dimension is schema-level — same shape as distance metric); [`.claude/skills/sqlite-vec-extension/SKILL.md`](../../../.claude/skills/sqlite-vec-extension/SKILL.md) line 105 ("MATCH and k pseudo-column are sqlite-vec idioms; the API has moved around — verify against upstream"); upstream sqlite-vec docs at https://github.com/asg017/sqlite-vec (the agent verifies the `distance_metric=cosine` clause syntax at Task 7.1 time).
 
 ---
 
@@ -405,11 +405,11 @@ Smoke verification documented in the task's results comment, with `curl` transcr
 ### Task 7.6 — Reference docs reflect step-7 resolutions
 
 **Files**:
-- `docs/reference/configuration.md` (touch) — no new config knobs in step 7 (resolution D pins "no cache" in v0); no changes expected unless the agent surfaces a doc gap. Likely a no-op.
-- `docs/reference/cli.md` (extend) — flip the "as of step 5, `hmn search semantic` continues to print 'lands in step 7'" wording (line 158 currently) to reflect that semantic search ships in step 7. Add a brief example of the rendered output.
-- `docs/architecture/overview.md` (touch) — extend the search-API description to include `/search/semantic`; cross-reference the `embedding_unavailable` envelope code.
-- `docs/specs/semantic-search.md` (extend) — add the `hint: Option<String>` field to the response schema (per resolution B); add the `min_similarity` clamping rule (per resolution A); pin the score conversion (per resolution F): "`score = 1.0 - (vec0_distance / 2.0)`, clamped to `[0.0, 1.0]`"; add a short note that the schema-baked distance metric is `cosine` (per resolution F); flip the spec status from `Draft` to `Stable` (or whatever the project's convention is for shipped specs — verify against `docs/specs/_template.md` and prior specs).
-- `docs/decisions/0007-sqlite-vec-over-alternatives.md` (touch — possibly add an Amendment) — the ADR's "dimension is baked into the schema" claim still stands; add a brief amendment noting that the *distance metric* is also schema-baked (an additive, not a contradictory, claim). The amendment is one paragraph in the existing `## Amendments` section (currently `<!-- None yet -->` at line 60).
+- `engineering/reference/configuration.md` (touch) — no new config knobs in step 7 (resolution D pins "no cache" in v0); no changes expected unless the agent surfaces a doc gap. Likely a no-op.
+- `engineering/reference/cli.md` (extend) — flip the "as of step 5, `hmn search semantic` continues to print 'lands in step 7'" wording (line 158 currently) to reflect that semantic search ships in step 7. Add a brief example of the rendered output.
+- `engineering/architecture/overview.md` (touch) — extend the search-API description to include `/search/semantic`; cross-reference the `embedding_unavailable` envelope code.
+- `engineering/specs/semantic-search.md` (extend) — add the `hint: Option<String>` field to the response schema (per resolution B); add the `min_similarity` clamping rule (per resolution A); pin the score conversion (per resolution F): "`score = 1.0 - (vec0_distance / 2.0)`, clamped to `[0.0, 1.0]`"; add a short note that the schema-baked distance metric is `cosine` (per resolution F); flip the spec status from `Draft` to `Stable` (or whatever the project's convention is for shipped specs — verify against `engineering/specs/_template.md` and prior specs).
+- `engineering/decisions/0007-sqlite-vec-over-alternatives.md` (touch — possibly add an Amendment) — the ADR's "dimension is baked into the schema" claim still stands; add a brief amendment noting that the *distance metric* is also schema-baked (an additive, not a contradictory, claim). The amendment is one paragraph in the existing `## Amendments` section (currently `<!-- None yet -->` at line 60).
 
 **What lands**:
 - Documentation is consistent with what step 7 actually built. The spec accurately describes the `hint` field, the `min_similarity` semantics, and the score conversion. The CLI doc reflects the working `hmn search semantic`. The ADR amendment captures the cosine-metric resolution.
@@ -440,7 +440,7 @@ Smoke verification documented in the task's results comment, with `curl` transcr
 - `cargo fmt --check` clean.
 
 **Cross-platform notes**:
-- The sqlite-vec extension binary remains operator-provisioned at the configured `embedding.extension_path` (or `HYPOMNEMA_VEC_EXT_PATH` env-var override) per step 6's resolution / docs/reference/configuration.md. No new platform concerns in step 7.
+- The sqlite-vec extension binary remains operator-provisioned at the configured `embedding.extension_path` (or `HYPOMNEMA_VEC_EXT_PATH` env-var override) per step 6's resolution / engineering/reference/configuration.md. No new platform concerns in step 7.
 - Migration 0004's `distance_metric=cosine` clause is a sqlite-vec syntax that the agent verifies against upstream at task 7.1 time.
 
 **Anti-flake rules** (carried forward from round 1 and round 2 step 6):
@@ -463,10 +463,10 @@ Smoke verification documented in the task's results comment, with `curl` transcr
 - [ ] All new unit and integration tests pass; `cargo clippy --all-targets -- -D warnings` clean; `cargo fmt --check` clean.
 - [ ] Manual smoke verification per Task 7.3 documented in the task's results comment with `curl` transcripts.
 - [ ] All step-5 and step-6 tests still pass (no regression on filesystem/content search, HTTP plumbing, indexer pipeline, or schema validation).
-- [ ] `docs/specs/semantic-search.md` reflects the resolutions (`hint` field, `min_similarity` clamping, score conversion, cosine metric).
-- [ ] `docs/reference/cli.md` reflects working `hmn search semantic` (no longer a stub).
-- [ ] `docs/architecture/overview.md` reflects the new `/search/semantic` route and `embedding_unavailable` envelope code.
-- [ ] `docs/decisions/0007-sqlite-vec-over-alternatives.md` § Amendments reflects the cosine distance metric (resolution F).
+- [ ] `engineering/specs/semantic-search.md` reflects the resolutions (`hint` field, `min_similarity` clamping, score conversion, cosine metric).
+- [ ] `engineering/reference/cli.md` reflects working `hmn search semantic` (no longer a stub).
+- [ ] `engineering/architecture/overview.md` reflects the new `/search/semantic` route and `embedding_unavailable` envelope code.
+- [ ] `engineering/decisions/0007-sqlite-vec-over-alternatives.md` § Amendments reflects the cosine distance metric (resolution F).
 - [ ] Step 7 retrospective appended to [`notes/project-planning-workflow-notes.md`](../../project-planning-workflow-notes.md) following the retro template.
 - [ ] [`notes/roadmap/archive/roadmap-2.md`](./roadmap-2.md) § Step 7 marked `**Status**: shipped <date>`.
 - [ ] No fall-out resolutions or in-build TBDs left undocumented (workplan and code agree at the end; soft flags routed to coordinator at boundary).
@@ -480,13 +480,13 @@ Smoke verification documented in the task's results comment, with `curl` transcr
 - [`.claude/skills/rusqlite-in-async/`](../../../.claude/skills/rusqlite-in-async/SKILL.md) — Task 7.2's load-bearing contract for the async/blocking boundary. The kNN SQL goes inside `spawn_blocking`; the embedding HTTP call lives on the runtime — same pattern as step 6's indexer pipeline. Cited at the `search_semantic` function body.
 
 **ADRs**:
-- [`docs/decisions/0003-indexing-in-the-daemon.md`](../../../docs/decisions/0003-indexing-in-the-daemon.md) — semantic search is served from the daemon's index, not from a separate vector DB.
-- [`docs/decisions/0004-three-search-modes-as-peers.md`](../../../docs/decisions/0004-three-search-modes-as-peers.md) — semantic is the third peer, alongside filesystem and content; same router shape, same envelope shape, same CLI shape.
-- [`docs/decisions/0005-local-everything.md`](../../../docs/decisions/0005-local-everything.md) — query embeddings call the same local embedding service step 6 wired in; no cloud calls.
-- [`docs/decisions/0007-sqlite-vec-over-alternatives.md`](../../../docs/decisions/0007-sqlite-vec-over-alternatives.md) — schema is the authority for vector storage; resolution F's amendment adds "distance metric is also schema-baked" to the existing "dimension is schema-baked" claim.
+- [`engineering/decisions/0003-indexing-in-the-daemon.md`](../../../engineering/decisions/0003-indexing-in-the-daemon.md) — semantic search is served from the daemon's index, not from a separate vector DB.
+- [`engineering/decisions/0004-three-search-modes-as-peers.md`](../../../engineering/decisions/0004-three-search-modes-as-peers.md) — semantic is the third peer, alongside filesystem and content; same router shape, same envelope shape, same CLI shape.
+- [`engineering/decisions/0005-local-everything.md`](../../../engineering/decisions/0005-local-everything.md) — query embeddings call the same local embedding service step 6 wired in; no cloud calls.
+- [`engineering/decisions/0007-sqlite-vec-over-alternatives.md`](../../../engineering/decisions/0007-sqlite-vec-over-alternatives.md) — schema is the authority for vector storage; resolution F's amendment adds "distance metric is also schema-baked" to the existing "dimension is schema-baked" claim.
 
 **Specs**:
-- [`docs/specs/semantic-search.md`](../../../docs/specs/semantic-search.md) — the public response shape this step's handler implements. Task 7.6 amends the spec with the `hint` field, `min_similarity` clamping, score conversion, and cosine metric resolution.
+- [`engineering/specs/semantic-search.md`](../../../engineering/specs/semantic-search.md) — the public response shape this step's handler implements. Task 7.6 amends the spec with the `hint` field, `min_similarity` clamping, score conversion, and cosine metric resolution.
 
 **Prior workplans / retros**:
 - [`notes/roadmap/archive/step-06-workplan.md`](./step-06-workplan.md) — the step-6 substrate this step queries. Resolutions to step-6 (A: `chunks_vec` table name, B: `chunk_index` column, C: slash-separated `heading_path`) are all consumed by step 7's query and JSON-projection layers.
@@ -495,7 +495,7 @@ Smoke verification documented in the task's results comment, with `curl` transcr
 
 **Roadmap and tech-stack**:
 - [`notes/roadmap/archive/roadmap-2.md`](./roadmap-2.md) § Step 7 — the contract this workplan resolves.
-- [`docs/implementation/tech-stack.md`](../../../docs/implementation/tech-stack.md) — semantic search composes the same SQLite + sqlite-vec stack steps 1–6 built; no new top-level components.
+- [`engineering/implementation/tech-stack.md`](../../../engineering/implementation/tech-stack.md) — semantic search composes the same SQLite + sqlite-vec stack steps 1–6 built; no new top-level components.
 
 ---
 
@@ -521,7 +521,7 @@ None. The crates this step uses (`reqwest`, `bytemuck`, `rusqlite` with `load_ex
 
 ## Process dependencies
 
-- The sqlite-vec extension binary (operator-provisioned per step 6's resolution / `docs/reference/configuration.md`) must be present at `embedding.extension_path` for migration 0004 to succeed — same operator prereq as step 6. The dev-shell `flake.nix` provisioning question carries forward from step 6's boundary follow-up (not blocking; the agent uses the existing manual-download path).
+- The sqlite-vec extension binary (operator-provisioned per step 6's resolution / `engineering/reference/configuration.md`) must be present at `embedding.extension_path` for migration 0004 to succeed — same operator prereq as step 6. The dev-shell `flake.nix` provisioning question carries forward from step 6's boundary follow-up (not blocking; the agent uses the existing manual-download path).
 - The pre-existing outbox flake under `cargo nextest run` fail-fast cancellation (step-6 retro § Step-boundary follow-ups) is not caused by this step and is not blocking — the agent runs tests with `--no-fail-fast` if it surfaces.
 - Step 6's resolution / Task 6.4r1 contract ("the daemon never crashes due to embedding service issues, anywhere in the runtime") is the load-bearing precedent for resolution E's DimensionMismatch-at-query-time mapping. No further playbook or workflow-notes edits are required before step 7's build.
 

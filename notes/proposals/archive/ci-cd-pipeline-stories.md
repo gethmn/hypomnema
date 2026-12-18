@@ -241,6 +241,6 @@ For all stories in this epic:
 ## References
 
 - **Parent Spec**: [CI/CD Pipeline Specification](./ci-cd-pipeline.md)
-- **Architecture Context**: [Hypomnema Architecture Overview](../docs/architecture/overview.md)
-- **Quality Requirements**: [Tech Stack Implementation](../docs/implementation/tech-stack.md)
+- **Architecture Context**: [Hypomnema Architecture Overview](../engineering/architecture/overview.md)
+- **Quality Requirements**: [Tech Stack Implementation](../engineering/implementation/tech-stack.md)
 - **Security Reference**: [Xcind CI Workflows](https://github.com/scinddev/xcind/tree/main/.github/workflows)

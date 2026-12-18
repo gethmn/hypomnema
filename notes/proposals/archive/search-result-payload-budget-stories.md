@@ -15,7 +15,7 @@ This story artifact pairs with `notes/proposals/archive/search-result-payload-bu
 - [ ] Filesystem and content search still default to 100 results when `limit` is omitted.
 - [ ] Semantic responses include the canonical `truncated` field and set it to `true` when result count is capped by the final merged limit.
 - [ ] MCP `search_semantic` tool schema describes semantic `limit` as defaulting to 10, not 100.
-- [ ] Negative fingerprint: `rg 'Maximum number of result chunks. Defaults to 100|DEFAULT_LIMIT == 100' src tests docs/specs` returns no semantic-search default-limit survivors.
+- [ ] Negative fingerprint: `rg 'Maximum number of result chunks. Defaults to 100|DEFAULT_LIMIT == 100' src tests engineering/specs` returns no semantic-search default-limit survivors.
 
 ---
 

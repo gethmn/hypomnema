@@ -14,7 +14,7 @@ The endpoint is **HTTP-only** and **read-only**. It is not exposed as an MCP too
 
 **Related Documents**:
 - `src/api/health.rs` — handler implementation
-- `docs/specs/vault-management.md` — per-vault detail (use `/status` instead)
+- `engineering/specs/vault-management.md` — per-vault detail (use `/status` instead)
 
 ---
 

@@ -1,6 +1,6 @@
 //! HTTP-MCP transport: mounts rmcp's Streamable HTTP server at `/mcp` on the
 //! daemon's existing axum listener. See ADR-0013 and
-//! `docs/specs/mcp-streamable-http.md`. The MCP route is gated by an Origin-
+//! `engineering/specs/mcp-streamable-http.md`. The MCP route is gated by an Origin-
 //! validation middleware that rejects non-loopback origins per the spec's
 //! browser-DNS-rebinding mitigation guidance.
 

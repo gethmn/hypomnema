@@ -6,9 +6,9 @@
 
 ---
 
-> **File Location**: `docs/implementation/tech-stack.md`
+> **File Location**: `engineering/implementation/tech-stack.md`
 >
-> Appendix content lives in `docs/implementation/appendices/tech-stack/`.
+> Appendix content lives in `engineering/implementation/appendices/tech-stack/`.
 
 ---
 
@@ -227,7 +227,7 @@ Eight steps, dependency-ordered, each independently useful as a stopping point. 
 
 Step 5 (filesystem + content over HTTP) was the natural early shipping gate and remains useful context for why the implementation was sequenced this way.
 
-> **Multi-vault support** (per [ADR-0009](../decisions/0009-multi-vault-per-daemon.md), [ADR-0010](../decisions/0010-vault-definitions-as-runtime-state.md), [ADR-0011](../decisions/0011-vault-management-on-hmn.md)) was post-original-v0 work and has shipped. It introduced `src/vault_registry/` and `src/control_plane/`, refactored the watcher / indexer / store / event-stream modules to be per-vault-aware, and shipped the vault-management spec (`docs/specs/vault-management.md`).
+> **Multi-vault support** (per [ADR-0009](../decisions/0009-multi-vault-per-daemon.md), [ADR-0010](../decisions/0010-vault-definitions-as-runtime-state.md), [ADR-0011](../decisions/0011-vault-management-on-hmn.md)) was post-original-v0 work and has shipped. It introduced `src/vault_registry/` and `src/control_plane/`, refactored the watcher / indexer / store / event-stream modules to be per-vault-aware, and shipped the vault-management spec (`engineering/specs/vault-management.md`).
 
 ---
 
@@ -246,7 +246,7 @@ Step 5 (filesystem + content over HTTP) was the natural early shipping gate and 
 
 ### CI
 
-Tests run under `cargo-nextest` locally and in CI. The GitHub Actions pipeline (`.github/workflows/ci.yml`) runs `fmt`, `clippy`, and `nextest` on every push to `main` and every PR, across Ubuntu and macOS. See [`docs/specs/ci-pipeline.md`](../specs/ci-pipeline.md) for the full pipeline specification.
+Tests run under `cargo-nextest` locally and in CI. The GitHub Actions pipeline (`.github/workflows/ci.yml`) runs `fmt`, `clippy`, and `nextest` on every push to `main` and every PR, across Ubuntu and macOS. See [`engineering/specs/ci-pipeline.md`](../specs/ci-pipeline.md) for the full pipeline specification.
 
 ---
 

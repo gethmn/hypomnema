@@ -13,13 +13,13 @@ Static sqlite-vec bundling makes Hypomnema's semantic index runtime self-contain
 The vector-store choice does not change. Hypomnema still uses sqlite-vec inside the daemon's SQLite connection pool, with the same `chunks_vec` schema, dimension validation, and delete-then-reinsert indexing behavior. This spec changes only how sqlite-vec reaches each SQLite connection: from operator-provisioned loadable extension to statically linked extension registered by the process before store connections open.
 
 **Related Documents**:
-- [ADR-0002: Rust over Python](../../docs/decisions/0002-rust-over-python.md)
-- [ADR-0005: Local Everything](../../docs/decisions/0005-local-everything.md)
-- [ADR-0007: sqlite-vec over Lance, qdrant, and Other Vector Stores](../../docs/decisions/0007-sqlite-vec-over-alternatives.md)
-- [ADR-0008: Two Binaries (hmnd + hmn) in One Crate](../../docs/decisions/0008-two-binary-daemon-plus-cli.md)
-- [Architecture: Store](../../docs/architecture/overview.md#system-components)
-- [Reference: Configuration](../../docs/reference/configuration.md#embedding)
-- [CI Pipeline](../../docs/specs/ci-pipeline.md)
+- [ADR-0002: Rust over Python](../../engineering/decisions/0002-rust-over-python.md)
+- [ADR-0005: Local Everything](../../engineering/decisions/0005-local-everything.md)
+- [ADR-0007: sqlite-vec over Lance, qdrant, and Other Vector Stores](../../engineering/decisions/0007-sqlite-vec-over-alternatives.md)
+- [ADR-0008: Two Binaries (hmnd + hmn) in One Crate](../../engineering/decisions/0008-two-binary-daemon-plus-cli.md)
+- [Architecture: Store](../../engineering/architecture/overview.md#system-components)
+- [Reference: Configuration](../../engineering/reference/configuration.md#embedding)
+- [CI Pipeline](../../engineering/specs/ci-pipeline.md)
 
 ---
 
@@ -231,7 +231,7 @@ Negative fingerprints after implementation:
 
 ```sh
 rg "load_extension|load_extension_enable|load_extension_disable" src
-rg "extension_path|HYPOMNEMA_VEC_EXT_PATH|VEC_EXT_PATH_ENV" src docs/reference docs/specs .github
+rg "extension_path|HYPOMNEMA_VEC_EXT_PATH|VEC_EXT_PATH_ENV" src engineering/reference engineering/specs .github
 rg "Install sqlite-vec extension|sqlite-vec-.*loadable|vec0\\.(so|dylib|dll)" .github docs notes
 ```
 

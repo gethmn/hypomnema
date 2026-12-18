@@ -8,7 +8,7 @@
 
 ## Context
 
-`docs/product/vision.md` originally listed "Multi-directory support: One
+`engineering/product/vision.md` originally listed "Multi-directory support: One
 watched directory per daemon instance" as a Non-Goal, with a parallel
 Open Question enumerating three options for adding multi-vault support
 later:
@@ -134,7 +134,7 @@ described in ADR-0010.
 ## Notes
 
 - Resolves the multi-vault forward-compat Open Question in
-  `docs/product/vision.md`.
+  `engineering/product/vision.md`.
 - Predicted by [ADR-0006](./0006-outbox-outside-watched-directory.md)'s
   Consequences (the "Multiple vault directories could share a daemon
   data-dir scheme without collision" line) — see ADR-0006's amendment

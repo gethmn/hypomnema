@@ -102,7 +102,7 @@ These hazards were predicted during design before any code was written. Each has
 
 **Mitigation**: Set an explicit timeout on the embedding HTTP client. On repeated failure, surface the error and skip the chunk for later retry — never insert a zero or placeholder vector. At daemon startup, probe the embedding endpoint for its advertised dimension and fail loudly if it disagrees with the schema (see pitfall #6). The daemon should remain responsive to search queries even while the embedding service is unreachable.
 
-**Captured in**: `.claude/skills/sqlite-vec-extension/SKILL.md` (dimension validation), `docs/architecture/overview.md` §"Known Risks"
+**Captured in**: `.claude/skills/sqlite-vec-extension/SKILL.md` (dimension validation), `engineering/architecture/overview.md` §"Known Risks"
 
 ---
 

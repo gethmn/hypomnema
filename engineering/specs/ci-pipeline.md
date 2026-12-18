@@ -6,7 +6,7 @@
 
 ---
 
-> **File Location**: `docs/specs/ci-pipeline.md`
+> **File Location**: `engineering/specs/ci-pipeline.md`
 
 ---
 

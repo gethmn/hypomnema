@@ -24,7 +24,7 @@ Surface is uniform across HTTP (`POST /content/get`), MCP (new read-only tool `c
 **Status**: ✅ Resolved  
 **Question**: Should we document lossy UTF-8 decode behavior in the response spec?  
 **Finding**: Yes. The `files.content` column is already stored with lossy UTF-8 substitution applied at index time (per `src/indexer/` file-reading code). The retrieval response returns that string verbatim. Consumers comparing retrieved bytes to on-disk bytes for non-UTF-8 files will see substitutions without explanation — this is a meaningful caveat.  
-**Resolution**: Document the lossy-decode behavior in `docs/specs/content-retrieval.md` § Implementation Notes. Reference the corresponding line in `docs/specs/content-search.md` to keep wording consistent.  
+**Resolution**: Document the lossy-decode behavior in `engineering/specs/content-retrieval.md` § Implementation Notes. Reference the corresponding line in `engineering/specs/content-search.md` to keep wording consistent.  
 **Owner**: Builder during implementation (doc authoring)  
 **Blocking**: No
 
@@ -33,7 +33,7 @@ Surface is uniform across HTTP (`POST /content/get`), MCP (new read-only tool `c
 **Status**: ✅ Resolved  
 **Question**: Is the per-item failure mode `content_not_indexed` (row exists in `files`, but `content` is NULL/empty) actually reachable?  
 **Finding**: Verify during initial code review (first 2 hours of the build): inspect `src/indexer/mod.rs` file-reading and row-insertion code. Confirm whether `content` can ever be NULL/empty when a `files` row exists. **Expected outcome**: The indexer treats missing/unreadable file content as a skip-and-continue at the walk level, never inserting an incomplete row. Result: `path_not_found` is the only per-item not-found code; `content_not_indexed` is dead schema.  
-**Resolution**: If reachable (unlikely), mint a separate `content_not_indexed` code and document in spec. If unreachable, document the invariant ("content is always present when row exists") in `docs/specs/content-retrieval.md` § Implementation Notes.  
+**Resolution**: If reachable (unlikely), mint a separate `content_not_indexed` code and document in spec. If unreachable, document the invariant ("content is always present when row exists") in `engineering/specs/content-retrieval.md` § Implementation Notes.  
 **Owner**: Builder during initial code review  
 **Blocking**: No (does not prevent implementation; only affects error-code cardinality)
 
@@ -51,7 +51,7 @@ Surface is uniform across HTTP (`POST /content/get`), MCP (new read-only tool `c
 
 **Status**: ✅ Resolved  
 **Question**: Should we amend the MCP tool-surface table to include `content_get`?  
-**Resolution**: Yes. This is a doc-only follow-up; bundle as a one-line table edit in `docs/specs/mcp-streamable-http.md`. Add `content_get` to the read-only tools table. (This is already a shipping criterion in the intake; confirmed here as unblocking.)  
+**Resolution**: Yes. This is a doc-only follow-up; bundle as a one-line table edit in `engineering/specs/mcp-streamable-http.md`. Add `content_get` to the read-only tools table. (This is already a shipping criterion in the intake; confirmed here as unblocking.)  
 **Owner**: Builder during documentation phase  
 **Blocking**: No (purely doc; does not affect code)
 
@@ -312,7 +312,7 @@ Surface is uniform across HTTP (`POST /content/get`), MCP (new read-only tool `c
 **Task 9.1**: Promote proposal to canonical spec
 
 - Source: `notes/proposals/content-retrieval.md`
-- Destination: `docs/specs/content-retrieval.md`
+- Destination: `engineering/specs/content-retrieval.md`
 - Contents:
   - Overview (same as proposal)
   - Request/response schema (detailed)
@@ -516,8 +516,8 @@ All criteria must be ✅ to ship:
 10. ✅ All rusqlite inside `spawn_blocking`
 11. ✅ Negative fingerprint: no filesystem reads in handler
 12. ✅ All nine acceptance stories pass
-13. ✅ `docs/specs/content-retrieval.md` published
-14. ✅ `docs/specs/mcp-streamable-http.md` amended with `content_get` row
+13. ✅ `engineering/specs/content-retrieval.md` published
+14. ✅ `engineering/specs/mcp-streamable-http.md` amended with `content_get` row
 15. ✅ `cargo test` green; `cargo clippy -- -D warnings` clean
 16. ✅ Manual-testing fixture updated
 

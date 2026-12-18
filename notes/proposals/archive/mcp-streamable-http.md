@@ -15,15 +15,15 @@ The transport implements MCP's "Streamable HTTP" specification (the third standa
 This spec is deliberately small. The MCP HTTP transport is a control plane that offers strictly less than the existing `/search/*` HTTP API: same operations, behind an MCP framing, with no additional behavior, no additional tool surface, and no additional trust posture. Authentication, TLS, bind-address policy, and rate limiting are concerns of `hmnd`'s HTTP listener as a whole (today: loopback-only, no auth, no TLS — extending ADR-0005's local-everything trust boundary). The MCP HTTP transport inherits whatever posture the listener is configured with; it does not introduce its own.
 
 **Related Documents**:
-- [ADR-0012: MCP transport — stdio in v0; socket deferred](../../docs/decisions/0012-mcp-transport-stdio-v0.md) — present scope this spec extends
-- [ADR-0005: Local Everything](../../docs/decisions/0005-local-everything.md) — trust boundary the HTTP listener inherits
-- [ADR-0008: Two binaries (hmnd + hmn) in one crate](../../docs/decisions/0008-two-binary-daemon-plus-cli.md) — binary-placement principle (long-lived listener → `hmnd`)
-- [ADR-0004: Three search modes as peers](../../docs/decisions/0004-three-search-modes-as-peers.md) — canonical tool names and the "transports are peers, not forks" claim
-- [Architecture: Search API](../../docs/architecture/overview.md#search-api) — current two-transport surface (HTTP + stdio-MCP) extended here to three
-- [filesystem-search](../../docs/specs/filesystem-search.md), [content-search](../../docs/specs/content-search.md), [semantic-search](../../docs/specs/semantic-search.md) — wire shapes the new transport reuses unchanged
-- [vault-management](../../docs/specs/vault-management.md) — pre-commits to "same handlers, three transports" for vault-management MCP tools (round 3+); HTTP-MCP becomes one of those three
+- [ADR-0012: MCP transport — stdio in v0; socket deferred](../../engineering/decisions/0012-mcp-transport-stdio-v0.md) — present scope this spec extends
+- [ADR-0005: Local Everything](../../engineering/decisions/0005-local-everything.md) — trust boundary the HTTP listener inherits
+- [ADR-0008: Two binaries (hmnd + hmn) in one crate](../../engineering/decisions/0008-two-binary-daemon-plus-cli.md) — binary-placement principle (long-lived listener → `hmnd`)
+- [ADR-0004: Three search modes as peers](../../engineering/decisions/0004-three-search-modes-as-peers.md) — canonical tool names and the "transports are peers, not forks" claim
+- [Architecture: Search API](../../engineering/architecture/overview.md#search-api) — current two-transport surface (HTTP + stdio-MCP) extended here to three
+- [filesystem-search](../../engineering/specs/filesystem-search.md), [content-search](../../engineering/specs/content-search.md), [semantic-search](../../engineering/specs/semantic-search.md) — wire shapes the new transport reuses unchanged
+- [vault-management](../../engineering/specs/vault-management.md) — pre-commits to "same handlers, three transports" for vault-management MCP tools (round 3+); HTTP-MCP becomes one of those three
 
-> Cross-reference paths above use `../../docs/...` because this draft lives in `notes/proposals/`. On promotion to `docs/specs/mcp-streamable-http.md`, rewrite to `../decisions/...`, `../architecture/...`, `./filesystem-search.md`, etc., per `_template.md` conventions.
+> Cross-reference paths above use `../../docs/...` because this draft lives in `notes/proposals/`. On promotion to `engineering/specs/mcp-streamable-http.md`, rewrite to `../decisions/...`, `../architecture/...`, `./filesystem-search.md`, etc., per `_template.md` conventions.
 
 ---
 

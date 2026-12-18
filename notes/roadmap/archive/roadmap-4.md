@@ -1,6 +1,6 @@
 # Hypomnema Roadmap — Round 4: MCP Streamable HTTP Transport
 
-**Scope**: Add the third standard MCP transport — *Streamable HTTP* — alongside the existing stdio transport (round 2) and the deferred Unix-socket transport ([ADR-0012](../../docs/decisions/0012-mcp-transport-stdio-v0.md)). The transport mounts on `hmnd`'s existing Axum router as a single `/mcp` route accepting JSON-RPC over POST and SSE over GET, serves the same MCP tool surface that stdio-MCP serves today (3 search tools + 9 vault-management tools), and inherits the daemon's HTTP listener trust posture (loopback-only, no auth, no TLS — extending [ADR-0005](../../docs/decisions/0005-local-everything.md)). This unblocks browser-hosted agent hosts and hosts that prefer not to spawn `hmn mcp` subprocesses.
+**Scope**: Add the third standard MCP transport — *Streamable HTTP* — alongside the existing stdio transport (round 2) and the deferred Unix-socket transport ([ADR-0012](../../engineering/decisions/0012-mcp-transport-stdio-v0.md)). The transport mounts on `hmnd`'s existing Axum router as a single `/mcp` route accepting JSON-RPC over POST and SSE over GET, serves the same MCP tool surface that stdio-MCP serves today (3 search tools + 9 vault-management tools), and inherits the daemon's HTTP listener trust posture (loopback-only, no auth, no TLS — extending [ADR-0005](../../engineering/decisions/0005-local-everything.md)). This unblocks browser-hosted agent hosts and hosts that prefer not to spawn `hmn mcp` subprocesses.
 
 The round is deliberately **single-feature**. Other round-4 candidates (Compose declarative layer, CHANGELOG.md adoption, MCP write-tool gating granularity, outbox flake-hardening, multi-model embedding per vault, cross-vault search pagination + streaming, agent-host integration / MCP-tool discoverability, public-presence/brand work) stay in [`notes/backlog.md`](../backlog.md) § Round-4 candidates and become candidates for round 5+.
 
@@ -10,7 +10,7 @@ The round is deliberately **single-feature**. Other round-4 candidates (Compose 
 
 **Round-3 lessons feeding into this round** (see [`notes/project-planning-workflow-notes.md`](../project-planning-workflow-notes.md) § End-of-round retrospective for full text):
 
-- **Spec-fleshout-at-workplan-write paid off across round 3** (step 10 fleshed `vault-management.md` from outline to v1.0.0 covering all 9 ops; step 11 shipped against fully-pinned wire shapes with zero rework). Round 4 applies the same pattern: the proposal at `notes/proposals/mcp-streamable-http.md` stays Draft until the step-12 workplan-write phase, at which point it promotes to `docs/specs/mcp-streamable-http.md` (LDS canon) alongside any required ADR + architecture + reference doc work. The proposal's 5 open questions are pulled forward to workplan-time per the round-2/3 discipline.
+- **Spec-fleshout-at-workplan-write paid off across round 3** (step 10 fleshed `vault-management.md` from outline to v1.0.0 covering all 9 ops; step 11 shipped against fully-pinned wire shapes with zero rework). Round 4 applies the same pattern: the proposal at `notes/proposals/mcp-streamable-http.md` stays Draft until the step-12 workplan-write phase, at which point it promotes to `engineering/specs/mcp-streamable-http.md` (LDS canon) alongside any required ADR + architecture + reference doc work. The proposal's 5 open questions are pulled forward to workplan-time per the round-2/3 discipline.
 - **Workplan-prose-vs-load-bearing-decision drift is the stable round-3+ source of `coordinator-only` soft flags** (~0.5 flag-per-task across 24 round-3 tasks, all defer-to-boundary, zero human round-trips). Set the same expectation for round 4. Codification in playbook § COORDINATOR Per-task execution loop step 6.1 routing is a pre-round prep item below.
 - **Manual smoke verification on every medium-high-risk wiring task** — now 6-of-6 across rounds 1–3. Step 12 is a wiring task by shape (new transport mounted on existing router); a smoke task is a default inclusion in the workplan.
 - **Real-external-dependency pass before the shipping tag** — round 2 caught 2 issues (`7379dd0`, `fcc4aa3`) on real-shape deployments after `v0.1.0`; round 3's smoke matrix exercised 3-vault concurrent operation. Round 4's analogue is exercising the HTTP-MCP transport from a real MCP-HTTP-capable client (Iris, browser-hosted host, or curl + JSON-RPC) against a daemon serving multiple vaults — not just the loopback Rust integration test.
@@ -22,12 +22,12 @@ The round is deliberately **single-feature**. Other round-4 candidates (Compose 
 
 **Specs amended or created this round** (all promoted at step-12 workplan-write):
 
-- **`docs/specs/mcp-streamable-http.md`** — new spec, promoted from `notes/proposals/mcp-streamable-http.md` v0.1.0 → v1.0.0. The proposal's 5 Open Questions are pulled forward to the workplan; the spec ships with them resolved. Cross-reference paths rewrite from `../../docs/...` to LDS-relative per the proposal's preamble note.
+- **`engineering/specs/mcp-streamable-http.md`** — new spec, promoted from `notes/proposals/mcp-streamable-http.md` v0.1.0 → v1.0.0. The proposal's 5 Open Questions are pulled forward to the workplan; the spec ships with them resolved. Cross-reference paths rewrite from `../../docs/...` to LDS-relative per the proposal's preamble note.
 - **New ADR** (likely `0013-mcp-transport-streamable-http.md`) **or amendment to ADR-0012**. ADR-0012 currently enumerates only stdio (shipped) + Unix socket (deferred). Adding HTTP as a third transport is canon-touching; the workplan-write phase decides whether to amend 0012 or write 0013. Cleaner is probably 0013, leaving 0012 as the historical record of the v0 stdio decision.
-- **`docs/architecture/overview.md` § Search API** — currently lists HTTP `/search/*` and stdio-MCP as two transports; add HTTP-MCP as a third peer with the in-process-tools data flow.
-- **`docs/reference/configuration.md`** — add `[mcp.http]` block: `enabled` (default `true`), `path` (default `"/mcp"`, rejected if anything else in v1).
+- **`engineering/architecture/overview.md` § Search API** — currently lists HTTP `/search/*` and stdio-MCP as two transports; add HTTP-MCP as a third peer with the in-process-tools data flow.
+- **`engineering/reference/configuration.md`** — add `[mcp.http]` block: `enabled` (default `true`), `path` (default `"/mcp"`, rejected if anything else in v1).
 - **No amendments to the four search specs or `change-events.md`** — HTTP-MCP serves the same wire shapes the existing stdio-MCP transport already serves; specs are transport-agnostic by design.
-- **Possible amendment to `docs/specs/vault-management.md`** — the spec already pre-commits to "same handlers, three transports" for vault-management MCP tools; if any wording needs to land HTTP-MCP as a concrete third transport (vs. forward-compat reference), that's a small touch-up at workplan-write. Verify at workplan-write whether the existing wording is sufficient.
+- **Possible amendment to `engineering/specs/vault-management.md`** — the spec already pre-commits to "same handlers, three transports" for vault-management MCP tools; if any wording needs to land HTTP-MCP as a concrete third transport (vs. forward-compat reference), that's a small touch-up at workplan-write. Verify at workplan-write whether the existing wording is sufficient.
 
 **Implementation surface across the round**:
 
@@ -77,7 +77,7 @@ Both can run before step 12's workplan-write, in either order, by either the orc
 
 **Goal**: `hmnd` exposes the full MCP tool surface (3 search tools + 9 vault-management tools) over a single HTTP endpoint at `/mcp` on its existing Axum router. An MCP-HTTP-capable agent host can issue `initialize`, `tools/list`, and `tools/call` against the daemon and get back the same response shapes that stdio-MCP returns today, with `serverInfo.name == "hypomnema"`. Origin-header validation defends against DNS rebinding from a malicious browser page. Stdio-MCP and HTTP-MCP coexist without interference (both transports serve the same tools against the same daemon state). The transport ships as the round-4 shipping gate — `v0.3.0`.
 
-**Shipping criteria** (derived from [`notes/proposals/mcp-streamable-http-stories.md`](../proposals/mcp-streamable-http-stories.md), promoted to `docs/specs/mcp-streamable-http-stories.md` at workplan-write, or merged into the spec as § Acceptance Criteria — workplan-time decision):
+**Shipping criteria** (derived from [`notes/proposals/mcp-streamable-http-stories.md`](../proposals/mcp-streamable-http-stories.md), promoted to `engineering/specs/mcp-streamable-http-stories.md` at workplan-write, or merged into the spec as § Acceptance Criteria — workplan-time decision):
 
 - POST `http://127.0.0.1:7777/mcp` with a valid JSON-RPC `initialize` returns HTTP 200, `serverInfo.name == "hypomnema"`, `serverInfo.version == <crate version>`.
 - POST `tools/list` returns all 12 tools: `search_filesystem`, `search_content`, `search_semantic`, `vault_create`, `vault_list`, `vault_status`, `vault_pause`, `vault_resume`, `vault_reset`, `vault_rename`, `vault_rescan`, `vault_terminate` (the last 7 gated by `[mcp] enable_write_tools` per round-3 step 10's decision; HTTP-MCP inherits the same gating).
@@ -107,8 +107,8 @@ Both can run before step 12's workplan-write, in either order, by either the orc
 - **`SearchBackend` (or equivalent) trait shape** — proposal § Implementation Notes flags this as a workplan-time decision. The trait abstracts the search backend so `hmnd`'s `/mcp` handler can call it in-process while `hmn mcp`'s existing wrapper continues to call it via the HTTP shim. Two implementations, one trait. The workplan pins the trait surface (likely 3 methods, one per search mode).
 - **Whether vault-management MCP tools also extract through the same `SearchBackend`-style trait** — or whether the HTTP-MCP route just wires the existing rmcp `HypomnemaMcpServer` directly. The stdio MCP transport wraps `HypomnemaMcpServer` as an rmcp service over stdio; if rmcp 1.5 ships an HTTP transport feature, the same service trait should bind to both transports without an additional abstraction. Workplan-time decision once the rmcp answer lands.
 - **MCP write-tool gating posture under HTTP-MCP** — round-3 step 10 settled `[mcp] enable_write_tools` as a single flag covering all 7 vault write tools. HTTP-MCP inherits this — does HTTP-MCP need its own gating key, or does the existing flag govern both transports? Default and recommended: the existing flag governs both (no new config surface). Verify at workplan-write that this is what gets shipped.
-- **Promotion target for the proposal**: spec only (`docs/specs/mcp-streamable-http.md`) vs. spec + companion stories file (`docs/specs/mcp-streamable-http-stories.md`) — round-3 didn't promote story files to LDS canon (stories stayed in `notes/proposals/` and got archived alongside the proposal). Likely-same here: stories file archives with the proposal; spec absorbs acceptance criteria as a section. Workplan-time decision.
-- **`docs/specs/vault-management.md` wording amendment vs. no-op** — verify at workplan-write whether the existing "same handlers, three transports" pre-commit is sufficient or whether HTTP-MCP needs a concrete sentence-level mention.
+- **Promotion target for the proposal**: spec only (`engineering/specs/mcp-streamable-http.md`) vs. spec + companion stories file (`engineering/specs/mcp-streamable-http-stories.md`) — round-3 didn't promote story files to LDS canon (stories stayed in `notes/proposals/` and got archived alongside the proposal). Likely-same here: stories file archives with the proposal; spec absorbs acceptance criteria as a section. Workplan-time decision.
+- **`engineering/specs/vault-management.md` wording amendment vs. no-op** — verify at workplan-write whether the existing "same handlers, three transports" pre-commit is sufficient or whether HTTP-MCP needs a concrete sentence-level mention.
 
 **New deps**: none anticipated. Possible new feature flag on `rmcp` (e.g. `transport-streamable-http-server`; verify exact name at pre-round prep). Possible direct-dep promotion of `tower-http` if Origin validation wants the framework's middleware shape vs. a hand-rolled tower layer — workplan-time decision.
 
@@ -117,14 +117,14 @@ Both can run before step 12's workplan-write, in either order, by either the orc
 **Cross-references**:
 - [`notes/proposals/mcp-streamable-http.md`](../proposals/mcp-streamable-http.md) — full proposal, promoted at workplan-write
 - [`notes/proposals/mcp-streamable-http-stories.md`](../proposals/mcp-streamable-http-stories.md) — 5 user stories with negative-fingerprint greps
-- [ADR-0012 § MCP transport](../../docs/decisions/0012-mcp-transport-stdio-v0.md) — present scope this round extends
-- [ADR-0005 § Local Everything](../../docs/decisions/0005-local-everything.md) — trust boundary the HTTP listener inherits
-- [ADR-0008 § Two binaries](../../docs/decisions/0008-two-binary-daemon-plus-cli.md) — binary-placement principle (long-lived listener → `hmnd`)
-- [ADR-0004 § Three search modes as peers](../../docs/decisions/0004-three-search-modes-as-peers.md) — canonical tool names
-- [`docs/architecture/overview.md` § Search API](../../docs/architecture/overview.md#search-api) — current two-transport surface this round extends to three
-- [`docs/specs/vault-management.md`](../../docs/specs/vault-management.md) — pre-commits to "same handlers, three transports"; HTTP-MCP fulfills the third
-- [`docs/specs/{filesystem,content,semantic}-search.md`](../../docs/specs/) — wire shapes the new transport reuses unchanged
-- [`docs/specs/change-events.md`](../../docs/specs/change-events.md) — out of scope (events flow through outbox, not MCP)
+- [ADR-0012 § MCP transport](../../engineering/decisions/0012-mcp-transport-stdio-v0.md) — present scope this round extends
+- [ADR-0005 § Local Everything](../../engineering/decisions/0005-local-everything.md) — trust boundary the HTTP listener inherits
+- [ADR-0008 § Two binaries](../../engineering/decisions/0008-two-binary-daemon-plus-cli.md) — binary-placement principle (long-lived listener → `hmnd`)
+- [ADR-0004 § Three search modes as peers](../../engineering/decisions/0004-three-search-modes-as-peers.md) — canonical tool names
+- [`engineering/architecture/overview.md` § Search API](../../engineering/architecture/overview.md#search-api) — current two-transport surface this round extends to three
+- [`engineering/specs/vault-management.md`](../../engineering/specs/vault-management.md) — pre-commits to "same handlers, three transports"; HTTP-MCP fulfills the third
+- [`engineering/specs/{filesystem,content,semantic}-search.md`](../../engineering/specs/) — wire shapes the new transport reuses unchanged
+- [`engineering/specs/change-events.md`](../../engineering/specs/change-events.md) — out of scope (events flow through outbox, not MCP)
 
 ---
 
@@ -132,7 +132,7 @@ Both can run before step 12's workplan-write, in either order, by either the orc
 
 These remain in [`notes/backlog.md`](../backlog.md) § Round-4 candidates and become candidates for round 5+ unless pulled in at the round-4 boundary:
 
-- **Compose-style declarative layer** (deferred from round-3 step 11). Surface pinned in `docs/specs/vault-management.md` § Compose-Style Declarative Layer (deferred).
+- **Compose-style declarative layer** (deferred from round-3 step 11). Surface pinned in `engineering/specs/vault-management.md` § Compose-Style Declarative Layer (deferred).
 - **CHANGELOG.md adoption**. Round-3 boundary called this out; carrying into round-5 candidate slot. The round-4 shipping tag (`v0.3.0`) is another natural moment to settle.
 - **MCP write-tool gating granularity** (per-tool gating vs. the single `enable_write_tools` flag).
 - **Outbox flake-hardening** (`tests/outbox.rs::rename_emits_deleted_then_created_lines`) — silence-as-data through round 3; still owed.
@@ -167,8 +167,8 @@ The round-4 shipping gate is a working HTTP-MCP transport demonstrated end-to-en
 4. Origin validation rejects a non-loopback Origin with HTTP 403.
 5. Stopping the daemon mid-SSE-stream closes the stream cleanly.
 6. The full integration test suite (round-3's 27 tests + round-4's new MCP-HTTP tests) is green; 3× consecutive flake-check on the new test file is clean.
-7. Reference docs (`docs/reference/configuration.md`) document `[mcp.http]`. Architecture overview lists three transports, not two.
-8. The proposal at `notes/proposals/mcp-streamable-http.md` has been archived to `notes/proposals/archive/`; the spec at `docs/specs/mcp-streamable-http.md` is the canonical source.
+7. Reference docs (`engineering/reference/configuration.md`) document `[mcp.http]`. Architecture overview lists three transports, not two.
+8. The proposal at `notes/proposals/mcp-streamable-http.md` has been archived to `notes/proposals/archive/`; the spec at `engineering/specs/mcp-streamable-http.md` is the canonical source.
 9. New ADR (or amended ADR-0012) records the canon decision.
 10. Round tag: `v0.3.0`.
 

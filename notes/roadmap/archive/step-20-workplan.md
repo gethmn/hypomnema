@@ -43,7 +43,7 @@ The implementation lands an external-content FTS5 virtual table (`files_fts`) in
 - Compare hit counts and relevance ordering between tokenizers
   
 **Expected outcome**: `porter unicode61` is recommended for prose-heavy (Markdown notes) vaults because stemming improves recall on natural-language queries. No stemming is acceptable for code-heavy vaults but harder to tune. **Decision**: Default to `porter unicode61` per qmd's experience and the assumption that most Hypomnema vaults are Markdown notes.  
-**Resolution**: Use `tokenize='porter unicode61'` in the FTS5 schema. Document in `docs/specs/content-search.md` that this is the default and note that per-vault tokenizer override is out-of-scope for this step but could be added later if needed.  
+**Resolution**: Use `tokenize='porter unicode61'` in the FTS5 schema. Document in `engineering/specs/content-search.md` that this is the default and note that per-vault tokenizer override is out-of-scope for this step but could be added later if needed.  
 **Owner**: Builder during workplan refinement (fixture comparison task); pin result before Batch A starts  
 **Blocking**: No (different tokenizer is a straightforward schema change if needed post-ship)
 
@@ -52,7 +52,7 @@ The implementation lands an external-content FTS5 virtual table (`files_fts`) in
 **Status**: ✅ Resolved  
 **Question**: How are `files_fts` rows kept in sync during migration 0005's backfill on large vaults? Does the framework guarantee migrations complete before traffic?  
 **Finding**: Verify during initial code review: inspect `src/store/schema.rs::apply_migrations()`. **Expected outcome**: The migration framework runs all migrations to completion synchronously during daemon startup (before serving traffic). Backfill is `INSERT INTO files_fts(rowid, path, content) SELECT rowid, path, content FROM files;` inside the migration transaction. On a vault with 1000 files, this takes O(1 second); on 100k files, O(seconds). This is acceptable for startup cost.  
-**Resolution**: Migration 0005 includes the backfill as a single `INSERT … SELECT` statement. No separate trigger or async rebuild. Document in the migration and in `docs/specs/content-search.md` that backfill happens at daemon startup; initial daemon boot after upgrade may take longer on large vaults but happens once.  
+**Resolution**: Migration 0005 includes the backfill as a single `INSERT … SELECT` statement. No separate trigger or async rebuild. Document in the migration and in `engineering/specs/content-search.md` that backfill happens at daemon startup; initial daemon boot after upgrade may take longer on large vaults but happens once.  
 **Owner**: Builder during schema review  
 **Blocking**: No (framework guarantee already exists)
 
@@ -486,7 +486,7 @@ The implementation lands an external-content FTS5 virtual table (`files_fts`) in
 
 ### Tier 10: Documentation
 
-**Task 10.1**: Amend `docs/specs/content-search.md`
+**Task 10.1**: Amend `engineering/specs/content-search.md`
 
 - New section: **Ranked Search Mode**
   - Explain `mode: "ranked"` behavior
@@ -741,7 +741,7 @@ All criteria must be ✅ to ship:
 13. ✅ CLI `hmn search content "<query>" --mode ranked` works
 14. ✅ All five story acceptance criteria pass
 15. ✅ All three cross-story guardrails verified (spawn_blocking, negative fingerprints)
-16. ✅ `docs/specs/content-search.md` amended with ranked mode documentation
+16. ✅ `engineering/specs/content-search.md` amended with ranked mode documentation
 17. ✅ `cargo test` green; `cargo clippy -- -D warnings` clean
 18. ✅ Manual testing fixtures work (freshness, multi-vault merge, legacy compat)
 

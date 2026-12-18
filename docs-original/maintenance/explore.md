@@ -64,12 +64,12 @@ Store as `PROPOSAL`.
 
 Read the LDS layers in priority order (highest authority first). For each layer, look for items that the proposal would contradict, amend, or violate.
 
-1. **`docs/product/vision.md`** — Current Product Boundaries, Guiding Principles, completion record, Open Questions
-2. **`docs/decisions/*.md`** — Status, Decision sections, Consequences, Amendments
-3. **`docs/specs/*.md`** — behavior contracts, schema shapes, edge case decisions
-4. **`docs/architecture/overview.md`** — module boundaries, contracts, invariants
-5. **`docs/implementation/tech-stack.md`** — chosen tech, deferred crates
-6. **`docs/reference/*.md`** — CLI surface, config surface (usually downstream of higher layers; conflicts here usually trace back to a higher-layer conflict)
+1. **`engineering/product/vision.md`** — Current Product Boundaries, Guiding Principles, completion record, Open Questions
+2. **`engineering/decisions/*.md`** — Status, Decision sections, Consequences, Amendments
+3. **`engineering/specs/*.md`** — behavior contracts, schema shapes, edge case decisions
+4. **`engineering/architecture/overview.md`** — module boundaries, contracts, invariants
+5. **`engineering/implementation/tech-stack.md`** — chosen tech, deferred crates
+6. **`engineering/reference/*.md`** — CLI surface, config surface (usually downstream of higher layers; conflicts here usually trace back to a higher-layer conflict)
 
 #### 1c: Enumerate ALL conflicts
 
@@ -79,11 +79,11 @@ A single proposal may conflict with multiple layers at once. Enumerate every con
 >
 > | Layer | Document | Reference | What conflicts |
 > |-------|----------|-----------|----------------|
-> | Vision | `docs/product/vision.md` | Current Product Boundaries (line NN) | Proposal would amend "<exact line>" |
-> | Decisions | `docs/decisions/NNNN-<slug>.md` | Decision section | Proposal would supersede "<short summary>" |
-> | Specs | `docs/specs/<feature>.md` | Behavior section | Proposal would amend "<short summary>" |
-> | Architecture | `docs/architecture/overview.md#<anchor>` | Invariant on `<X>` | Proposal would violate "<short summary>" |
-> | Reference | `docs/reference/<topic>.md` | Section | Downstream of vision conflict above |
+> | Vision | `engineering/product/vision.md` | Current Product Boundaries (line NN) | Proposal would amend "<exact line>" |
+> | Decisions | `engineering/decisions/NNNN-<slug>.md` | Decision section | Proposal would supersede "<short summary>" |
+> | Specs | `engineering/specs/<feature>.md` | Behavior section | Proposal would amend "<short summary>" |
+> | Architecture | `engineering/architecture/overview.md#<anchor>` | Invariant on `<X>` | Proposal would violate "<short summary>" |
+> | Reference | `engineering/reference/<topic>.md` | Section | Downstream of vision conflict above |
 
 If no conflicts are found, **stop and route correctly**: this proposal does not need exploration; invoke `spec-generator` directly.
 
@@ -95,7 +95,7 @@ Some canon items already enumerate alternatives the team considered (e.g., `visi
 >
 > | Source | Alternatives enumerated | Currently chosen / leaning |
 > |--------|-------------------------|----------------------------|
-> | `docs/product/vision.md:NN-MM` | A: <summary>, B: <summary>, C: <summary> | <which one, if any> |
+> | `engineering/product/vision.md:NN-MM` | A: <summary>, B: <summary>, C: <summary> | <which one, if any> |
 
 ---
 
@@ -238,23 +238,23 @@ For each canon edit named in Step 3's impact map, produce a concrete edit plan. 
 >
 > | File | Section | Change |
 > |------|---------|--------|
-> | `docs/product/vision.md` | Current Product Boundaries (line NN) | **Remove** "<exact line>" |
-> | `docs/product/vision.md` | Current Product Boundaries | **Add** new line: "<text>" |
-> | `docs/product/vision.md` | Open Questions | **Update** entry "<X>" to reference ADR-NNNN |
-> | `docs/architecture/overview.md` | `#<anchor>` | **Amend** invariant from "<old>" to "<new>" |
-> | `docs/decisions/NNNN-<existing>.md` | Amendments section | **Append** amendment dated YYYY-MM-DD with summary of the change |
+> | `engineering/product/vision.md` | Current Product Boundaries (line NN) | **Remove** "<exact line>" |
+> | `engineering/product/vision.md` | Current Product Boundaries | **Add** new line: "<text>" |
+> | `engineering/product/vision.md` | Open Questions | **Update** entry "<X>" to reference ADR-NNNN |
+> | `engineering/architecture/overview.md` | `#<anchor>` | **Amend** invariant from "<old>" to "<new>" |
+> | `engineering/decisions/NNNN-<existing>.md` | Amendments section | **Append** amendment dated YYYY-MM-DD with summary of the change |
 
 **(ii) New ADR draft(s)** — full content
 
-For each significant decision the canon edit hangs on, draft a new ADR following `docs/decisions/0000-template.md`. Use the next available ADR number (read `docs/decisions/` and pick the next integer after the highest existing). Status defaults to `proposed`. The Decision-Makers field is the user (or whoever they name).
+For each significant decision the canon edit hangs on, draft a new ADR following `engineering/decisions/0000-template.md`. Use the next available ADR number (read `engineering/decisions/` and pick the next integer after the highest existing). Status defaults to `proposed`. The Decision-Makers field is the user (or whoever they name).
 
 The ADR draft should include:
 - **Context**: the proposal, the conflicting canon, the rationale for amending (from Step 2 + Step 3)
 - **Decision**: what is now true after this ADR
 - **Consequences** (Positive / Negative / Neutral): drawn from Step 3's impact map
-- **Notes**: relationships to other ADRs (Supersedes / Extends / Related to per `docs/decisions/_adr-policy.md`)
+- **Notes**: relationships to other ADRs (Supersedes / Extends / Related to per `engineering/decisions/_adr-policy.md`)
 
-If the change *amends* an existing ADR rather than supersedes it, **do not draft a new ADR** — instead, draft an amendment entry to append to the existing ADR's Amendments section. Per `docs/decisions/_adr-policy.md`: amend for clarifications / learnings / external changes; supersede for reversing the decision.
+If the change *amends* an existing ADR rather than supersedes it, **do not draft a new ADR** — instead, draft an amendment entry to append to the existing ADR's Amendments section. Per `engineering/decisions/_adr-policy.md`: amend for clarifications / learnings / external changes; supersede for reversing the decision.
 
 Present both artifacts (edit plan + draft ADRs) for user review:
 
@@ -311,7 +311,7 @@ Do not write any file without explicit per-artifact or "all" approval. Approval 
 
 Apply edits exactly as approved. For each:
 - **Vision / spec / architecture edits**: edit in place; bump Version in frontmatter where applicable; add a row to Revision History
-- **New ADR**: write to `docs/decisions/NNNN-<short-title>.md` using the template
+- **New ADR**: write to `engineering/decisions/NNNN-<short-title>.md` using the template
 - **ADR amendment**: append the dated amendment block to the existing ADR's Amendments section
 - **Forward-compat note**: append to the named location
 - **Dropped-proposal record**: append to the named location
@@ -341,7 +341,7 @@ Based on the chosen path, recommend the next workflow.
 
 State the hand-off explicitly:
 
-> *"Canon updates are in. Next: invoke `spec-generator` to produce amendments to `docs/specs/<a>.md`, `docs/specs/<b>.md`, and a new spec for `<c>`. Each will pick up the new canon (ADR-NNNN, vision changes) automatically during its Phase 1 LDS research."*
+> *"Canon updates are in. Next: invoke `spec-generator` to produce amendments to `engineering/specs/<a>.md`, `engineering/specs/<b>.md`, and a new spec for `<c>`. Each will pick up the new canon (ADR-NNNN, vision changes) automatically during its Phase 1 LDS research."*
 
 ---
 
@@ -403,11 +403,11 @@ Produce a structured report at the end of the session, regardless of which path 
 
 ### ADR drafting cheats
 
-- **Number**: read `docs/decisions/`; the next ADR is `max(NNNN) + 1`, zero-padded to 4 digits
+- **Number**: read `engineering/decisions/`; the next ADR is `max(NNNN) + 1`, zero-padded to 4 digits
 - **Status**: `proposed` for drafts; the user changes to `accepted` when they accept
 - **Decision-Makers**: the user, unless they name others
-- **Template**: `docs/decisions/0000-template.md`
-- **Policy** (amend vs supersede vs extend): `docs/decisions/_adr-policy.md`
+- **Template**: `engineering/decisions/0000-template.md`
+- **Policy** (amend vs supersede vs extend): `engineering/decisions/_adr-policy.md`
 - **Cross-references**: per the policy, reference Supersedes / Extends / Related-to in the Notes section
 
 ### What this prompt does NOT do

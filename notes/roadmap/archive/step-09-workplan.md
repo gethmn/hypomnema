@@ -16,7 +16,7 @@
 
 ## Goal recap
 
-`hmnd` is internally per-vault. A new `vault_registry` module owns `<data_dir>/vaults.sqlite` (the authoritative vault registry per [ADR-0010](../../docs/decisions/0010-vault-definitions-as-runtime-state.md)). Per-vault subdirectories live at `<data_dir>/vaults/<vault_id>/` and contain `index.sqlite`, `outbox.jsonl`, and `meta.toml`. The store, indexer, watcher, and outbox modules are refactored from "one global instance" to "N per-vault instances keyed by vault_id." Daemon startup reads the registry, reconciles per-vault state against the filesystem, and spawns one watcher + indexer per `active` vault.
+`hmnd` is internally per-vault. A new `vault_registry` module owns `<data_dir>/vaults.sqlite` (the authoritative vault registry per [ADR-0010](../../engineering/decisions/0010-vault-definitions-as-runtime-state.md)). Per-vault subdirectories live at `<data_dir>/vaults/<vault_id>/` and contain `index.sqlite`, `outbox.jsonl`, and `meta.toml`. The store, indexer, watcher, and outbox modules are refactored from "one global instance" to "N per-vault instances keyed by vault_id." Daemon startup reads the registry, reconciles per-vault state against the filesystem, and spawns one watcher + indexer per `active` vault.
 
 **No new user-visible surface ships in step 9.** No new HTTP routes, no new CLI subcommands, no new MCP tools. The four search/event spec amendments (Solo todo 64) and the vault-management.md fleshout (Solo todo 65) are explicitly **deferred to step 10's workplan-write phase**, where they get pulled forward at the moment cross-vault search semantics need pinning.
 
@@ -39,7 +39,7 @@ The six TBDs from [`roadmap-3.md`](./roadmap-3.md) § Step 9 are resolved below 
 uuid = { version = "1.10", features = ["v7", "serde"] }
 ```
 
-**Why UUIDv7 over alternatives** (the three candidates from [`docs/specs/vault-management.md` § Open Questions](../../docs/specs/vault-management.md#open-questions)):
+**Why UUIDv7 over alternatives** (the three candidates from [`engineering/specs/vault-management.md` § Open Questions](../../engineering/specs/vault-management.md#open-questions)):
 
 1. *Time-ordered out of the box.* Lexicographic sort of UUIDv7 strings = creation-time sort, which is the natural default ordering for `hmn vault list` (step 10). UUIDv4 sorts randomly; ULID sorts time-ordered but its base32 encoding is less universally recognized than UUID.
 2. *Standard, no custom encoder needed.* `vault_<base32>` (the spec's own first candidate) requires hand-rolling a Crockford-base32 encoder + an OS-entropy source glue; UUIDv7 is one well-known crate. The `uuid` crate's MSRV is 1.63 (well below the project's 1.88), zero transitive deps for `v7` feature beyond `getrandom`, and sub-1KB code size.
@@ -49,7 +49,7 @@ uuid = { version = "1.10", features = ["v7", "serde"] }
 
 **How to apply**: add `uuid = { version = "1.10", features = ["v7", "serde"] }` to `Cargo.toml` in Task 9.1. The `vault_registry` module exports a `VaultId` newtype wrapping `String` (or the `uuid::Uuid` type directly behind the newtype) with `VaultId::new()` returning a fresh UUIDv7. Display impl uses the bare canonical form; user-facing CLI prefix (`vault_<uuid>`) is a step-10 concern.
 
-**References**: [`docs/specs/vault-management.md` § Open Questions](../../docs/specs/vault-management.md#open-questions); [`Cargo.toml`](../../Cargo.toml); upstream `uuid` crate v7 docs.
+**References**: [`engineering/specs/vault-management.md` § Open Questions](../../engineering/specs/vault-management.md#open-questions); [`Cargo.toml`](../../Cargo.toml); upstream `uuid` crate v7 docs.
 
 ### B. Migration of existing v0 single-vault state
 
@@ -87,7 +87,7 @@ If the registry insert succeeded but the legacy `index.sqlite` was already moved
 
 **How to apply**: in Task 9.5, the daemon-startup-sequence-rewrite includes a `legacy_state_migration::run_if_needed()` call before the main reconcile loop. The function is idempotent and crash-safe; the test in Task 9.7 exercises both fresh-from-scratch and migration-from-v0-state paths.
 
-**References**: [ADR-0010 § Reconciliation](../../docs/decisions/0010-vault-definitions-as-runtime-state.md), `std::fs::rename` POSIX semantics.
+**References**: [ADR-0010 § Reconciliation](../../engineering/decisions/0010-vault-definitions-as-runtime-state.md), `std::fs::rename` POSIX semantics.
 
 ### C. Top-level `[vault]` config key removal vs deprecation
 
@@ -110,7 +110,7 @@ If the registry insert succeeded but the legacy `index.sqlite` was already moved
 
 **How to apply**: in `src/config.rs`, the existing `[vault]` deserializer stays intact; add a new `default_vault_name: Option<String>` (resolved to `"default"` if absent) at the top level. The startup-sequence in Task 9.5 reads both and feeds them into the legacy-state migration.
 
-**References**: [`src/config.rs`](../../src/config.rs); [`docs/reference/configuration.md`](../../docs/reference/configuration.md).
+**References**: [`src/config.rs`](../../src/config.rs); [`engineering/reference/configuration.md`](../../engineering/reference/configuration.md).
 
 ### D. `vaults.sqlite` schema migration strategy
 
@@ -150,7 +150,7 @@ A `schema_version` row in a `meta` key-value table is added (single row, value `
 - Daemon continues to start; no watcher or indexer for the errored vault.
 - Search returns empty results from this vault (the fan-out shape in Resolution F handles the no-active-vaults case naturally).
 
-This matches the spec's lifecycle state machine ([`docs/specs/vault-management.md` § Vault Lifecycle State Machine](../../docs/specs/vault-management.md#vault-lifecycle-state-machine)) — `errored` is a vault state, not a daemon-fail state.
+This matches the spec's lifecycle state machine ([`engineering/specs/vault-management.md` § Vault Lifecycle State Machine](../../engineering/specs/vault-management.md#vault-lifecycle-state-machine)) — `errored` is a vault state, not a daemon-fail state.
 
 **Case 2 — zero registered vaults AND no legacy `[vault]` config**:
 - Daemon starts cleanly; logs WARN: `WARN: no vaults registered. The daemon is idle; populate vaults.sqlite or restore the legacy [vault] config.`
@@ -164,7 +164,7 @@ This matches the spec's lifecycle state machine ([`docs/specs/vault-management.m
 
 **How to apply**: in Task 9.5, the startup-sequence-rewrite handles both cases as branches of the same reconcile pass. Tests in Task 9.7 cover both (legacy-config-with-bad-path triggers Case 1; no-config-and-empty-registry triggers Case 2).
 
-**References**: [`docs/specs/vault-management.md` § Operations](../../docs/specs/vault-management.md), [ADR-0010 § Reconciliation](../../docs/decisions/0010-vault-definitions-as-runtime-state.md).
+**References**: [`engineering/specs/vault-management.md` § Operations](../../engineering/specs/vault-management.md), [ADR-0010 § Reconciliation](../../engineering/decisions/0010-vault-definitions-as-runtime-state.md).
 
 ### F. Search fan-out shape (pre-staging cross-vault path)
 
@@ -198,7 +198,7 @@ async fn handle_search_filesystem(state: ApiState, req: FilesystemQueryJson) -> 
 
 **How to apply**: in Task 9.5 (or its successor — the search handler refactor), introduce the `ApiState.stores: HashMap<VaultId, Arc<Store>>` shape and the fan-out loop. Test the N=0, N=1, and N=2 cases (the N=2 case is reachable in tests via direct registry insertion, even though the user surface for N=2 doesn't ship until step 10).
 
-**References**: existing `src/api/handlers.rs`, [`docs/specs/filesystem-search.md` § Behavior](../../docs/specs/filesystem-search.md), [`docs/specs/content-search.md` § Behavior](../../docs/specs/content-search.md), [`docs/specs/semantic-search.md` § Behavior](../../docs/specs/semantic-search.md).
+**References**: existing `src/api/handlers.rs`, [`engineering/specs/filesystem-search.md` § Behavior](../../engineering/specs/filesystem-search.md), [`engineering/specs/content-search.md` § Behavior](../../engineering/specs/content-search.md), [`engineering/specs/semantic-search.md` § Behavior](../../engineering/specs/semantic-search.md).
 
 ---
 
@@ -287,7 +287,7 @@ The 8-task decomposition follows the round-1/2 pattern (default-not-batch; 8-tas
 **Scope**:
 - Refactor `src/indexer/` so the indexer is constructed per-vault: `Indexer::new(vault_id, store, embedder, config)` (or its post-resolution shape).
 - The per-vault indexer owns its own `tokio::sync::watch` channel for shutdown signaling (consistent with the round-1 step-3 pattern).
-- The `EmbeddingClient` (or its post-step-6 shape) is shared across vaults — one per daemon, multiple indexer instances point to it. This matches the [ADR-0009 § Negative consequences](../../docs/decisions/0009-multi-vault-per-daemon.md) note that the embedding service is shared-pool-tuned in multi-vault setups.
+- The `EmbeddingClient` (or its post-step-6 shape) is shared across vaults — one per daemon, multiple indexer instances point to it. This matches the [ADR-0009 § Negative consequences](../../engineering/decisions/0009-multi-vault-per-daemon.md) note that the embedding service is shared-pool-tuned in multi-vault setups.
 - Per-vault outbox writer (Task 9.4) is wired to the indexer at construction.
 
 **Tests** (in-module unit tests):
@@ -390,13 +390,13 @@ Document each smoke run's transcript in the task's results comment per the round
 **Risk**: low. Doc-only by design; lands at boundary so any forward-noted soft-flag corrections from earlier tasks can be incorporated.
 
 **Scope**:
-- `docs/reference/configuration.md`: document `default_vault_name` (default `"default"`); document the `[vault]` deprecation warning; document the per-vault data layout (`<data_dir>/vaults/<id>/`).
-- `docs/reference/cli.md`: no new CLI in step 9, but the existing `hmn` invocations work against per-vault internals — verify no doc claims about single-vault-only behavior remain.
-- `docs/architecture/overview.md`: update § Storage and § Search API to describe the per-vault shape; note that cross-vault search semantics are pinned in step 10.
-- **NOT** in scope: `docs/specs/filesystem-search.md`, `docs/specs/content-search.md`, `docs/specs/semantic-search.md`, `docs/specs/change-events.md` — these are amended in step 10's workplan-write per Solo todo 64. The "step-9 daemon is ahead of its specs" gap is documented in Task 9.7's results comment for boundary review, not closed in step 9.
-- **NOT** in scope: `docs/specs/vault-management.md` — fleshed in step 10 via Solo todo 65.
+- `engineering/reference/configuration.md`: document `default_vault_name` (default `"default"`); document the `[vault]` deprecation warning; document the per-vault data layout (`<data_dir>/vaults/<id>/`).
+- `engineering/reference/cli.md`: no new CLI in step 9, but the existing `hmn` invocations work against per-vault internals — verify no doc claims about single-vault-only behavior remain.
+- `engineering/architecture/overview.md`: update § Storage and § Search API to describe the per-vault shape; note that cross-vault search semantics are pinned in step 10.
+- **NOT** in scope: `engineering/specs/filesystem-search.md`, `engineering/specs/content-search.md`, `engineering/specs/semantic-search.md`, `engineering/specs/change-events.md` — these are amended in step 10's workplan-write per Solo todo 64. The "step-9 daemon is ahead of its specs" gap is documented in Task 9.7's results comment for boundary review, not closed in step 9.
+- **NOT** in scope: `engineering/specs/vault-management.md` — fleshed in step 10 via Solo todo 65.
 
-**Files touched**: `docs/reference/configuration.md`, `docs/reference/cli.md`, `docs/architecture/overview.md`.
+**Files touched**: `engineering/reference/configuration.md`, `engineering/reference/cli.md`, `engineering/architecture/overview.md`.
 
 **Dependencies**: 9.1-9.7. Lands last.
 
@@ -422,6 +422,6 @@ The step ships when **all** of these hold:
 ## Step boundary follow-ups (anticipated)
 
 - **Spec amendments deferred to step 10**: the four search/event specs say "always absent in v0" through step 9's ship date but the daemon emits populated `vault` and `vault_name` fields. Step 10's workplan-write phase (Solo todo 64 + 65) closes the gap.
-- **Cross-platform rename safety**: Resolution B assumes same-filesystem renames; cross-mount setups would error. Document the assumption in `docs/reference/configuration.md`. If a Windows user surfaces, revisit at the report time.
+- **Cross-platform rename safety**: Resolution B assumes same-filesystem renames; cross-mount setups would error. Document the assumption in `engineering/reference/configuration.md`. If a Windows user surfaces, revisit at the report time.
 - **Wipe-and-rebuild as a future tool**: Resolution B explicitly defers the wipe path to a future `hmn vault rebuild` (post-step-11) for when an index is corrupted. Note for backlog.
 - **Hard-removal of `[vault]` config block**: Resolution C accepts-and-warns; round-3 boundary retro is the natural moment to schedule the hard-removal in round 4+.

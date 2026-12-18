@@ -17,8 +17,8 @@ This doc verifies the MCP-over-stdio surface end-to-end. Two paths:
   `hmn mcp`, then exercise each tool through Claude Code's UX.
 
 The MCP wire shape is the same as the HTTP wire shape per
-[ADR-0004](../../docs/decisions/0004-three-search-modes-as-peers.md)
-and [ADR-0011](../../docs/decisions/0011-vault-management-on-hmn.md):
+[ADR-0004](../../engineering/decisions/0004-three-search-modes-as-peers.md)
+and [ADR-0011](../../engineering/decisions/0011-vault-management-on-hmn.md):
 results that match [`fixtures/README.md`](./fixtures/README.md) over
 `/search/...` and `/vaults/...` will match over `tools/call` too.
 Where this doc shows expected counts and paths, they are the same
@@ -26,8 +26,8 @@ expectations as [`03-search.md`](./03-search.md) and
 [`05-vault-management.md`](./05-vault-management.md).
 
 `hmn mcp` lives on the **CLI** binary, not the daemon — see
-[ADR-0008 § Amendments](../../docs/decisions/0008-two-binary-daemon-plus-cli.md#amendments)
-and [ADR-0012](../../docs/decisions/0012-mcp-transport-stdio-v0.md) for
+[ADR-0008 § Amendments](../../engineering/decisions/0008-two-binary-daemon-plus-cli.md#amendments)
+and [ADR-0012](../../engineering/decisions/0012-mcp-transport-stdio-v0.md) for
 the binary-placement reasoning. The daemon's `mcp.transport` config
 knob still parses, but a non-`stdio` value only produces a startup
 WARN in `hmnd` (covered in §6 below).
@@ -187,8 +187,8 @@ optional `target` (defaulting to `default_vault_name`); the seven
 write tools each take a required `target` (and `vault_create`/`vault_rename`
 take additional fields per their HTTP shapes).
 
-> **Write-tool gating** ([`docs/specs/vault-management.md` § MCP Tool
-> Surface](../../docs/specs/vault-management.md#mcp-tool-surface)).
+> **Write-tool gating** ([`engineering/specs/vault-management.md` § MCP Tool
+> Surface](../../engineering/specs/vault-management.md#mcp-tool-surface)).
 > When the daemon is configured with `[mcp] enable_write_tools =
 > false`, all seven write tools (`vault_create`, `vault_pause`,
 > `vault_resume`, `vault_reset`, `vault_rename`, `vault_rescan`,
@@ -658,4 +658,4 @@ Drift on any specific check points at either fixture-content drift or
 a real regression in the MCP wrapper, the brand-identity override, the
 logging-writer split, or the daemon-side warning emission — investigate.
 
-[ADR-0012]: ../../docs/decisions/0012-mcp-transport-stdio-v0.md
+[ADR-0012]: ../../engineering/decisions/0012-mcp-transport-stdio-v0.md

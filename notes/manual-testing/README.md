@@ -75,8 +75,8 @@ vaults. Treat that file as canonical for this runbook.
 
 ## Version-skew warning
 
-Through round 4, [`docs/reference/configuration.md`](../../docs/reference/configuration.md)
-and [`docs/reference/cli.md`](../../docs/reference/cli.md) describe
+Through round 4, [`engineering/reference/configuration.md`](../../engineering/reference/configuration.md)
+and [`engineering/reference/cli.md`](../../engineering/reference/cli.md) describe
 the same surface this runbook drives — multi-vault registry, full
 nine-op vault lifecycle on `hmn vault …`, Streamable HTTP MCP under
 `[mcp.http]`. Docs and shipped code align; there's no longer a

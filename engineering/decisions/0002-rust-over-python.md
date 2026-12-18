@@ -50,7 +50,7 @@ The tipping factors were (a) the office deployment scenario — a single binary 
 ## Notes
 
 - Skills in `.claude/skills/rusqlite-in-async/` capture the most important language-level gotcha this choice introduces
-- `docs/implementation/tech-stack.md` lists the concrete crate choices
+- `engineering/implementation/tech-stack.md` lists the concrete crate choices
 
 ## Amendments
 

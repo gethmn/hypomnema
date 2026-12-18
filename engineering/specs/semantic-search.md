@@ -316,7 +316,7 @@ include_text: "full"
 ```yaml
 results:
   - score: 0.91
-    path: "docs/decisions/0007-sqlite-vec-over-alternatives.md"
+    path: "engineering/decisions/0007-sqlite-vec-over-alternatives.md"
     chunk_index: 1
     heading_path: ["Amendments"]
     text: "Migration 0004 bakes `distance_metric=cosine` and the 768-dim shape into…"

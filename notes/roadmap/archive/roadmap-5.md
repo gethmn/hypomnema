@@ -11,7 +11,7 @@ Release automation (binaries, cross-compilation, OSSF Scorecard, CodeQL) is expl
 **Round-4 lessons feeding into this round** (see [`notes/project-planning-workflow-notes.md`](../project-planning-workflow-notes.md) § End-of-round retrospective for full text):
 
 - **Single-step round delivered cleanly** — the 1-step-round choice was correct when implementation surface had no meaningful internal boundary. Round 5's three workstreams each have a natural step boundary; the 3-step phasing below reflects that.
-- **Spec-fleshout-at-workplan-write scales cleanly** — all proposal open questions resolved at workplan-write; zero scope-question escalations. Round 5 applies the same pattern: `notes/proposals/ci-cd-pipeline.md` stays Draft until step 13's workplan-write phase, at which point it promotes to `docs/specs/ci-pipeline.md`.
+- **Spec-fleshout-at-workplan-write scales cleanly** — all proposal open questions resolved at workplan-write; zero scope-question escalations. Round 5 applies the same pattern: `notes/proposals/ci-cd-pipeline.md` stays Draft until step 13's workplan-write phase, at which point it promotes to `engineering/specs/ci-pipeline.md`.
 - **Manual smoke on every wiring-shape task** — 6-of-6 across rounds 1–4. Step 13's CI wiring (YAML + Actions config) is a "wiring" task by shape; smoke is first-pass verification that the workflow actually runs green on GitHub before declaring the step shipped.
 - **Silence-as-data for non-recurring flakes carries forward** — the outbox flake (`tests/outbox.rs::rename_emits_deleted_then_created_lines`) was the candidate for step 14, but the round closed before that work started. The flake notes stay in the backlog for a future outbox-removal or flake-investigation pass.
 - **MSRV cross-check at workplan self-review** — any new top-level crate added in a workplan should have its MSRV cross-checked against `rust-toolchain.toml`. Round 5 is unlikely to add new crates (CI is YAML, CHANGELOG is Markdown), but the check applies if anything surfaces.
@@ -21,14 +21,14 @@ Release automation (binaries, cross-compilation, OSSF Scorecard, CodeQL) is expl
 
 **Specs amended or created this round**:
 
-- **`docs/specs/ci-pipeline.md`** — new spec, promoted from `notes/proposals/ci-cd-pipeline.md` v1.0.0 at step-13 workplan-write. Release automation sections stay in the proposal's "future extension points" framing; the promoted spec covers CI-only scope.
+- **`engineering/specs/ci-pipeline.md`** — new spec, promoted from `notes/proposals/ci-cd-pipeline.md` v1.0.0 at step-13 workplan-write. Release automation sections stay in the proposal's "future extension points" framing; the promoted spec covers CI-only scope.
 - **`CHANGELOG.md`** — new file at repo root. Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) (conventional; tooling-friendly). Back-filled with milestones for `v0.1.0` through `v0.3.0` based on the per-step retros and round shipping criteria. Going-forward: updated at each round's shipping gate as part of the boundary ritual.
 - **`notes/project-planning-workflow-notes.md` § Step-boundary ritual** — add a CHANGELOG update step to the boundary checklist.
 - **No amendments to architecture or API specs** — round 5 is infrastructure and process; no daemon behavior changes.
 
 **Implementation surface across the round**:
 
-- New files: `.github/workflows/ci.yml`, `.github/dependabot.yml`, `CHANGELOG.md`, `docs/specs/ci-pipeline.md`
+- New files: `.github/workflows/ci.yml`, `.github/dependabot.yml`, `CHANGELOG.md`, `engineering/specs/ci-pipeline.md`
 - No `src/` changes in steps 13 or 15
 - Step 14 was deferred out of round 5; a future outbox-removal round may touch `tests/outbox.rs`, `src/watcher/`, and the outbox plumbing more broadly.
 
@@ -62,17 +62,17 @@ One small item:
 
 **Status**: Shipped 2026-04-29.
 
-**Goal**: Every push to `main` and every PR targeting `main` triggers a GitHub Actions CI run with three parallel jobs: (1) `cargo fmt --check` on ubuntu-latest, (2) `cargo clippy --all-targets -- -D warnings` on ubuntu-latest, (3) `cargo nextest run` on ubuntu-latest + macos-latest. Jobs use SHA-pinned actions, `rust-cache` for build caching, and minimal permissions (`contents: read`). Dependabot is configured for weekly Cargo dependency review. The `notes/proposals/ci-cd-pipeline.md` spec is promoted to `docs/specs/ci-pipeline.md` v1.0.0.
+**Goal**: Every push to `main` and every PR targeting `main` triggers a GitHub Actions CI run with three parallel jobs: (1) `cargo fmt --check` on ubuntu-latest, (2) `cargo clippy --all-targets -- -D warnings` on ubuntu-latest, (3) `cargo nextest run` on ubuntu-latest + macos-latest. Jobs use SHA-pinned actions, `rust-cache` for build caching, and minimal permissions (`contents: read`). Dependabot is configured for weekly Cargo dependency review. The `notes/proposals/ci-cd-pipeline.md` spec is promoted to `engineering/specs/ci-pipeline.md` v1.0.0.
 
 **Shipping criteria**:
 
 - `.github/workflows/ci.yml` exists and passes validation (`act --list` or a GitHub dry-run confirms job names match `format`, `lint`, `test`).
 - All three jobs run green against the current `main` branch (verified by pushing and observing the Actions run, or via `act` locally if available).
 - `dependabot.yml` configured for Cargo (weekly schedule, `main` target branch).
-- `docs/specs/ci-pipeline.md` v1.0.0 exists, promoted from the proposal, with release-automation "future extension points" clearly scoped as deferred. Proposal archived at `notes/proposals/archive/ci-cd-pipeline.md`.
-- `docs/architecture/overview.md` or `docs/reference/configuration.md` (whichever is appropriate at workplan-time) references the CI pipeline as a project quality gate — a one-sentence cross-reference is sufficient.
+- `engineering/specs/ci-pipeline.md` v1.0.0 exists, promoted from the proposal, with release-automation "future extension points" clearly scoped as deferred. Proposal archived at `notes/proposals/archive/ci-cd-pipeline.md`.
+- `engineering/architecture/overview.md` or `engineering/reference/configuration.md` (whichever is appropriate at workplan-time) references the CI pipeline as a project quality gate — a one-sentence cross-reference is sufficient.
 - Negative-fingerprint: `rg 'release.yml|cross-compile|cargo-dist|goreleaser' .github/` returns zero matches.
-- Branch protection recommended configuration documented (one-paragraph note in `docs/specs/ci-pipeline.md` § Branch Protection) — not enforced by code, just documented as operator guidance.
+- Branch protection recommended configuration documented (one-paragraph note in `engineering/specs/ci-pipeline.md` § Branch Protection) — not enforced by code, just documented as operator guidance.
 - The full test suite (`cargo nextest run`) is green locally before any `.github/` commit lands — CI must start green.
 
 **Deferred decisions to resolve at workplan-time**:
@@ -131,7 +131,7 @@ These stay in [`notes/backlog.md`](../backlog.md) and become candidates for roun
 - **Release automation** (`release.yml`, binary cross-compilation, checksums, cargo-dist) — the CI proposal explicitly scopes this as a separate workstream. Backlog.
 - **OSSF Scorecard / CodeQL** — security tooling; round-6+ when the project has public visibility.
 - **Windows CI matrix** — the proposal notes Windows as a non-goal; `unix-platforms-only` is the current scope.
-- **Compose-style declarative layer** — pinned in `docs/specs/vault-management.md` § Compose-Style Declarative Layer (deferred). Backlog.
+- **Compose-style declarative layer** — pinned in `engineering/specs/vault-management.md` § Compose-Style Declarative Layer (deferred). Backlog.
 - **MCP write-tool gating granularity** — per-tool vs. single flag. Backlog.
 - **Multi-model embedding per vault**. Backlog.
 - **Cross-vault search pagination + streaming**. Backlog.
@@ -147,7 +147,7 @@ The round-5 shipping gate is:
 1. `.github/workflows/ci.yml` is live and green on `main` for format + lint + test (ubuntu + macos).
 2. `CHANGELOG.md` exists with back-filled entries for `v0.1.0`–`v0.3.0` and a `v0.4.0` entry covering this round.
 3. Step 14 has been explicitly deferred to the backlog, with outbox removal called out as the likely follow-on.
-4. `docs/specs/ci-pipeline.md` v1.0.0 is the canonical spec; proposal archived.
+4. `engineering/specs/ci-pipeline.md` v1.0.0 is the canonical spec; proposal archived.
 5. `notes/project-planning-workflow-notes.md` § Step boundary ritual includes CHANGELOG update.
 6. Full test suite green; no regressions.
 7. Round tag: `v0.4.0`.

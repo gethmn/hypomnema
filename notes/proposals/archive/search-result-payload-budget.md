@@ -13,13 +13,13 @@ Search result payload budgeting keeps Hypomnema search responses useful for agen
 This proposal combines the Solo scratchpads `Semantic Search Token Budget Handoff` and `Search Result Shapes Documentation v0.5.0`. It treats payload size as part of the search result shape contract, not just a semantic-search implementation tweak. Filesystem search remains metadata-only. Content search remains snippet-bounded. Semantic search keeps returning enough text to let an agent triage results, but the default response should be bounded and explicitly distinguish preview text from full content retrieval.
 
 **Related Documents**:
-- [ADR-0003: Indexing in the Daemon](../../docs/decisions/0003-indexing-in-the-daemon.md)
-- [ADR-0004: Three Search Modes as Peers](../../docs/decisions/0004-three-search-modes-as-peers.md)
-- [ADR-0005: Local Everything](../../docs/decisions/0005-local-everything.md)
-- [ADR-0007: sqlite-vec over Alternatives](../../docs/decisions/0007-sqlite-vec-over-alternatives.md)
-- [Semantic Search Specification](../../docs/specs/semantic-search.md)
-- [Content Search Specification](../../docs/specs/content-search.md)
-- [Filesystem Search Specification](../../docs/specs/filesystem-search.md)
+- [ADR-0003: Indexing in the Daemon](../../engineering/decisions/0003-indexing-in-the-daemon.md)
+- [ADR-0004: Three Search Modes as Peers](../../engineering/decisions/0004-three-search-modes-as-peers.md)
+- [ADR-0005: Local Everything](../../engineering/decisions/0005-local-everything.md)
+- [ADR-0007: sqlite-vec over Alternatives](../../engineering/decisions/0007-sqlite-vec-over-alternatives.md)
+- [Semantic Search Specification](../../engineering/specs/semantic-search.md)
+- [Content Search Specification](../../engineering/specs/content-search.md)
+- [Filesystem Search Specification](../../engineering/specs/filesystem-search.md)
 - [Content Retrieval Proposal](./content-retrieval.md)
 - **User Stories**: `notes/proposals/archive/search-result-payload-budget-stories.md`
 
@@ -119,7 +119,7 @@ Filesystem search remains metadata-only. No text preview or content field is add
 ### Validation Rules
 
 - `include_text` must be one of `preview`, `full`, or `none`.
-- `preview_bytes` must be positive when supplied. Values above the server maximum are clamped or rejected consistently with the final implementation choice; the behavior must be documented in `docs/specs/semantic-search.md`.
+- `preview_bytes` must be positive when supplied. Values above the server maximum are clamped or rejected consistently with the final implementation choice; the behavior must be documented in `engineering/specs/semantic-search.md`.
 - `limit` remains validated as `1..=1000`, but the default for semantic search must be `10` in docs, API schema, HTTP behavior, MCP tool schema, and tests.
 - Semantic responses must expose the canonical `truncated` envelope field. The current canonical spec requires it, and the search-result-shape scratchpad assumes it exists across all three search modes.
 - Response-shape docs and generated schemas must not claim semantic search defaults to `100` once this proposal is accepted.
@@ -198,7 +198,7 @@ include_text: "none"
 
 ### Search result shape drift
 
-**Scenario**: `docs/specs/semantic-search.md` says the default limit is 10, while API schema comments, tests, or MCP tool descriptions say 100.
+**Scenario**: `engineering/specs/semantic-search.md` says the default limit is 10, while API schema comments, tests, or MCP tool descriptions say 100.
 
 **Behavior**: Treat this as a documentation/contract bug. Canonical specs and generated tool schemas must converge before claiming the feature is done.
 
@@ -221,7 +221,7 @@ include_text: "none"
 
 ## Integration Points
 
-### `docs/specs/semantic-search.md`
+### `engineering/specs/semantic-search.md`
 
 This proposal most directly amends semantic search. The canonical spec already states `limit` defaults to `10`; the amendment should make text budgeting explicit and decide whether the wire field remains `text` with metadata (`text_kind`, `text_truncated`) or changes to a new `preview` field. Backward compatibility favors keeping `text` for `preview`/`full` responses and adding metadata.
 
@@ -261,7 +261,7 @@ Do not solve boilerplate-heavy chunks by stripping fenced code blocks at indexin
 Negative-fingerprint greps after implementation:
 
 ```sh
-rg 'Defaults to 100' src/api docs/specs tests -g '*.rs' -g '*.md'
+rg 'Defaults to 100' src/api engineering/specs tests -g '*.rs' -g '*.md'
 rg 'DEFAULT_LIMIT' src/api/search.rs
 rg 'semantic_handler_default_limit_caps_at_default|DEFAULT_LIMIT == 100' src tests
 rg 'struct SemanticSearchResponse' -n src/api/types.rs

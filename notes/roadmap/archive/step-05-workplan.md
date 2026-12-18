@@ -52,7 +52,7 @@ so adding multi-vault later is additive. Applied uniformly across:
 
 - `/search/filesystem` response — per-result `vault?: string`
 - `/search/content` response — per-result `vault?: string`
-- Outbox event envelope (`docs/specs/change-events.md`) — per-event
+- Outbox event envelope (`engineering/specs/change-events.md`) — per-event
   `vault?: string` (this is the doc-only spec table flip the roadmap
   flagged)
 - `/search/semantic` response (forward-doc only — spec gets the field
@@ -85,7 +85,7 @@ This keeps the wire-contract scope of "the field" tight: search responses
 and outbox events only.
 
 **Outbox envelope spec table flip** (the roadmap explicitly names this as a
-doc-only change in this step): `docs/specs/change-events.md`'s data-schema
+doc-only change in this step): `engineering/specs/change-events.md`'s data-schema
 table gains a row:
 
 | `vault` | string | no | Reserved; always absent in v0. Will carry the source vault identifier when multi-vault ships. Consumers must accept its absence and tolerate any string value. |
@@ -262,7 +262,7 @@ A match that spans multiple lines is reported once, anchored at its start.
 **Why**: Markdown prose soft-wraps. A user looking for "long phrase" in a
 note where the phrase happens to wrap across two lines would otherwise see
 zero matches and be silently misled. The spec's open question
-([content-search.md line 86](../../../docs/specs/content-search.md)) leans yes for
+([content-search.md line 86](../../../engineering/specs/content-search.md)) leans yes for
 exactly this reason. Implementation cost is low — *not* splitting by line
 is the default; the alternative would require us to add splitting logic.
 Closes the spec open question.
@@ -323,7 +323,7 @@ of substring matching; regex `case_sensitive` interaction.
 ### 5. Regex alternative to glob
 
 **Resolution**: **no for v0.** `/search/filesystem` ships glob-only; the
-spec open question ([filesystem-search.md line 92](../../../docs/specs/filesystem-search.md))
+spec open question ([filesystem-search.md line 92](../../../engineering/specs/filesystem-search.md))
 **stays open**. The workplan does not add a `regex: bool` field to the
 filesystem-search request shape, since adding it later is additive (the
 forward-compat is achieved by *not* shipping it now, not by pre-allocating
@@ -351,7 +351,7 @@ is symmetric but optional. Defer.
 The current `files` table (migration 0001) has columns `path, size, mtime,
 content_hash, indexed_at`. Content search needs the file body in the store
 — per
-[`docs/specs/content-search.md`](../../../docs/specs/content-search.md): "File text is
+[`engineering/specs/content-search.md`](../../../engineering/specs/content-search.md): "File text is
 stored inside the SQLite store as part of the indexer's work — content
 search does not re-read files on every query." This shape was deferred
 from step 2's schema work because nothing before step 5 needed it.
@@ -393,7 +393,7 @@ is UTF-8 by spec; vault hygiene problems become searchable-but-noisy
 rather than indexer crashes. The hash continues to be computed over the
 **raw bytes** (`hash_file`'s current behavior) — lossy decode for storage,
 lossless hash for change detection. Document this in
-[`docs/specs/content-search.md`](../../../docs/specs/content-search.md) edge cases.
+[`engineering/specs/content-search.md`](../../../engineering/specs/content-search.md) edge cases.
 
 #### B. Indexer body-storage wiring
 
@@ -1297,7 +1297,7 @@ task 3.5, step 4 task 4.5).
 ### Task 5.8 — Reference docs reflect step-5 resolutions
 
 **Files**:
-- `docs/specs/filesystem-search.md`:
+- `engineering/specs/filesystem-search.md`:
   - § Data Schema / Request: keep the existing YAML; add a note that the
     HTTP endpoint accepts the same fields as a JSON body via
     `POST /search/filesystem`.
@@ -1309,7 +1309,7 @@ task 3.5, step 4 task 4.5).
     one-line resolution note: "v0 ships glob-only; see [step-5 workplan
     § Deferred decision 5](../roadmap/step-05-workplan.md#5-regex-alternative-to-glob)
     — no field added, additive when needed."
-- `docs/specs/content-search.md`:
+- `engineering/specs/content-search.md`:
   - § Data Schema / Response: add `vault` field row (same shape as
     filesystem-search above).
   - § Semantics: tighten the existing prose:
@@ -1330,21 +1330,21 @@ task 3.5, step 4 task 4.5).
     `[x]` with one resolution line: "Resolved in step 5 as line-agnostic
     matching. See [step-5 workplan § Deferred decision 3](../roadmap/step-05-workplan.md#3-phrase-search-across-line-boundaries)."
     Line 87 (frontmatter-only matches) **stays open**.
-- `docs/specs/change-events.md`:
+- `engineering/specs/change-events.md`:
   - § Data Schema table: add a new row for the optional `vault` field
     (forward-compat). New row text is the one in [§ Deferred decision 1](#1-multi-vault-forward-compat-vault-field).
   - The example envelope (`### Event Envelope (minimum)`) is unchanged —
     v0 omits the field, so the on-the-wire example stays correct.
   - § Open Questions: lines 100, 101, 102 stay open per the roadmap. No
     new resolution lines.
-- `docs/specs/semantic-search.md`:
+- `engineering/specs/semantic-search.md`:
   - § Data Schema / Response: add `vault` field row (forward-compat
     only; semantic search ships in step 7).
   - One paragraph after the response example: "The `vault` field is
     present in the response shape from step 5 onwards (added when the
     HTTP filesystem and content endpoints lit up); see [step-5 workplan
     § Deferred decision 1](../roadmap/step-05-workplan.md#1-multi-vault-forward-compat-vault-field)."
-- `docs/architecture/overview.md`:
+- `engineering/architecture/overview.md`:
   - § Search API: append two short sentences. "Step 5 ships the HTTP
     surface: `/search/filesystem` and `/search/content` over POST,
     `/health` and `/status` over GET, all bound to
@@ -1353,7 +1353,7 @@ task 3.5, step 4 task 4.5).
     reserved for forward-compat with multi-vault."
   - § Communication Patterns / External Communication: update the
     inbound HTTP row to name the four endpoints explicitly.
-- `docs/reference/cli.md`:
+- `engineering/reference/cli.md`:
   - `hmn search` section: keep the existing prose; append a paragraph:
     "As of step 5, `hmn search filesystem` and `hmn search content` are
     functional. `hmn search semantic` continues to print 'lands in step
@@ -1368,7 +1368,7 @@ task 3.5, step 4 task 4.5).
     server alongside the watcher. `/health` returns 200 OK; `/status`
     returns a JSON snapshot; `/search/filesystem` and `/search/content`
     accept POST with a JSON body. See the search specs for shapes."
-- `docs/reference/configuration.md`:
+- `engineering/reference/configuration.md`:
   - `[http].bind` row: keep the existing prose; append: "Step 5 binds
     the Axum router on this address; failure to bind is fatal at
     daemon startup."
@@ -1473,13 +1473,13 @@ Task 5.7 before reporting done.
 - [ ] `cargo test`, `cargo clippy --all-targets -- -D warnings`,
       `cargo fmt --all -- --check` all pass.
 - [ ] Reference docs reflect the resolutions:
-      `docs/specs/filesystem-search.md`,
-      `docs/specs/content-search.md`,
-      `docs/specs/change-events.md`,
-      `docs/specs/semantic-search.md`,
-      `docs/architecture/overview.md`,
-      `docs/reference/cli.md`,
-      `docs/reference/configuration.md`.
+      `engineering/specs/filesystem-search.md`,
+      `engineering/specs/content-search.md`,
+      `engineering/specs/change-events.md`,
+      `engineering/specs/semantic-search.md`,
+      `engineering/architecture/overview.md`,
+      `engineering/reference/cli.md`,
+      `engineering/reference/configuration.md`.
 - [ ] Roadmap marks Step 5 shipped with the date.
 - [ ] Step 5 retrospective appended to
       `notes/project-planning-workflow-notes.md` (using the retro
@@ -1494,42 +1494,42 @@ Task 5.7 before reporting done.
 ## Cross-references
 
 **Specs / decisions**:
-- [`specs/filesystem-search.md`](../../../docs/specs/filesystem-search.md) — primary
+- [`specs/filesystem-search.md`](../../../engineering/specs/filesystem-search.md) — primary
   spec for `/search/filesystem`. Open question on line 92 (regex
   alternative) stays open per
   [§ Deferred decision 5](#5-regex-alternative-to-glob).
-- [`specs/content-search.md`](../../../docs/specs/content-search.md) — primary
+- [`specs/content-search.md`](../../../engineering/specs/content-search.md) — primary
   spec for `/search/content`. Open question on line 86 (phrase across
   lines) resolved in this step; line 87 (frontmatter-only) stays open.
-- [`specs/change-events.md`](../../../docs/specs/change-events.md) — gains the
+- [`specs/change-events.md`](../../../engineering/specs/change-events.md) — gains the
   `vault` field row in this step's doc-update task. Open questions on
   lines 100, 101, 102 stay open.
-- [`specs/semantic-search.md`](../../../docs/specs/semantic-search.md) — gains the
+- [`specs/semantic-search.md`](../../../engineering/specs/semantic-search.md) — gains the
   `vault` field row in this step's doc-update task; the rest of the
   spec ships in step 7.
-- [ADR-0004: Three search modes as peers](../../../docs/decisions/0004-three-search-modes-as-peers.md)
+- [ADR-0004: Three search modes as peers](../../../engineering/decisions/0004-three-search-modes-as-peers.md)
   — the v0 plan ships filesystem + content first, semantic in step 7;
   this step is the *peer* shape's first concrete realization.
-- [ADR-0008: Two binaries (hmnd + hmn) in one crate](../../../docs/decisions/0008-two-binary-daemon-plus-cli.md)
+- [ADR-0008: Two binaries (hmnd + hmn) in one crate](../../../engineering/decisions/0008-two-binary-daemon-plus-cli.md)
   — `hmn`'s HTTP client is the first time this step lights up the
   hmn-only side of the binary split. Both binaries link the full
   library; the runtime restriction is an organizational concern.
-- [ADR-0006: Outbox outside the watched directory](../../../docs/decisions/0006-outbox-outside-watched-directory.md)
+- [ADR-0006: Outbox outside the watched directory](../../../engineering/decisions/0006-outbox-outside-watched-directory.md)
   — the outbox `vault` field is forward-compat only; the field stays
   optional and omitted, so the ADR's read-only-vault invariant is
   unchanged.
 
 **Reference docs (updated by this step)**:
-- [Filesystem-search spec](../../../docs/specs/filesystem-search.md)
-- [Content-search spec](../../../docs/specs/content-search.md)
-- [Change-events spec](../../../docs/specs/change-events.md)
-- [Semantic-search spec](../../../docs/specs/semantic-search.md)
-- [Architecture overview](../../../docs/architecture/overview.md)
-- [CLI reference](../../../docs/reference/cli.md)
-- [Configuration reference](../../../docs/reference/configuration.md)
+- [Filesystem-search spec](../../../engineering/specs/filesystem-search.md)
+- [Content-search spec](../../../engineering/specs/content-search.md)
+- [Change-events spec](../../../engineering/specs/change-events.md)
+- [Semantic-search spec](../../../engineering/specs/semantic-search.md)
+- [Architecture overview](../../../engineering/architecture/overview.md)
+- [CLI reference](../../../engineering/reference/cli.md)
+- [Configuration reference](../../../engineering/reference/configuration.md)
 
 **Pitfalls touched** (from
-[`docs/implementation/appendices/tech-stack/pitfalls.md`](../../../docs/implementation/appendices/tech-stack/pitfalls.md)):
+[`engineering/implementation/appendices/tech-stack/pitfalls.md`](../../../engineering/implementation/appendices/tech-stack/pitfalls.md)):
 - #1 *Blocking the async runtime with rusqlite* — every search handler
   goes through `spawn_blocking`. The pattern carries over from steps
   2–4.
@@ -1555,13 +1555,13 @@ Task 5.7 before reporting done.
   that. A future paginated mode is additive (new request fields,
   optional response fields) and not pursued in v0.
 - **Frontmatter summaries in filesystem results** ([filesystem-search.md
-  line 93](../../../docs/specs/filesystem-search.md)). Spec open question stays
+  line 93](../../../engineering/specs/filesystem-search.md)). Spec open question stays
   open.
-- **Regex alternative to glob** ([filesystem-search.md line 92](../../../docs/specs/filesystem-search.md)).
+- **Regex alternative to glob** ([filesystem-search.md line 92](../../../engineering/specs/filesystem-search.md)).
   Spec open question stays open per
   [§ Deferred decision 5](#5-regex-alternative-to-glob).
 - **Frontmatter-only-match distinguishing** ([content-search.md line
-  87](../../../docs/specs/content-search.md)). Spec open question stays open.
+  87](../../../engineering/specs/content-search.md)). Spec open question stays open.
 - **Health metrics beyond reachability.** `/health` returns
   `{"status":"ok"}` and nothing else. A future endpoint can carry
   index-fresh-vs-stale, watcher-running, embedding-service-reachable

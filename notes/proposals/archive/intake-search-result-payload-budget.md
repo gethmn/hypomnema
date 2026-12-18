@@ -19,9 +19,9 @@ Semantic search currently returns unbounded full chunk text by default, which ca
 |---|---|---|
 | `notes/proposals/archive/search-result-payload-budget.md` | proposal | primary — defines the feature, design constraints, and implementation notes |
 | `notes/proposals/archive/search-result-payload-budget-stories.md` | stories | primary — six acceptance-criteria user stories covering all changes |
-| `docs/specs/semantic-search.md` | spec | background — canonical semantic-search contract that this proposal amends |
-| `docs/specs/content-search.md` | spec | background — content search remains unchanged but stories audit its budget drift |
-| `docs/specs/filesystem-search.md` | spec | background — filesystem search remains unchanged |
+| `engineering/specs/semantic-search.md` | spec | background — canonical semantic-search contract that this proposal amends |
+| `engineering/specs/content-search.md` | spec | background — content search remains unchanged but stories audit its budget drift |
+| `engineering/specs/filesystem-search.md` | spec | background — filesystem search remains unchanged |
 | `notes/proposals/content-retrieval.md` | proposal | background — deferred; this proposal explicitly keeps search and retrieval separate |
 
 ## Candidate Outcomes
@@ -44,7 +44,7 @@ Semantic search currently returns unbounded full chunk text by default, which ca
 - **Outcome: Corrected search-mode documentation**
   - Source: Story 5 + Story 6
   - User-visible result: Specs and API schemas agree on `limit` defaults (semantic: 10, content/filesystem: 100) and content-search text budgets.
-  - Verification signal: `rg 'Defaults to 100' src/api docs/specs tests` returns zero semantic-search survivors; canonical specs and generated schemas match.
+  - Verification signal: `rg 'Defaults to 100' src/api engineering/specs tests` returns zero semantic-search survivors; canonical specs and generated schemas match.
 
 ## Proposed Roadmap Shape
 
@@ -61,10 +61,10 @@ Reduce default semantic search payload size by capping result count to 10 and in
 - [ ] `include_text: "none"` omits all text payload; `include_text: "full"` returns complete stored chunk text.
 - [ ] Invalid `include_text` values return 400 `invalid_request` with message: `include_text must be one of preview, full, none`.
 - [ ] HTTP and MCP schemas agree on new request/response fields and default values.
-- [ ] Negative fingerprint clean: `rg 'Defaults to 100|DEFAULT_LIMIT == 100' src/api tests docs/specs` returns no semantic-search survivors.
+- [ ] Negative fingerprint clean: `rg 'Defaults to 100|DEFAULT_LIMIT == 100' src/api tests engineering/specs` returns no semantic-search survivors.
 - [ ] All six user stories pass acceptance criteria.
 - [ ] Manual testing covers default (10-result, 600-byte preview), explicit large `limit`, and `include_text: "none"` modes.
-- [ ] `docs/specs/semantic-search.md` canonically specifies the text-budget contract and wire shape.
+- [ ] `engineering/specs/semantic-search.md` canonically specifies the text-budget contract and wire shape.
 
 **Deferred decisions resolved in this step**:
 
@@ -74,7 +74,7 @@ Reduce default semantic search payload size by capping result count to 10 and in
 
 - Decision: Server maximum for `preview_bytes`
   - Source: Proposal § Open Questions
-  - Why this step: Proposal suggests 600–800; implementation testing against real dogfood payloads should land on a specific value (e.g., 600 for ≤3 preview chunks, 1000 for broader browsing). Must be documented in `docs/specs/semantic-search.md`.
+  - Why this step: Proposal suggests 600–800; implementation testing against real dogfood payloads should land on a specific value (e.g., 600 for ≤3 preview chunks, 1000 for broader browsing). Must be documented in `engineering/specs/semantic-search.md`.
 
 - Decision: Include `content_hash` in semantic results now
   - Source: Proposal § Open Questions
@@ -151,7 +151,7 @@ Rationale: The limit correction is isolated and low-risk (one constant, schema c
   - Why it matters: Proposal suggests 600–800 bytes as a starting point. Too small and previews are unhelpful; too large and they reintroduce the context-load problem. Real dogfood data should inform the final value.
   - Blocks roadmap? No
   - Suggested owner: Task agent (validation during implementation testing)
-  - **Intake recommendation**: Default to 600 bytes for initial implementation; validate during dogfood pass; document the value and rationale in `docs/specs/semantic-search.md`.
+  - **Intake recommendation**: Default to 600 bytes for initial implementation; validate during dogfood pass; document the value and rationale in `engineering/specs/semantic-search.md`.
 
 - Question: Will semantic search ever need a chunk/section-level retrieval operation, or is full-file content-retrieval sufficient?
   - Why it matters: Affects the scope of future content-retrieval work and retrieval UX for large files.

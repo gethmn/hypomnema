@@ -44,7 +44,7 @@ The five TBDs from [`roadmap-3.md`](./roadmap-3.md) § Step 10 are resolved belo
 
 ### A. Cross-vault search semantics
 
-This is the load-bearing question for step 10. Eight sub-questions from [`docs/specs/vault-management.md` § Open Questions](../../docs/specs/vault-management.md#open-questions) and [`roadmap-3.md`](./roadmap-3.md) § Step 10. Resolved together because they interact (ordering, limit, fan-out execution, and partial-failure all touch the same merge step).
+This is the load-bearing question for step 10. Eight sub-questions from [`engineering/specs/vault-management.md` § Open Questions](../../engineering/specs/vault-management.md#open-questions) and [`roadmap-3.md`](./roadmap-3.md) § Step 10. Resolved together because they interact (ordering, limit, fan-out execution, and partial-failure all touch the same merge step).
 
 #### A.1 Result ordering across vaults — filesystem-search and content-search
 
@@ -61,9 +61,9 @@ For N=1, this is identical to v0/step-9 behavior — single slice already sorted
 
 #### A.2 Result ordering across vaults — semantic-search
 
-**Resolution**: **score-descending across all vaults**, vault-id tie-break for equal scores. Cosine similarity is bounded `[0.0, 1.0]` (per [`docs/specs/semantic-search.md`](../../docs/specs/semantic-search.md) § Score conversion), comparable across same-model embeddings, so no cross-vault score normalization is needed. Score-desc is the natural ranking.
+**Resolution**: **score-descending across all vaults**, vault-id tie-break for equal scores. Cosine similarity is bounded `[0.0, 1.0]` (per [`engineering/specs/semantic-search.md`](../../engineering/specs/semantic-search.md) § Score conversion), comparable across same-model embeddings, so no cross-vault score normalization is needed. Score-desc is the natural ranking.
 
-**Pre-existing assumption**: all vaults use the same embedding model (and therefore same dimension). This is already a daemon-wide constraint per [ADR-0007](../../docs/decisions/0007-sqlite-vec-over-alternatives.md) — the embedding service is configured per-daemon, not per-vault, and `chunks_vec`'s dimension is migration-baked. Document the constraint in the amended `semantic-search.md` and the fleshed `vault-management.md`. A multi-model-embedding round (different embedding models per vault) is round-4+.
+**Pre-existing assumption**: all vaults use the same embedding model (and therefore same dimension). This is already a daemon-wide constraint per [ADR-0007](../../engineering/decisions/0007-sqlite-vec-over-alternatives.md) — the embedding service is configured per-daemon, not per-vault, and `chunks_vec`'s dimension is migration-baked. Document the constraint in the amended `semantic-search.md` and the fleshed `vault-management.md`. A multi-model-embedding round (different embedding models per vault) is round-4+.
 
 #### A.3 Pagination / cursor across N independent indexes
 
@@ -158,7 +158,7 @@ The above eight resolutions land in code at **Task 10.5** (search refinements + 
 
 ### B. Vault-management spec fleshout (Solo todo 65)
 
-**Resolution**: **Task 10.1 expands `docs/specs/vault-management.md` from outline to full spec via the `spec-generator` skill**, against the resolutions in this workplan. The fleshed spec covers all nine operations (`create`, `list`, `status`, `pause`, `resume`, `reset`, `rename`, `rescan`, `terminate`) per the LDS rule that specs cover the full intended surface; step 10 ships only the four read+create+terminate operations, and step 11 ships the remaining five against the same spec.
+**Resolution**: **Task 10.1 expands `engineering/specs/vault-management.md` from outline to full spec via the `spec-generator` skill**, against the resolutions in this workplan. The fleshed spec covers all nine operations (`create`, `list`, `status`, `pause`, `resume`, `reset`, `rename`, `rescan`, `terminate`) per the LDS rule that specs cover the full intended surface; step 10 ships only the four read+create+terminate operations, and step 11 ships the remaining five against the same spec.
 
 The fleshout commits these previously-Open Questions to spec text:
 - **ID format**: UUIDv7 (resolved at step 9, Resolution A; spec § Identifier Model lifts it from Open Questions).
@@ -191,7 +191,7 @@ Version bump: **0.1.0 → 1.0.0** (the spec moves from outline to full spec, sta
 
 ### D. HTTP error envelope codes for vault operations
 
-**Resolution**: **the catalog in `docs/specs/vault-management.md` § Error Handling stands as authoritative.** Codes pinned:
+**Resolution**: **the catalog in `engineering/specs/vault-management.md` § Error Handling stands as authoritative.** Codes pinned:
 
 | Error Condition | HTTP Status | `code` | Notes |
 |---|---|---|---|
@@ -302,11 +302,11 @@ The 8-task decomposition follows the round-1/2/3 pattern (default-not-batch; 8-t
 
 **Scope**:
 - Apply the cross-vault search semantics resolutions in § A to:
-  - `docs/specs/filesystem-search.md` — version 0.1.0 → 0.2.0. Update per-result `vault?: string` semantics from "always absent in v0" to "populated when multi-vault is active (round 3+)". Add per-result `vault_name?: string`. Add request-side `vaults?: string[]` filter. Update Behavior section with cross-vault default ordering (§ A.1: global path-asc with vault-id tie-break). Add response-envelope `partial_results?` field per § A.6. Add Open Question for pagination across N independent indexes (deferred per § A.3). Revision History entry dated at ship date.
-  - `docs/specs/content-search.md` — same shape as filesystem-search; same ordering resolution per § A.1 (lift per-vault path-sorted to global).
-  - `docs/specs/semantic-search.md` — same shape; ordering is score-desc per § A.2; same Open Question for pagination; spec the multi-model-embedding-per-vault assumption per § A.2.
-  - `docs/specs/change-events.md` — version 0.1.1 → 0.2.0. Update `vault?: string` semantics: surrogate ID only, populated in multi-vault. **No `vault_name`** (outbox is durable; names rot — per ADR-0009). Update Consumer Model and File Format sections to reference per-vault outbox path `<data_dir>/vaults/<id>/outbox.jsonl`. Update Intentional Reset edge case with a per-vault wrinkle (resetting one vault's outbox vs. all). Revision History entry dated at ship date.
-- Flesh `docs/specs/vault-management.md` from outline (v0.1.0, "Draft") to full spec (v1.0.0, "Approved") per § B. Use the `spec-generator` skill. Pin all step-9 + step-10 resolutions in spec text:
+  - `engineering/specs/filesystem-search.md` — version 0.1.0 → 0.2.0. Update per-result `vault?: string` semantics from "always absent in v0" to "populated when multi-vault is active (round 3+)". Add per-result `vault_name?: string`. Add request-side `vaults?: string[]` filter. Update Behavior section with cross-vault default ordering (§ A.1: global path-asc with vault-id tie-break). Add response-envelope `partial_results?` field per § A.6. Add Open Question for pagination across N independent indexes (deferred per § A.3). Revision History entry dated at ship date.
+  - `engineering/specs/content-search.md` — same shape as filesystem-search; same ordering resolution per § A.1 (lift per-vault path-sorted to global).
+  - `engineering/specs/semantic-search.md` — same shape; ordering is score-desc per § A.2; same Open Question for pagination; spec the multi-model-embedding-per-vault assumption per § A.2.
+  - `engineering/specs/change-events.md` — version 0.1.1 → 0.2.0. Update `vault?: string` semantics: surrogate ID only, populated in multi-vault. **No `vault_name`** (outbox is durable; names rot — per ADR-0009). Update Consumer Model and File Format sections to reference per-vault outbox path `<data_dir>/vaults/<id>/outbox.jsonl`. Update Intentional Reset edge case with a per-vault wrinkle (resetting one vault's outbox vs. all). Revision History entry dated at ship date.
+- Flesh `engineering/specs/vault-management.md` from outline (v0.1.0, "Draft") to full spec (v1.0.0, "Approved") per § B. Use the `spec-generator` skill. Pin all step-9 + step-10 resolutions in spec text:
   - § Identifier Model — UUIDv7 (lifted from Open Questions; `vault_<uuid>` user-facing prefix is display-only).
   - § Behavior — full operations table (all nine ops fully specified, even though step 10 ships only four).
   - § Behavior § Cross-Vault Search Semantics — § A's eight resolutions land here, in spec text.
@@ -326,7 +326,7 @@ The 8-task decomposition follows the round-1/2/3 pattern (default-not-batch; 8-t
 - Doc-only; no code tests in this task.
 - Lint check: `cargo doc --no-deps` if any rustdoc references the spec files (none anticipated; doc-side refresh).
 
-**Files touched**: `docs/specs/filesystem-search.md`, `docs/specs/content-search.md`, `docs/specs/semantic-search.md`, `docs/specs/change-events.md`, `docs/specs/vault-management.md`.
+**Files touched**: `engineering/specs/filesystem-search.md`, `engineering/specs/content-search.md`, `engineering/specs/semantic-search.md`, `engineering/specs/change-events.md`, `engineering/specs/vault-management.md`.
 
 **Dependencies**: none (lands first).
 
@@ -567,10 +567,10 @@ The 8-task decomposition follows the round-1/2/3 pattern (default-not-batch; 8-t
   ```
 - Implementation pattern per § C self-review item 1: register all four tools always; the write tools' fn bodies short-circuit to a structured error envelope `{"error": {"code": "write_tools_disabled", "message": "vault.create/terminate are disabled by config; set [mcp] enable_write_tools = true"}}` when `self.enable_write_tools == false`. Forward note for Task 10.6 task agent: **explicitly verify this approach against current rmcp behavior in your results comment** per round-2 step-8 prediction-vs-observation pattern. If rmcp's `tool_router` macro doesn't allow conditional registration cleanly, the always-register-with-short-circuit shape is the fallback.
 - Tool descriptions follow the round-2 step-8 convention — concise, references the relevant spec section. Examples:
-  - `vault_list`: `"List all registered vaults with their status, path, and creation time. See docs/specs/vault-management.md § Operations."`
-  - `vault_status`: `"Get detail for a single vault by name or ID. Defaults to the configured default vault when target is omitted. See docs/specs/vault-management.md § Operations."`
-  - `vault_create`: `"Create a new vault. Path must be absolute and exist. Name defaults to the configured default name. Disabled when [mcp] enable_write_tools = false. See docs/specs/vault-management.md § Operations § create."`
-  - `vault_terminate`: `"Permanently remove a vault from the registry; deletes its index and event log; never touches the vault directory itself. Disabled when [mcp] enable_write_tools = false. See docs/specs/vault-management.md § Operations § terminate."`
+  - `vault_list`: `"List all registered vaults with their status, path, and creation time. See engineering/specs/vault-management.md § Operations."`
+  - `vault_status`: `"Get detail for a single vault by name or ID. Defaults to the configured default vault when target is omitted. See engineering/specs/vault-management.md § Operations."`
+  - `vault_create`: `"Create a new vault. Path must be absolute and exist. Name defaults to the configured default name. Disabled when [mcp] enable_write_tools = false. See engineering/specs/vault-management.md § Operations § create."`
+  - `vault_terminate`: `"Permanently remove a vault from the registry; deletes its index and event log; never touches the vault directory itself. Disabled when [mcp] enable_write_tools = false. See engineering/specs/vault-management.md § Operations § terminate."`
 - The `HypomnemaMcpServer::new` constructor (or whatever it currently is) accepts the gating flag from config.
 
 **Tests** (extend `src/mcp/server.rs::tests` per the existing MockDaemon pattern):
@@ -631,25 +631,25 @@ The 8-task decomposition follows the round-1/2/3 pattern (default-not-batch; 8-t
 **Risk**: low. Doc-only by design; lands at boundary so any forward-noted soft-flag corrections from earlier tasks can be incorporated.
 
 **Scope**:
-- `docs/reference/cli.md`: full `hmn vault` documentation. New section under "Commands":
+- `engineering/reference/cli.md`: full `hmn vault` documentation. New section under "Commands":
   - `hmn vault create [--name NAME] PATH` — full flag reference + examples.
   - `hmn vault list` — output table format + `--json` mode.
   - `hmn vault status [TARGET]` — default-name resolution behavior.
   - `hmn vault terminate TARGET --yes` — confirmation flow + `--yes` flag.
-  - Cross-reference to `docs/specs/vault-management.md` for full operation semantics.
+  - Cross-reference to `engineering/specs/vault-management.md` for full operation semantics.
   - Update existing search subcommand docs with the new `--vaults` filter shipped in Task 10.5; comma-separated value semantics; behavior on unknown name (appears in `partial_results.failed`).
-- `docs/reference/configuration.md`: 
+- `engineering/reference/configuration.md`: 
   - Add `[mcp] enable_write_tools = true` (default) under § `[mcp]`. Document the gate: when `false`, `vault_create` and `vault_terminate` MCP tools return a structured `write_tools_disabled` error.
   - Verify `default_vault_name` documentation from step 9 still accurate.
   - Document the per-vault data layout (already done in step 9; verify accurate).
-- `docs/architecture/overview.md`: 
+- `engineering/architecture/overview.md`: 
   - Add `Vault Manager / Control Plane` section describing the per-vault async-mutex shape, the runner-map, and the create/terminate lifecycle.
   - Update § Search API to remove the "step-9 ahead of spec" footnote (closed in Task 10.1).
   - Update § Storage to mention the orphan-subdir reconcile pass added in Task 10.2 (if applicable).
 - Update `notes/roadmap/roadmap-3.md` § Step 10 status: add `**Status**: Shipped <date>` at top of step's section; cross-reference the workplan archive path.
 - Verify `notes/roadmap/step-10-workplan.md` is up-to-date with shipping criteria; archive moves at boundary ritual time.
 
-**Files touched**: `docs/reference/cli.md`, `docs/reference/configuration.md`, `docs/architecture/overview.md`, `notes/roadmap/roadmap-3.md`. (Workplan archive is the boundary ritual itself, run by the coordinator after this task ships.)
+**Files touched**: `engineering/reference/cli.md`, `engineering/reference/configuration.md`, `engineering/architecture/overview.md`, `notes/roadmap/roadmap-3.md`. (Workplan archive is the boundary ritual itself, run by the coordinator after this task ships.)
 
 **Dependencies**: 10.1–10.7. Lands last.
 
@@ -674,7 +674,7 @@ The step ships when **all** of these hold:
 - [ ] MCP tools `vault_list`, `vault_status`, `vault_create`, `vault_terminate` are advertised; an MCP-capable agent (Claude Code or Iris) can invoke each and get back the spec response shapes. `vault_create` and `vault_terminate` return `write_tools_disabled` envelope when `[mcp] enable_write_tools = false`.
 - [ ] All four manual smoke scenarios in Task 10.7 produce the documented outputs.
 - [ ] 3× consecutive flake-check clean run on `cargo test`.
-- [ ] Spec amendments: `docs/specs/filesystem-search.md`, `docs/specs/content-search.md`, `docs/specs/semantic-search.md` bumped to 0.2.0 with revision history; `docs/specs/change-events.md` bumped to 0.2.0 with revision history; `docs/specs/vault-management.md` fleshed to 1.0.0 ("Approved") with revision history. The round-3 step-9 "ahead of spec" footnote is closed.
+- [ ] Spec amendments: `engineering/specs/filesystem-search.md`, `engineering/specs/content-search.md`, `engineering/specs/semantic-search.md` bumped to 0.2.0 with revision history; `engineering/specs/change-events.md` bumped to 0.2.0 with revision history; `engineering/specs/vault-management.md` fleshed to 1.0.0 ("Approved") with revision history. The round-3 step-9 "ahead of spec" footnote is closed.
 - [ ] Reference docs (cli, configuration, architecture) updated; roadmap-3 § Step 10 marked shipped.
 - [ ] One commit per task per the playbook (Task 10.1 may use the round-2-step-8 two-commit pattern for separability if the four-spec amendments are naturally separable from the vault-management fleshout — coordinator decides at task time).
 

@@ -31,7 +31,7 @@ impl ServerHandler for HypomnemaMcpServer {}
 impl HypomnemaMcpServer {
     #[tool(description = "List vault files matching a path prefix and/or glob. \
                        Cheapest of the three search modes; the typical first step \
-                       when exploring an unfamiliar vault. See docs/specs/filesystem-search.md.")]
+                       when exploring an unfamiliar vault. See engineering/specs/filesystem-search.md.")]
     async fn search_filesystem(
         &self,
         Parameters(input): Parameters<FilesystemQueryJson>,
@@ -49,7 +49,7 @@ impl HypomnemaMcpServer {
     #[tool(
         description = "Search file contents by substring or regex. Grep-shaped — \
                        answers \"which files contain this exact phrase?\". \
-                       See docs/specs/content-search.md."
+                       See engineering/specs/content-search.md."
     )]
     async fn search_content(
         &self,
@@ -73,7 +73,7 @@ impl HypomnemaMcpServer {
                        Use `granularity: \"chunk\"` to answer \"which passages are relevant?\" — \
                        returns flat chunk results as in pre-Step-25 behavior. \
                        `chunks_per_document` (1..=100, default 3) controls evidence depth in \
-                       document mode. See docs/specs/semantic-search.md."
+                       document mode. See engineering/specs/semantic-search.md."
     )]
     async fn search_semantic(
         &self,
@@ -133,7 +133,7 @@ impl HypomnemaMcpServer {
 
     #[tool(
         description = "List all registered vaults with their status, path, and creation time. \
-                       See docs/specs/vault-management.md § Operations."
+                       See engineering/specs/vault-management.md § Operations."
     )]
     async fn vault_list(&self) -> CallToolResult {
         match self.backend.list_vaults().await {
@@ -149,7 +149,7 @@ impl HypomnemaMcpServer {
     #[tool(
         description = "Get detail for a single vault by name or ID. Defaults to the configured \
                        default vault when target is omitted. \
-                       See docs/specs/vault-management.md § Operations."
+                       See engineering/specs/vault-management.md § Operations."
     )]
     async fn vault_status(
         &self,
@@ -172,7 +172,7 @@ impl HypomnemaMcpServer {
     #[tool(
         description = "Create a new vault. Path must be absolute and exist. Name defaults to the \
                        configured default name. Disabled when [mcp] enable_write_tools = false. \
-                       See docs/specs/vault-management.md § Operations § create."
+                       See engineering/specs/vault-management.md § Operations § create."
     )]
     async fn vault_create(
         &self,
@@ -199,7 +199,7 @@ impl HypomnemaMcpServer {
         description = "Permanently remove a vault from the registry; deletes its index and event \
                        log; never touches the vault directory itself. Disabled when \
                        [mcp] enable_write_tools = false. \
-                       See docs/specs/vault-management.md § Operations § terminate."
+                       See engineering/specs/vault-management.md § Operations § terminate."
     )]
     async fn vault_terminate(
         &self,
@@ -224,7 +224,7 @@ impl HypomnemaMcpServer {
         description = "Pause a vault: stop its watcher and indexer; index preserved; vault \
                        silently skipped from default search scope. Disabled when \
                        [mcp] enable_write_tools = false. \
-                       See docs/specs/vault-management.md § Operations § pause."
+                       See engineering/specs/vault-management.md § Operations § pause."
     )]
     async fn vault_pause(&self, Parameters(input): Parameters<VaultPauseInput>) -> CallToolResult {
         if !self.enable_write_tools {
@@ -244,7 +244,7 @@ impl HypomnemaMcpServer {
         description = "Resume a paused or errored vault: restart watcher and indexer; clears \
                        last_error if the vault was errored. Disabled when \
                        [mcp] enable_write_tools = false. \
-                       See docs/specs/vault-management.md § Operations § resume."
+                       See engineering/specs/vault-management.md § Operations § resume."
     )]
     async fn vault_resume(
         &self,
@@ -267,7 +267,7 @@ impl HypomnemaMcpServer {
         description = "Reset a vault: clear last_error and restart watcher + indexer. With \
                        rebuild=true, also drop and rebuild chunks + chunks_vec (preserves files). \
                        Disabled when [mcp] enable_write_tools = false. \
-                       See docs/specs/vault-management.md § Operations § reset."
+                       See engineering/specs/vault-management.md § Operations § reset."
     )]
     async fn vault_reset(&self, Parameters(input): Parameters<VaultResetInput>) -> CallToolResult {
         if !self.enable_write_tools {
@@ -287,7 +287,7 @@ impl HypomnemaMcpServer {
         description = "Rename a vault. Updates the registry row's name and the per-vault \
                        meta.toml; the vault's surrogate id and on-disk path are unchanged. \
                        Disabled when [mcp] enable_write_tools = false. \
-                       See docs/specs/vault-management.md § Operations § rename."
+                       See engineering/specs/vault-management.md § Operations § rename."
     )]
     async fn vault_rename(
         &self,
@@ -314,7 +314,7 @@ impl HypomnemaMcpServer {
         description = "Trigger a one-shot rescan of a vault: walks the vault directory and emits \
                        modified events for files whose stat or content_hash changed. Disabled \
                        when [mcp] enable_write_tools = false. \
-                       See docs/specs/vault-management.md § Operations § rescan."
+                       See engineering/specs/vault-management.md § Operations § rescan."
     )]
     async fn vault_rescan(
         &self,

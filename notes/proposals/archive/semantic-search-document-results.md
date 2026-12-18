@@ -37,7 +37,7 @@ The implemented semantic path is chunk-first:
 
 - `src/search/semantic.rs` embeds the query, asks `chunks_vec` for nearest neighbors with `k = limit`, joins those rows to `chunks`, converts vector distance to score, and returns `SemanticResult` chunk records.
 - `src/api/search.rs` merges per-vault chunk results by score and globally truncates to `limit`.
-- `docs/specs/semantic-search.md` describes semantic results as chunks and defines `limit` as a global result cap.
+- `engineering/specs/semantic-search.md` describes semantic results as chunks and defines `limit` as a global result cap.
 - Existing payload-budget controls (`include_text`, `preview_bytes`, `text_kind`, `text_truncated`) shape returned chunk text, not the result granularity.
 
 The current behavior is therefore:
@@ -437,13 +437,13 @@ None of these block the proposal. They should be resolved during proposal intake
 
 ## Related Documents
 
-- [`docs/specs/semantic-search.md`](../../docs/specs/semantic-search.md)
-- [`docs/specs/content-retrieval.md`](../../docs/specs/content-retrieval.md)
-- [`docs/reference/configuration.md`](../../docs/reference/configuration.md)
-- [`docs/reference/cli.md`](../../docs/reference/cli.md)
-- [`docs/decisions/0004-three-search-modes-as-peers.md`](../../docs/decisions/0004-three-search-modes-as-peers.md)
-- [`docs/decisions/0009-multi-vault-per-daemon.md`](../../docs/decisions/0009-multi-vault-per-daemon.md)
-- [`docs/decisions/0010-vault-definitions-as-runtime-state.md`](../../docs/decisions/0010-vault-definitions-as-runtime-state.md)
+- [`engineering/specs/semantic-search.md`](../../engineering/specs/semantic-search.md)
+- [`engineering/specs/content-retrieval.md`](../../engineering/specs/content-retrieval.md)
+- [`engineering/reference/configuration.md`](../../engineering/reference/configuration.md)
+- [`engineering/reference/cli.md`](../../engineering/reference/cli.md)
+- [`engineering/decisions/0004-three-search-modes-as-peers.md`](../../engineering/decisions/0004-three-search-modes-as-peers.md)
+- [`engineering/decisions/0009-multi-vault-per-daemon.md`](../../engineering/decisions/0009-multi-vault-per-daemon.md)
+- [`engineering/decisions/0010-vault-definitions-as-runtime-state.md`](../../engineering/decisions/0010-vault-definitions-as-runtime-state.md)
 - [`notes/proposals/hyde-semantic-search.md`](./hyde-semantic-search.md)
 - [`notes/proposals/archive/search-result-payload-budget.md`](./archive/search-result-payload-budget.md)
 - [`notes/project-planning-workflow-notes.md`](../project-planning-workflow-notes.md)

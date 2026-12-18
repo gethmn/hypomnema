@@ -9,7 +9,7 @@
 //!
 //! **Step-9-ahead-of-spec gap**: this file pins the wire shape with
 //! populated `vault` + `vault_name` fields on every search response, while the
-//! four search/event specs (`docs/specs/{filesystem-search,content-search,
+//! four search/event specs (`engineering/specs/{filesystem-search,content-search,
 //! semantic-search,change-events}.md`) still say "always absent in v0" through
 //! step 9's ship date. Step 10's workplan-write phase (Solo todo 64) closes
 //! the gap by amending the specs. Until then, these tests are the canonical

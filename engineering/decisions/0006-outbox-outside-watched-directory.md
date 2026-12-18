@@ -49,7 +49,7 @@ The daemon reads from the watched directory; it never writes there.
 
 - This decision rules out the Git-style `<vault>/.hypomnema/` pattern even if it's aesthetically tempting
 - Related to [ADR-0005](./0005-local-everything.md) — local-first cannot imply state-inside-vault; the two are independent
-- The exact data-dir resolution rules (respect `XDG_DATA_HOME`, fall back to `~/.local/share/hypomnema`) are captured in `docs/reference/configuration.md`
+- The exact data-dir resolution rules (respect `XDG_DATA_HOME`, fall back to `~/.local/share/hypomnema`) are captured in `engineering/reference/configuration.md`
 
 ## Amendments
 

@@ -32,7 +32,7 @@ Step 16 ships the live event stream over the daemon HTTP control plane and the `
 
 ### C. Spec Wording
 
-`docs/specs/change-events.md` stays active, but it is narrowed to the live-only contract that this step actually ships.
+`engineering/specs/change-events.md` stays active, but it is narrowed to the live-only contract that this step actually ships.
 
 - Keep the event envelope and live-only recovery model.
 - Pin newline-delimited JSON as the HTTP/CLI v0 framing unless implementation discovers a concrete reason to prefer SSE. Default to NDJSON because it is simple for CLI piping and does not add browser-specific semantics.
@@ -50,11 +50,11 @@ ADR-0006 remains accepted. This step amends it without reversing it:
 ## Relevant Inputs
 
 - Roadmap: [`notes/roadmap/roadmap-6.md`](../roadmap-6.md) § Step 16.
-- ADR: [`docs/decisions/0006-outbox-outside-watched-directory.md`](../../docs/decisions/0006-outbox-outside-watched-directory.md).
-- ADR: [`docs/decisions/0012-mcp-transport-stdio-v0.md`](../../docs/decisions/0012-mcp-transport-stdio-v0.md).
-- ADR: [`docs/decisions/0013-mcp-transport-streamable-http.md`](../../docs/decisions/0013-mcp-transport-streamable-http.md).
-- Spec: [`docs/specs/change-events.md`](../../docs/specs/change-events.md).
-- Spec: [`docs/specs/vault-management.md`](../../docs/specs/vault-management.md) § `watch` and § MCP Tool Surface.
+- ADR: [`engineering/decisions/0006-outbox-outside-watched-directory.md`](../../engineering/decisions/0006-outbox-outside-watched-directory.md).
+- ADR: [`engineering/decisions/0012-mcp-transport-stdio-v0.md`](../../engineering/decisions/0012-mcp-transport-stdio-v0.md).
+- ADR: [`engineering/decisions/0013-mcp-transport-streamable-http.md`](../../engineering/decisions/0013-mcp-transport-streamable-http.md).
+- Spec: [`engineering/specs/change-events.md`](../../engineering/specs/change-events.md).
+- Spec: [`engineering/specs/vault-management.md`](../../engineering/specs/vault-management.md) § `watch` and § MCP Tool Surface.
 - Skill: [`.claude/skills/filesystem-watching/SKILL.md`](../../.claude/skills/filesystem-watching/SKILL.md).
 - Skill: [`.claude/skills/rusqlite-in-async/SKILL.md`](../../.claude/skills/rusqlite-in-async/SKILL.md).
 
@@ -66,34 +66,34 @@ ADR-0006 remains accepted. This step amends it without reversing it:
 
 **Work**:
 
-- Update `docs/specs/change-events.md`:
+- Update `engineering/specs/change-events.md`:
   - live-only is the only v0 contract;
   - HTTP/CLI use NDJSON streaming;
   - no `since`, replay, retained log, or file-tailing semantics;
   - `stream_lagged` is a control event from bounded live channels, not durable replay metadata;
   - MCP streaming is either explicitly deferred or pinned only if the implementation verifies a real rmcp shape before Task 16.6.
-- Update `docs/specs/vault-management.md`:
+- Update `engineering/specs/vault-management.md`:
   - keep `watch` as CLI/HTTP live subscription;
   - remove or narrow `vault_watch` claims if MCP streaming is not implemented in this step;
   - make `rescan` wording say "publish live change events" instead of "re-emit outbox events."
-- Update `docs/architecture/overview.md`:
+- Update `engineering/architecture/overview.md`:
   - replace durable-outbox language with "watcher/indexer publishes to live event bus after the content-hash gate."
-- Update `docs/reference/configuration.md` and `docs/reference/cli.md`:
+- Update `engineering/reference/configuration.md` and `engineering/reference/cli.md`:
   - remove `storage.outbox_file`;
   - remove status output references to outbox path/size;
   - document `hmn vault watch` only if Task 16.5 ships it.
-- Amend `docs/decisions/0006-outbox-outside-watched-directory.md`:
+- Amend `engineering/decisions/0006-outbox-outside-watched-directory.md`:
   - record JSONL outbox removal;
   - preserve the data-dir placement rule for any future durable store.
 
 **Files likely touched**:
 
-- `docs/specs/change-events.md`
-- `docs/specs/vault-management.md`
-- `docs/architecture/overview.md`
-- `docs/reference/configuration.md`
-- `docs/reference/cli.md`
-- `docs/decisions/0006-outbox-outside-watched-directory.md`
+- `engineering/specs/change-events.md`
+- `engineering/specs/vault-management.md`
+- `engineering/architecture/overview.md`
+- `engineering/reference/configuration.md`
+- `engineering/reference/cli.md`
+- `engineering/decisions/0006-outbox-outside-watched-directory.md`
 
 **Tests**: doc-only; run `rg -n "outbox|outbox_file|JSONL|vault_watch" docs` and verify remaining hits are historical or intentionally deferred.
 
@@ -277,7 +277,7 @@ ADR-0006 remains accepted. This step amends it without reversing it:
 - If no clean implementation exists:
   - do not add `vault_watch` to `src/mcp/server.rs`;
   - remove or narrow docs that currently claim it ships;
-  - add a short "MCP streaming deferred" note to `docs/specs/change-events.md` and `docs/specs/vault-management.md`;
+  - add a short "MCP streaming deferred" note to `engineering/specs/change-events.md` and `engineering/specs/vault-management.md`;
   - make sure `tools/list` expectations in tests do not include `vault_watch`.
 
 **Files likely touched**:
@@ -286,9 +286,9 @@ ADR-0006 remains accepted. This step amends it without reversing it:
 - `src/mcp/backend.rs`
 - `src/mcp/backend_in_process.rs`
 - `tests/mcp.rs`
-- `docs/specs/change-events.md`
-- `docs/specs/vault-management.md`
-- `docs/reference/cli.md`
+- `engineering/specs/change-events.md`
+- `engineering/specs/vault-management.md`
+- `engineering/reference/cli.md`
 
 **Tests**:
 
@@ -411,12 +411,12 @@ Tests:
 
 Docs:
 
-- `docs/specs/change-events.md`
-- `docs/specs/vault-management.md`
-- `docs/architecture/overview.md`
-- `docs/reference/configuration.md`
-- `docs/reference/cli.md`
-- `docs/decisions/0006-outbox-outside-watched-directory.md`
+- `engineering/specs/change-events.md`
+- `engineering/specs/vault-management.md`
+- `engineering/architecture/overview.md`
+- `engineering/reference/configuration.md`
+- `engineering/reference/cli.md`
+- `engineering/decisions/0006-outbox-outside-watched-directory.md`
 
 ## Test Strategy
 

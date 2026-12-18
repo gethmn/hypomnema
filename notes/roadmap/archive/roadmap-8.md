@@ -44,10 +44,10 @@ One step:
 - [x] Invalid `include_text` values return 400 `invalid_request`: `include_text must be one of preview, full, none`.
 - [x] HTTP and MCP schemas agree on new request/response fields and defaults.
 - [x] `content_hash` is included in semantic search results.
-- [x] Negative fingerprint clean: `rg 'Defaults to 100|DEFAULT_LIMIT == 100' src/api tests docs/specs` returns no semantic-search survivors.
+- [x] Negative fingerprint clean: `rg 'Defaults to 100|DEFAULT_LIMIT == 100' src/api tests engineering/specs` returns no semantic-search survivors.
 - [x] All six intake stories pass acceptance criteria.
 - [x] Manual testing covers default (10-result, 600-byte preview), explicit large `limit`, and `include_text: "none"` modes.
-- [x] `docs/specs/semantic-search.md` canonically specifies the text-budget contract and wire shape.
+- [x] `engineering/specs/semantic-search.md` canonically specifies the text-budget contract and wire shape.
 - [x] `cargo test` and `cargo clippy -- -D warnings` pass.
 
 **Deferred decisions to resolve at workplan-time**:

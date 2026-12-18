@@ -50,7 +50,7 @@ const NAME_HINT_MAX_DISTANCE: usize = 3;
 const VAULT_NAME_PATTERN: &str = "^[A-Za-z0-9_-]+$";
 
 /// Control-plane errors. Each variant maps 1:1 to the HTTP error-code table
-/// in `docs/specs/vault-management.md` § Error Handling (workplan § D).
+/// in `engineering/specs/vault-management.md` § Error Handling (workplan § D).
 #[derive(Debug)]
 pub enum ControlPlaneError {
     VaultNotFound {

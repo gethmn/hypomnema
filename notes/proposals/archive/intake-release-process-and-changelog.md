@@ -73,9 +73,9 @@ The proposal supports **two distinct workstreams** at very different readiness l
 - [ ] Coordinator/orchestrator/researcher playbooks (`notes/playbook/*.md`) checked for any residual changelog instructions; removed or amended.
 - [ ] `notes/project-planning-workflow-notes.md` § shipping-gate checklist (round-boundary ritual) verified to omit changelog steps. The note at line 118 already references the proposal — confirm consistency across the document.
 - [ ] Any CI workflow steps or pre-commit hooks that touch the changelog are removed or made no-ops with a comment pointing at the proposal.
-- [ ] Gating criteria from § Gating Criteria promoted to a stable location (e.g. a section in `docs/specs/ci-pipeline.md`, or a new short `docs/decisions/00NN-no-changelog-until-release.md` ADR — researcher's call) so the next proposal in this lineage has a single referent.
+- [ ] Gating criteria from § Gating Criteria promoted to a stable location (e.g. a section in `engineering/specs/ci-pipeline.md`, or a new short `engineering/decisions/00NN-no-changelog-until-release.md` ADR — researcher's call) so the next proposal in this lineage has a single referent.
 - [ ] Backlog hygiene: confirm strikethrough on "CHANGELOG.md adoption" is still accurate; ensure live "Release automation" entry references this intake/proposal.
-- [ ] Negative fingerprint: `rg -i "update CHANGELOG|update the changelog|changelog entry" notes/playbook docs/specs .github` returns zero matches in active canon.
+- [ ] Negative fingerprint: `rg -i "update CHANGELOG|update the changelog|changelog entry" notes/playbook engineering/specs .github` returns zero matches in active canon.
 - [ ] `cargo test` green; `cargo clippy -- -D warnings` clean (no code path changes expected, but verify if any contributor doc generation is affected).
 
 **Deferred decisions resolved in this step**:
@@ -112,7 +112,7 @@ The proposal supports **two distinct workstreams** at very different readiness l
 - `contrib/release` script (or `just release-*` recipe) — bumps version, regenerates changelog, commits, tags
 - GitHub Release workflow — triggered by tag push or manual dispatch
 - Binary artifact decisions (cargo-dist, prebuilt binaries, checksums, `gethmn.io` install scripts) — these are listed in `notes/backlog.md` § Round-6 carry-over under "Release automation" and may or may not ship in the same round
-- `docs/specs/release-process.md` (or similar) canonically describing the release contract
+- `engineering/specs/release-process.md` (or similar) canonically describing the release contract
 
 **Why deferred**: Every gating criterion is currently unresolved (see § Open Questions). Workplan-write would be guesswork.
 
@@ -179,7 +179,7 @@ These are the proposal's own § Open Questions, all blocking confident planning 
   - Blocks roadmap? no — blocks Step N workplan.
   - Suggested owner: Researcher at Step N workplan-write; recommend Path A (remove) unless preserving the artifacts has demonstrable value.
 - Question (raised by intake): Where do the gating criteria live durably?
-  - Why it matters: Step M's eventual proposal needs a stable referent. Options: new ADR, section in `docs/specs/ci-pipeline.md`, dedicated `docs/release-policy.md`, or in-place in this proposal moved to `docs/`.
+  - Why it matters: Step M's eventual proposal needs a stable referent. Options: new ADR, section in `engineering/specs/ci-pipeline.md`, dedicated `docs/release-policy.md`, or in-place in this proposal moved to `docs/`.
   - Blocks roadmap? no — blocks Step N workplan.
   - Suggested owner: Researcher at Step N workplan-write.
 

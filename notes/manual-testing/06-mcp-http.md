@@ -9,7 +9,7 @@ This doc verifies the round-4 HTTP-MCP transport — the same 12-tool
 surface as [`04-mcp.md`](./04-mcp.md), served over
 `http://127.0.0.1:7777/mcp` on the daemon's existing Axum listener.
 Round 4 ships the rmcp Streamable HTTP transport ([ADR-0013],
-[spec](../../docs/specs/mcp-streamable-http.md)) as a peer to the
+[spec](../../engineering/specs/mcp-streamable-http.md)) as a peer to the
 round-1 stdio transport; both sit on top of the same
 `HypomnemaMcpServer` handler and the same `HypomnemaBackend` trait,
 so the wire shapes are byte-equivalent across transports.
@@ -20,7 +20,7 @@ posture (no auth, no TLS), and the only HTTP-MCP-specific guard is
 an Origin-header allow-list for browser DNS-rebinding mitigation
 (see §6 below).
 
-[ADR-0013]: ../../docs/decisions/0013-mcp-transport-streamable-http.md
+[ADR-0013]: ../../engineering/decisions/0013-mcp-transport-streamable-http.md
 
 ## 1. Confirm HTTP-MCP is mounted
 
@@ -84,7 +84,7 @@ HTTP transport advertises the same identity as stdio. `serverInfo.version`
 is the crate version (`0.3.0` post-round-4-bump; `0.2.0` on a
 development build of this commit).
 
-[ADR-0012]: ../../docs/decisions/0012-mcp-transport-stdio-v0.md
+[ADR-0012]: ../../engineering/decisions/0012-mcp-transport-stdio-v0.md
 
 > Per the Streamable HTTP transport's lifecycle, a real client follows
 > `initialize` with a `notifications/initialized` POST before issuing
@@ -304,7 +304,7 @@ curl -s -X POST http://127.0.0.1:7777/mcp \
 The other write tools (`vault_create`, `vault_reset`, `vault_rename`,
 `vault_rescan`, `vault_terminate`) work the same way — body shape
 matches the HTTP control-plane request types in
-[`docs/specs/vault-management.md` § Control-Plane HTTP Wire Shapes](../../docs/specs/vault-management.md#control-plane-http-wire-shapes).
+[`engineering/specs/vault-management.md` § Control-Plane HTTP Wire Shapes](../../engineering/specs/vault-management.md#control-plane-http-wire-shapes).
 The `enable_write_tools = false` gate (see
 [`04-mcp.md`](./04-mcp.md) §3.B) applies identically over HTTP-MCP.
 
@@ -477,7 +477,7 @@ Steps (Iris-flavored — adapt to whatever client you have):
 If the client errors on `Mcp-Session-Id` handling, on Origin-header
 restrictions, or on body-format validation — that's a real
 integration surface for the round-4 retro and a candidate for an
-addendum to [`docs/specs/mcp-streamable-http.md`](../../docs/specs/mcp-streamable-http.md).
+addendum to [`engineering/specs/mcp-streamable-http.md`](../../engineering/specs/mcp-streamable-http.md).
 The runbook's curl-driven path is the load-bearing wire-shape check;
 a real MCP host adds host-rendering coverage on top.
 

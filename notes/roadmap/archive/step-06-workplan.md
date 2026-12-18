@@ -42,7 +42,7 @@ The five TBDs from [`roadmap-2.md`](./roadmap-2.md) § Step 6 are resolved below
 
 **How to apply**: the embedding client returns a typed error on failure. The indexer's per-file pipeline catches that error class specifically (HTTP / transport), logs it, leaves the `files` row untouched (no `content_hash` advance), and returns. Other error classes (chunking panic, SQL error) propagate normally as they would in step 2's scanner.
 
-**References**: [`docs/specs/semantic-search.md`](../../../docs/specs/semantic-search.md) § Edge Cases — Embedding service unavailable (line 92–94) describes the *query-time* response (HTTP 503; that's step 7's concern). This step's resolution covers the *index-time* response.
+**References**: [`engineering/specs/semantic-search.md`](../../../engineering/specs/semantic-search.md) § Edge Cases — Embedding service unavailable (line 92–94) describes the *query-time* response (HTTP 503; that's step 7's concern). This step's resolution covers the *index-time* response.
 
 ### 2. Chunk size cap and overflow rule
 
@@ -87,7 +87,7 @@ The probe lives in `src/store/mod.rs::Store::open()` after `apply_migrations()` 
 
 **How to apply**: implement `Store::validate_dimension(expected: u32) -> Result<()>`. Called once during `Store::open()`. Never re-checked after startup — the schema is immutable per ADR-0007.
 
-**References**: [`docs/decisions/0007-sqlite-vec-over-alternatives.md`](../../../docs/decisions/0007-sqlite-vec-over-alternatives.md) lines 27–28 (dimension is schema-level commitment); [`docs/specs/semantic-search.md`](../../../docs/specs/semantic-search.md) § Model dimension mismatch (line 96–98) (fail loudly at startup); [`sqlite-vec-extension`](../../../.claude/skills/sqlite-vec-extension/SKILL.md) § Smells last bullet ("Mismatched embedding dimensions between config and schema — fail loudly at startup if these disagree").
+**References**: [`engineering/decisions/0007-sqlite-vec-over-alternatives.md`](../../../engineering/decisions/0007-sqlite-vec-over-alternatives.md) lines 27–28 (dimension is schema-level commitment); [`engineering/specs/semantic-search.md`](../../../engineering/specs/semantic-search.md) § Model dimension mismatch (line 96–98) (fail loudly at startup); [`sqlite-vec-extension`](../../../.claude/skills/sqlite-vec-extension/SKILL.md) § Smells last bullet ("Mismatched embedding dimensions between config and schema — fail loudly at startup if these disagree").
 
 ### 5. sqlite-vec extension binary location
 
@@ -105,7 +105,7 @@ The probe lives in `src/store/mod.rs::Store::open()` after `apply_migrations()` 
 
 **Resolution**: the vec0 virtual table is named `chunks_vec` everywhere in code and SQL. The metadata table is `chunks`.
 
-**Why**: roadmap-2 line 22 and [`docs/specs/semantic-search.md`](../../../docs/specs/semantic-search.md) line 28 both use `chunks_vec`. The [`sqlite-vec-extension`](../../../.claude/skills/sqlite-vec-extension/SKILL.md) skill currently uses `chunk_vectors` (line 49) — this is the outlier. Per the LDS authority order (spec > skill), the spec wins and the skill is the one that should be re-aligned later (a small skill-author edit, not blocking step 6). The workplan body uses `chunks_vec` consistently throughout.
+**Why**: roadmap-2 line 22 and [`engineering/specs/semantic-search.md`](../../../engineering/specs/semantic-search.md) line 28 both use `chunks_vec`. The [`sqlite-vec-extension`](../../../.claude/skills/sqlite-vec-extension/SKILL.md) skill currently uses `chunk_vectors` (line 49) — this is the outlier. Per the LDS authority order (spec > skill), the spec wins and the skill is the one that should be re-aligned later (a small skill-author edit, not blocking step 6). The workplan body uses `chunks_vec` consistently throughout.
 
 **How to apply**: migration 0003 creates `chunks_vec`. Insert/delete patterns in `src/indexer/mod.rs` reference `chunks_vec`. The semantic search query in step 7 (`SELECT ... FROM chunks_vec v JOIN chunks c ...`) inherits this name.
 
@@ -113,7 +113,7 @@ The probe lives in `src/store/mod.rs::Store::open()` after `apply_migrations()` 
 
 **Resolution**: the `chunks` table includes a column `chunk_index INTEGER NOT NULL` — the 0-based ordinal of the chunk within its file (i.e. the first chunk emitted by the chunker is `chunk_index = 0`, the second is `1`, etc.). The chunker assigns this during emission; the indexer writes it into the row. There is a `UNIQUE (file_path, chunk_index)` constraint so the (file, ordinal) tuple is the natural deduplication key.
 
-**Why**: [`docs/specs/semantic-search.md`](../../../docs/specs/semantic-search.md) lines 39 and 77 expose `chunk_index` as a public response field. Computing it at query time (`ROW_NUMBER() OVER (PARTITION BY file_path ORDER BY start_byte)`) is brittle (relies on `start_byte` ordering for ties; expensive on large vaults). Storing it as a column is `O(N)` extra space per chunk for `O(1)` query-time projection — clearly the right side of the trade-off.
+**Why**: [`engineering/specs/semantic-search.md`](../../../engineering/specs/semantic-search.md) lines 39 and 77 expose `chunk_index` as a public response field. Computing it at query time (`ROW_NUMBER() OVER (PARTITION BY file_path ORDER BY start_byte)`) is brittle (relies on `start_byte` ordering for ties; expensive on large vaults). Storing it as a column is `O(N)` extra space per chunk for `O(1)` query-time projection — clearly the right side of the trade-off.
 
 **How to apply**: chunker emits `Vec<Chunk>` where each `Chunk` has `chunk_index: u32` set as it iterates. Indexer transaction inserts the column directly. Step 7's `/search/semantic` handler projects this column straight to the response.
 
@@ -326,10 +326,10 @@ Seven tasks. Each landing as its own commit per the round-1 convention (one task
 ### Task 6.7 — Reference docs reflect step-6 resolutions
 
 **Files**:
-- `docs/reference/configuration.md` (extend) — add `embedding.extension_path`, `embedding.timeout_ms`, `embedding.max_retries`, `embedding.batch_size`. Document the env-var override `HYPOMNEMA_VEC_EXT_PATH`. Update the embedding section example TOML.
-- `docs/reference/cli.md` (touch, if any) — no changes expected; `hmnd` flags don't change in step 6.
-- `docs/architecture/overview.md` (touch) — extend the indexing flow diagram or prose to include the chunk → embed → store path. Cross-reference the [`markdown-chunking`](../../../.claude/skills/markdown-chunking/SKILL.md) and [`sqlite-vec-extension`](../../../.claude/skills/sqlite-vec-extension/SKILL.md) skills.
-- `docs/specs/semantic-search.md` (touch) — flip the `chunk_id` line (line 37) from "(primary key)" to specifically reference the `chunks.id` column; add a one-line note that semantic search proper ships in step 7 but the data substrate it reads from ships in step 6.
+- `engineering/reference/configuration.md` (extend) — add `embedding.extension_path`, `embedding.timeout_ms`, `embedding.max_retries`, `embedding.batch_size`. Document the env-var override `HYPOMNEMA_VEC_EXT_PATH`. Update the embedding section example TOML.
+- `engineering/reference/cli.md` (touch, if any) — no changes expected; `hmnd` flags don't change in step 6.
+- `engineering/architecture/overview.md` (touch) — extend the indexing flow diagram or prose to include the chunk → embed → store path. Cross-reference the [`markdown-chunking`](../../../.claude/skills/markdown-chunking/SKILL.md) and [`sqlite-vec-extension`](../../../.claude/skills/sqlite-vec-extension/SKILL.md) skills.
+- `engineering/specs/semantic-search.md` (touch) — flip the `chunk_id` line (line 37) from "(primary key)" to specifically reference the `chunks.id` column; add a one-line note that semantic search proper ships in step 7 but the data substrate it reads from ships in step 6.
 
 **What lands**:
 - Documentation is consistent with what step 6 actually built. The configuration reference enumerates every new knob with its default and a brief description.
@@ -374,7 +374,7 @@ Seven tasks. Each landing as its own commit per the round-1 convention (one task
 - [ ] All step-5 tests still pass (no regression on filesystem/content search or HTTP plumbing).
 - [ ] All new unit and integration tests pass; `cargo clippy --all-targets -- -D warnings` clean; `cargo fmt --check` clean.
 - [ ] Manual smoke verification per Task 6.5 documented in the task's results comment.
-- [ ] `docs/reference/configuration.md` documents every new `embedding.*` knob with default and brief description, plus the `HYPOMNEMA_VEC_EXT_PATH` env-var override.
+- [ ] `engineering/reference/configuration.md` documents every new `embedding.*` knob with default and brief description, plus the `HYPOMNEMA_VEC_EXT_PATH` env-var override.
 - [ ] Step 6 retrospective appended to [`notes/project-planning-workflow-notes.md`](../../project-planning-workflow-notes.md) following the retro template.
 - [ ] `notes/roadmap/archive/roadmap-2.md` § Step 6 marked `**Status**: shipped <date>`.
 - [ ] No fall-out resolutions or in-build TBDs left undocumented (workplan and code agree at the end; soft flags routed to coordinator at boundary).
@@ -389,12 +389,12 @@ Seven tasks. Each landing as its own commit per the round-1 convention (one task
 - [`.claude/skills/rusqlite-in-async/`](../../../.claude/skills/rusqlite-in-async/SKILL.md) — Task 6.4's load-bearing contract for the async/blocking boundary; cited at every `spawn_blocking` call site and at the embedding-call site (which deliberately stays on the async runtime).
 
 **ADRs**:
-- [`docs/decisions/0003-indexing-in-the-daemon.md`](../../../docs/decisions/0003-indexing-in-the-daemon.md) — chunking and embedding live in the daemon, not delegated.
-- [`docs/decisions/0005-local-everything.md`](../../../docs/decisions/0005-local-everything.md) — embedding service is local (TEI / Ollama / vLLM); no cloud calls.
-- [`docs/decisions/0007-sqlite-vec-over-alternatives.md`](../../../docs/decisions/0007-sqlite-vec-over-alternatives.md) — sqlite-vec is the vector store; dimension is schema-level; delete-and-reinsert on change.
+- [`engineering/decisions/0003-indexing-in-the-daemon.md`](../../../engineering/decisions/0003-indexing-in-the-daemon.md) — chunking and embedding live in the daemon, not delegated.
+- [`engineering/decisions/0005-local-everything.md`](../../../engineering/decisions/0005-local-everything.md) — embedding service is local (TEI / Ollama / vLLM); no cloud calls.
+- [`engineering/decisions/0007-sqlite-vec-over-alternatives.md`](../../../engineering/decisions/0007-sqlite-vec-over-alternatives.md) — sqlite-vec is the vector store; dimension is schema-level; delete-and-reinsert on change.
 
 **Specs**:
-- [`docs/specs/semantic-search.md`](../../../docs/specs/semantic-search.md) — pinned the public chunk shape (`chunk_index`, `heading_path`, `text`, `score`, `file_path`, plus the v0-omitted `vault` forward-compat field). Step 6 produces the data shape this spec will consume in step 7. Edge-case § Embedding service unavailable describes the *query-time* behavior (not built here).
+- [`engineering/specs/semantic-search.md`](../../../engineering/specs/semantic-search.md) — pinned the public chunk shape (`chunk_index`, `heading_path`, `text`, `score`, `file_path`, plus the v0-omitted `vault` forward-compat field). Step 6 produces the data shape this spec will consume in step 7. Edge-case § Embedding service unavailable describes the *query-time* behavior (not built here).
 
 **Prior workplans / retros**:
 - [`notes/roadmap/archive/step-05-workplan.md`](./step-05-workplan.md) — closest-shape precedent (1685 lines, five deferred decisions, first-external-surface step). This workplan mirrors its section structure verbatim.
@@ -402,7 +402,7 @@ Seven tasks. Each landing as its own commit per the round-1 convention (one task
 
 **Roadmap and tech-stack**:
 - [`notes/roadmap/archive/roadmap-2.md`](./roadmap-2.md) § Step 6 — the contract this workplan resolves.
-- [`docs/implementation/tech-stack.md`](../../../docs/implementation/tech-stack.md) — naming the chunk + embed step as "the step most likely to surprise you" (round-2 framing); risk grade in this workplan is honest about that.
+- [`engineering/implementation/tech-stack.md`](../../../engineering/implementation/tech-stack.md) — naming the chunk + embed step as "the step most likely to surprise you" (round-2 framing); risk grade in this workplan is honest about that.
 
 ---
 
@@ -482,4 +482,4 @@ The following items came up during the build (2026-04-26) and are recorded here 
 
 6. **Task 6.6 added a 7th integration case** — `embedding_service_returns_wrong_dimension_skips_file_and_keeps_daemon_responsive` complements the 6 prescribed cases, covering the runtime DimensionMismatch path that Task 6.4r1 reclassified.
 
-7. **Cross-platform extension binary (boundary-ritual flag from Task 6.1, surfaced again by Task 6.5 smoke)** — the dev shell (`flake.nix`) does not currently provision the sqlite-vec dylib; operator (or task agent) must download from the upstream `https://github.com/asg017/sqlite-vec` releases and place at `embedding.extension_path`. Task 6.7 documented the operator prereq in `docs/reference/configuration.md`. The "should `flake.nix` fetch the dylib?" question is a separate dev-environment concern, deferred to a follow-up after step 6 (not an ADR; see retro for disposition).
+7. **Cross-platform extension binary (boundary-ritual flag from Task 6.1, surfaced again by Task 6.5 smoke)** — the dev shell (`flake.nix`) does not currently provision the sqlite-vec dylib; operator (or task agent) must download from the upstream `https://github.com/asg017/sqlite-vec` releases and place at `embedding.extension_path`. Task 6.7 documented the operator prereq in `engineering/reference/configuration.md`. The "should `flake.nix` fetch the dylib?" question is a separate dev-environment concern, deferred to a follow-up after step 6 (not an ADR; see retro for disposition).

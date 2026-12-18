@@ -18,9 +18,9 @@ The exact replacement shape for any consumer-visible event delivery is intention
 
 **Specs likely to be amended or retired this round**:
 
-- **`docs/specs/change-events.md`** -- likely the main spec touchpoint if the durable outbox path is removed or narrowed.
-- **`docs/architecture/overview.md`** -- update the high-level dataflow if outbox persistence disappears or changes shape.
-- **`docs/reference/configuration.md`** -- only if a setting related to outbox behavior or event delivery changes.
+- **`engineering/specs/change-events.md`** -- likely the main spec touchpoint if the durable outbox path is removed or narrowed.
+- **`engineering/architecture/overview.md`** -- update the high-level dataflow if outbox persistence disappears or changes shape.
+- **`engineering/reference/configuration.md`** -- only if a setting related to outbox behavior or event delivery changes.
 - **`notes/project-planning-workflow-notes.md`** -- append the round-6 retrospective when the round ships.
 - **No new spec is anticipated**. This looks like a deletion/simplification round, not a feature-addition round.
 

@@ -45,7 +45,7 @@ All items below must be complete and passing before the step is marked shipped:
 - [ ] Cross-vault merge remains deterministic and includes `vault` / `vault_name` on results
 - [ ] Partial-results and hint behavior remain compatible with the current semantic-search contract
 - [ ] CLI help/output and MCP tool schema/descriptions explain document intent vs passage intent
-- [ ] `docs/specs/semantic-search.md`, `docs/reference/configuration.md`, and `docs/reference/cli.md` reflect granularity-dependent limit and response semantics
+- [ ] `engineering/specs/semantic-search.md`, `engineering/reference/configuration.md`, and `engineering/reference/cli.md` reflect granularity-dependent limit and response semantics
 - [ ] Tests cover dominance regression, scoring, evidence ordering/caps, text payload modes, config/request precedence, invalid request/config cases, multi-vault fields, and partial results
 - [ ] `cargo test` and `cargo clippy -- -D warnings` clean
 
@@ -81,10 +81,10 @@ These are resolved in `notes/roadmap/step-25-workplan.md` before build starts:
 
 - **Proposal**: `notes/proposals/semantic-search-document-results.md`
 - **Intake**: `notes/proposals/semantic-search-document-results-intake.md`
-- **Current semantic spec**: `docs/specs/semantic-search.md`
-- **Config reference**: `docs/reference/configuration.md`
-- **CLI reference**: `docs/reference/cli.md`
-- **Content retrieval boundary**: `docs/specs/content-retrieval.md`
+- **Current semantic spec**: `engineering/specs/semantic-search.md`
+- **Config reference**: `engineering/reference/configuration.md`
+- **CLI reference**: `engineering/reference/cli.md`
+- **Content retrieval boundary**: `engineering/specs/content-retrieval.md`
 - **Chunk semantic core**: `src/search/semantic.rs`
 - **HTTP aggregation and payload shaping**: `src/api/search.rs`
 - **HTTP/MCP schemas**: `src/api/types.rs`

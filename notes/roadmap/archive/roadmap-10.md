@@ -52,7 +52,7 @@ One step containing two tasks. Tasks are independent and can build in either ord
 - No new background tasks introduced by the health probe; uptime is computed from a daemon-start instant captured at boot.
 - Read-only; not gated by `[mcp] enable_write_tools`. No MCP tool surface (HTTP only — health probes are an HTTP idiom).
 - Negative fingerprint: handler does not block the runtime — any DB touch is wrapped in `spawn_blocking`.
-- Spec: a short `docs/specs/health-endpoint.md` (or section in an existing operational spec, researcher's call) canonically describes the wire shape and status mapping.
+- Spec: a short `engineering/specs/health-endpoint.md` (or section in an existing operational spec, researcher's call) canonically describes the wire shape and status mapping.
 - `cargo test` green; `cargo clippy -- -D warnings` clean.
 - Manual-testing fixture exercises healthy and degraded paths.
 
@@ -60,7 +60,7 @@ One step containing two tasks. Tasks are independent and can build in either ord
 
 1. **Per-vault snapshot inclusion**: Whether the response body carries a per-vault array (`vaults: [{ name, status, last_indexed_at? }]`) or stays summary-only. Default to summary-only unless the researcher finds a clear use case.
 2. **Embedding-service health policy**: When embeddings are configured for any vault, an unreachable embedding service should map to `degraded` (not `unhealthy`) — daemon still serves search and retrieval. Confirm semantics in spec.
-3. **Spec home**: New `docs/specs/health-endpoint.md` vs. section in an existing spec. Default to a small dedicated spec; the surface is small but distinctly operational.
+3. **Spec home**: New `engineering/specs/health-endpoint.md` vs. section in an existing spec. Default to a small dedicated spec; the surface is small but distinctly operational.
 
 ### Task 21.2 — VCS-Aware Ignores
 
@@ -74,7 +74,7 @@ One step containing two tasks. Tasks are independent and can build in either ord
 - Default behavior: VCS-aware ignores are **on by default** for any vault that has a `.gitignore` at the root; opt-out via a new config knob if the researcher's analysis warrants one. Default-on is the higher-value choice; opt-out is a workplan-time deferred decision.
 - Watcher event-filter and initial-scan code paths share the ignore-evaluation logic — no duplicated rule application.
 - Negative fingerprint: a vault containing a representative `.gitignore` (with `node_modules/`, `target/`, `*.log`, and a negation `!important.log`) reindexes correctly and event filtering matches.
-- Spec: `docs/specs/vault-ignores.md` (or amendment to existing vault-management or watcher spec — researcher's call) canonically describes the precedence chain and override semantics.
+- Spec: `engineering/specs/vault-ignores.md` (or amendment to existing vault-management or watcher spec — researcher's call) canonically describes the precedence chain and override semantics.
 - `cargo test` green; `cargo clippy -- -D warnings` clean.
 - Manual-testing fixture covers a vault with a non-trivial `.gitignore`, including a negation rule.
 
@@ -84,7 +84,7 @@ One step containing two tasks. Tasks are independent and can build in either ord
 2. **Opt-out config knob**: Whether to introduce a new boolean (`respect_gitignore: bool`, default `true`) or treat VCS-awareness as unconditional. Default to introducing the knob — operators may want to disable it for vaults where `.gitignore` is not aligned with desired index scope.
 3. **Conflict-resolution semantics**: Exact rules when a `.gitignore` exclusion and a daemon `ignore_patterns` intersect — daemon config wins, but the *shape* of "wins" (re-include via negation, allowlist append, etc.) is a workplan-time call.
 4. **Nested-`.gitignore` re-evaluation on edit**: If a `.gitignore` itself is edited at runtime, does the watcher re-evaluate the affected subtree or require a daemon restart? Default to "documented as restart-required for v0"; researcher can recommend otherwise if cheap.
-5. **Spec home**: New `docs/specs/vault-ignores.md` vs. amendment. Default to new dedicated spec given the precedence chain is non-trivial.
+5. **Spec home**: New `engineering/specs/vault-ignores.md` vs. amendment. Default to new dedicated spec given the precedence chain is non-trivial.
 
 ### Cross-task shipping criteria
 

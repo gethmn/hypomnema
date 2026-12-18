@@ -31,7 +31,7 @@ This story set accompanies [static-sqlite-vec-bundling.md](./static-sqlite-vec-b
 - [ ] `HYPOMNEMA_VEC_EXT_PATH` is no longer required for tests, manual smoke, or daemon startup.
 - [ ] If a deprecation window is chosen, a config containing `embedding.extension_path` starts successfully and logs a warning that the key is ignored because sqlite-vec is bundled.
 - [ ] If immediate removal is chosen, a config containing `embedding.extension_path` fails with an actionable unknown-field message that says sqlite-vec is bundled.
-- [ ] Negative fingerprint: `rg "extension_path|HYPOMNEMA_VEC_EXT_PATH|VEC_EXT_PATH_ENV" src docs/reference docs/specs .github` returns zero matches, except for intentional deprecation-handling code if the deprecation window is selected.
+- [ ] Negative fingerprint: `rg "extension_path|HYPOMNEMA_VEC_EXT_PATH|VEC_EXT_PATH_ENV" src engineering/reference engineering/specs .github` returns zero matches, except for intentional deprecation-handling code if the deprecation window is selected.
 
 ## Story 4: CI Validates Bundled sqlite-vec Without Downloading Artifacts
 
@@ -41,7 +41,7 @@ This story set accompanies [static-sqlite-vec-bundling.md](./static-sqlite-vec-b
 - [ ] The CI workflow no longer downloads sqlite-vec release tarballs or creates `~/.local/share/hypomnema/sqlite-vec.{so,dylib}`.
 - [ ] Linux and macOS test jobs pass with no sqlite-vec dynamic library present in the configured default location.
 - [ ] The CI spec is amended to describe static sqlite-vec validation instead of the `Install sqlite-vec extension` step.
-- [ ] Negative fingerprint: `rg "Install sqlite-vec extension|sqlite-vec-.*loadable|vec0\\.(so|dylib|dll)" .github docs/specs/ci-pipeline.md` returns zero matches.
+- [ ] Negative fingerprint: `rg "Install sqlite-vec extension|sqlite-vec-.*loadable|vec0\\.(so|dylib|dll)" .github engineering/specs/ci-pipeline.md` returns zero matches.
 
 ## Story 5: LDS Canon Matches the New Packaging Contract
 
@@ -49,7 +49,7 @@ This story set accompanies [static-sqlite-vec-bundling.md](./static-sqlite-vec-b
 
 **Acceptance Criteria:**
 - [ ] ADR-0007 has an amendment clarifying that sqlite-vec remains the vector store but is now statically linked instead of operator-provisioned as a loadable extension.
-- [ ] `docs/reference/configuration.md` removes the sqlite-vec extension prerequisite and the `embedding.extension_path` environment override mapping.
-- [ ] `docs/architecture/overview.md` updates the component/deployability descriptions from "dynamic library loaded in-process" and "two binaries plus one extension file" to the static-bundling contract.
-- [ ] `docs/implementation/tech-stack.md` lists `sqlite-vec` as a pinned crate/static extension build, not as a runtime extension outside Cargo.
+- [ ] `engineering/reference/configuration.md` removes the sqlite-vec extension prerequisite and the `embedding.extension_path` environment override mapping.
+- [ ] `engineering/architecture/overview.md` updates the component/deployability descriptions from "dynamic library loaded in-process" and "two binaries plus one extension file" to the static-bundling contract.
+- [ ] `engineering/implementation/tech-stack.md` lists `sqlite-vec` as a pinned crate/static extension build, not as a runtime extension outside Cargo.
 - [ ] Archived notes may retain historical references, but active LDS canon must not tell operators to manually download sqlite-vec.

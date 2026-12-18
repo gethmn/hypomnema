@@ -1,6 +1,6 @@
 # Hypomnema Roadmap — Round 2: Semantic + MCP
 
-**Scope**: Steps 6–8 of the eight enumerated in [`docs/implementation/tech-stack.md`](../../../docs/implementation/tech-stack.md). Step 8 (the MCP wrapper) is the natural shipping gate for this round — it puts the daemon's full search surface in front of the agent host (Claude Code, Iris) it was built for.
+**Scope**: Steps 6–8 of the eight enumerated in [`engineering/implementation/tech-stack.md`](../../../engineering/implementation/tech-stack.md). Step 8 (the MCP wrapper) is the natural shipping gate for this round — it puts the daemon's full search surface in front of the agent host (Claude Code, Iris) it was built for.
 
 **Status**: Shipped 2026-04-27.
 
@@ -44,7 +44,7 @@
 
 **Status**: shipped 2026-04-26. See [`step-07-workplan.md`](./step-07-workplan.md) for the workplan and [`notes/project-planning-workflow-notes.md`](../../project-planning-workflow-notes.md) § Step 7 for the retrospective.
 
-**Goal**: Axum exposes `/search/semantic` with the response shape from [`docs/specs/semantic-search.md`](../../../docs/specs/semantic-search.md). The handler embeds the query via the same embedding service, runs a `chunks_vec` nearest-neighbor query (cosine similarity), joins back to `chunks` for path / heading / text metadata, and returns the top-N results. `hmn search semantic <query>` lights up.
+**Goal**: Axum exposes `/search/semantic` with the response shape from [`engineering/specs/semantic-search.md`](../../../engineering/specs/semantic-search.md). The handler embeds the query via the same embedding service, runs a `chunks_vec` nearest-neighbor query (cosine similarity), joins back to `chunks` for path / heading / text metadata, and returns the top-N results. `hmn search semantic <query>` lights up.
 
 **Shipping criteria**:
 - `hmn search semantic 'how do we prevent spurious reindexes'` against an indexed vault returns sensibly-ranked chunks with similarity scores.
@@ -104,16 +104,16 @@ When step 8 ships:
 
 ## Round 3 — Multi-vault (post-v0)
 
-**Scope**: Implement the multi-vault adoption settled in [ADR-0009](../../../docs/decisions/0009-multi-vault-per-daemon.md), [ADR-0010](../../../docs/decisions/0010-vault-definitions-as-runtime-state.md), and [ADR-0011](../../../docs/decisions/0011-vault-management-on-hmn.md). The canon was amended on 2026-04-26 (immediately after round 1 shipped), pre-staging this round so its scope is settled before round 2 (steps 6–8) lands.
+**Scope**: Implement the multi-vault adoption settled in [ADR-0009](../../../engineering/decisions/0009-multi-vault-per-daemon.md), [ADR-0010](../../../engineering/decisions/0010-vault-definitions-as-runtime-state.md), and [ADR-0011](../../../engineering/decisions/0011-vault-management-on-hmn.md). The canon was amended on 2026-04-26 (immediately after round 1 shipped), pre-staging this round so its scope is settled before round 2 (steps 6–8) lands.
 
 **Status**: Not started. Round 2 (steps 6–8) has not yet begun; this round queues behind it. Workplan(s) created just before implementation per the round-1/2 cadence.
 
 **Specs to amend / create**:
-- `docs/specs/vault-management.md` (already drafted as an outline; `spec-generator` flesh-out at workplan time)
-- `docs/specs/filesystem-search.md` — add per-result `vault` (id) and `vault_name`; add request-side `vaults` filter; describe cross-vault behavior
-- `docs/specs/content-search.md` — same shape
-- `docs/specs/semantic-search.md` — same shape, plus cross-vault ranking semantics
-- `docs/specs/change-events.md` — add `vault` (id); **no** `vault_name` (durability)
+- `engineering/specs/vault-management.md` (already drafted as an outline; `spec-generator` flesh-out at workplan time)
+- `engineering/specs/filesystem-search.md` — add per-result `vault` (id) and `vault_name`; add request-side `vaults` filter; describe cross-vault behavior
+- `engineering/specs/content-search.md` — same shape
+- `engineering/specs/semantic-search.md` — same shape, plus cross-vault ranking semantics
+- `engineering/specs/change-events.md` — add `vault` (id); **no** `vault_name` (durability)
 
 **Implementation surface**:
 - New modules: `src/vault_registry/`, `src/control_plane/`
@@ -124,7 +124,7 @@ When step 8 ships:
 - Removal of top-level `vault` config key; addition of `default_vault_name`
 
 **Deferred decisions to resolve at the round-3 workplan**:
-- Cross-vault search semantics: result ordering, pagination/cursor, fan-out execution, `limit` semantics, partial-failure handling, paused/errored vault inclusion (see [`vault-management.md` § Open Questions](../../../docs/specs/vault-management.md#open-questions))
+- Cross-vault search semantics: result ordering, pagination/cursor, fan-out execution, `limit` semantics, partial-failure handling, paused/errored vault inclusion (see [`vault-management.md` § Open Questions](../../../engineering/specs/vault-management.md#open-questions))
 - Surrogate ID format (`vault_<base32>` vs. UUIDv7 vs. ULID)
 - Compose-style declarative provisioning: ship inline with this round, or queue as a follow-on workplan
 - Which subset of vault-management MCP tools ships in this round (read-only vs. full)
@@ -147,4 +147,4 @@ When step 8 ships:
 
 ## After round 3
 
-Decide whether v0 is *done done* (publish the binary; close the "open in scope" list) or whether a fourth round is justified for follow-on work (e.g., outbox rotation, regex-over-paths, Compose-style declarative provisioning if it didn't ship in round 3, MCP write-tool gating, push notifications, the agent-host integration / MCP-tool-discoverability work). [`notes/backlog.md`](../../backlog.md) is the round-agnostic queue to pull from; `docs/product/vision.md` § Non-Goals is the canonical "real, planned, but not v0" list backing it.
+Decide whether v0 is *done done* (publish the binary; close the "open in scope" list) or whether a fourth round is justified for follow-on work (e.g., outbox rotation, regex-over-paths, Compose-style declarative provisioning if it didn't ship in round 3, MCP write-tool gating, push notifications, the agent-host integration / MCP-tool-discoverability work). [`notes/backlog.md`](../../backlog.md) is the round-agnostic queue to pull from; `engineering/product/vision.md` § Non-Goals is the canonical "real, planned, but not v0" list backing it.

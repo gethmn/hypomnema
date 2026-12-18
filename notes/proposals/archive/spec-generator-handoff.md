@@ -1,6 +1,6 @@
 # spec-generator — Handoff
 
-> **Archived 2026-04-27 — outcome: SHIPPED.** The fork was approved; `.claude/skills/spec-generator/` is in tree and was used to draft `docs/specs/vault-management.md` (outline form). Pre-queued for the round-3 spec amendments via Solo todos 64 (four spec amendments) and 65 (full vault-management spec from outline). Frozen here for the original reasoning + open questions discussed at proposal time.
+> **Archived 2026-04-27 — outcome: SHIPPED.** The fork was approved; `.claude/skills/spec-generator/` is in tree and was used to draft `engineering/specs/vault-management.md` (outline form). Pre-queued for the round-3 spec amendments via Solo todos 64 (four spec amendments) and 65 (full vault-management spec from outline). Frozen here for the original reasoning + open questions discussed at proposal time.
 
 **Status**: Open for review
 **Created**: 2026-04-25
@@ -38,7 +38,7 @@ Build `spec-generator` from scratch, copying selectively from `prd-generator`. R
 
 ### Output shape: spec, not PRD
 
-Output matches [`docs/specs/_template.md`](../../docs/specs/_template.md) (Feature Spec template — Overview, Behavior, Data Schema, Edge Cases, Open Questions). User stories with acceptance criteria are produced as a peer artifact, not a section of the spec — they inform the workplan, they don't live in the canonical spec.
+Output matches [`engineering/specs/_template.md`](../../engineering/specs/_template.md) (Feature Spec template — Overview, Behavior, Data Schema, Edge Cases, Open Questions). User stories with acceptance criteria are produced as a peer artifact, not a section of the spec — they inform the workplan, they don't live in the canonical spec.
 
 ### Scope profiles seed defaults
 
@@ -86,11 +86,11 @@ The offer should be lightweight: "This sounds like it might warrant an Analytics
 
 Phase 1 (research) reads in priority order:
 
-1. `docs/product/vision.md` — establishes scope boundary (does this proposal stay inside vision, or amend it?)
-2. `docs/decisions/*.md` — load-bearing decisions that constrain the spec
-3. `docs/specs/*.md` — existing feature behavior the spec might touch or amend
-4. `docs/architecture/overview.md` — system shape constraints
-5. `docs/implementation/tech-stack.md` — what's available to build with
+1. `engineering/product/vision.md` — establishes scope boundary (does this proposal stay inside vision, or amend it?)
+2. `engineering/decisions/*.md` — load-bearing decisions that constrain the spec
+3. `engineering/specs/*.md` — existing feature behavior the spec might touch or amend
+4. `engineering/architecture/overview.md` — system shape constraints
+5. `engineering/implementation/tech-stack.md` — what's available to build with
 6. `.claude/skills/*/SKILL.md` — subsystem patterns that constrain implementation
 7. Codebase grep — only after the docs research is done
 
@@ -103,7 +103,7 @@ Even with output already shaped like a spec, the skill produces a short manifest
 - New ADRs to draft (one bullet per significant decision)
 - Vision amendments needed (if scope shifted)
 - Architecture diagram updates needed
-- New CLI / config to add to `docs/reference/`
+- New CLI / config to add to `engineering/reference/`
 - Open Questions routed to the spec they touch
 - Workplan-ready user stories (the peer artifact)
 
@@ -127,9 +127,9 @@ My starting set: `solo-local-cli`, `internal-tool`, `public-saas`, `library-or-s
 
 Three candidates:
 
-- **A.** Directly to `docs/specs/<feature>.md`. Matches the policy that PRDs become specs. But: a draft spec landing in the canonical layer before review is awkward.
-- **B.** To `notes/proposals/<slug>.md` first, then promoted to `docs/specs/` on approval. Matches the proposals workflow we just set up. But: two-step process, easier to forget the promotion.
-- **C.** Both: write to `notes/proposals/<slug>.md` as the working copy; on approval, promote to `docs/specs/<feature>.md` and *freeze* the proposals copy as the archive. Most honest about the lifecycle. But: most ceremony.
+- **A.** Directly to `engineering/specs/<feature>.md`. Matches the policy that PRDs become specs. But: a draft spec landing in the canonical layer before review is awkward.
+- **B.** To `notes/proposals/<slug>.md` first, then promoted to `engineering/specs/` on approval. Matches the proposals workflow we just set up. But: two-step process, easier to forget the promotion.
+- **C.** Both: write to `notes/proposals/<slug>.md` as the working copy; on approval, promote to `engineering/specs/<feature>.md` and *freeze* the proposals copy as the archive. Most honest about the lifecycle. But: most ceremony.
 
 My lean: **C** for non-trivial features, **A** for tiny ones the skill identifies as "this is a one-paragraph spec amendment, not worth the proposal cycle." The skill should be able to tell the difference.
 
@@ -147,7 +147,7 @@ My lean: amendment patch with the full spec re-printed for review context. After
 
 The spec-generator will surface load-bearing decisions during conversation. What does it do with them?
 
-- **A.** Draft ADRs as part of its output, save to `docs/decisions/NNNN-*.md`. Risk: ADRs are immutable; auto-generating them while the spec is still in draft is dangerous.
+- **A.** Draft ADRs as part of its output, save to `engineering/decisions/NNNN-*.md`. Risk: ADRs are immutable; auto-generating them while the spec is still in draft is dangerous.
 - **B.** Queue them as a list at the end of the spec ("ADRs to draft after approval"). Lower risk, requires human follow-through.
 - **C.** Just call them out in conversation and leave authoring to the human.
 
@@ -155,7 +155,7 @@ My lean: **B**. Let the human draft the ADR after the spec is approved — that'
 
 ### 5. User stories — separate file or section of the spec?
 
-The current LDS spec template (`docs/specs/_template.md`) doesn't have a user-stories section.
+The current LDS spec template (`engineering/specs/_template.md`) doesn't have a user-stories section.
 
 - Add a "User Stories" section to the template? (changes the canon for one consumer)
 - Keep stories as `notes/proposals/<slug>-stories.md`? (separate artifact, lifecycle has to be defined)

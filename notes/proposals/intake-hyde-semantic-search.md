@@ -18,7 +18,7 @@ HyDE (Hypothetical Document Embeddings) is a semantic-retrieval query-expansion 
 |---|---|---|
 | `notes/proposals/hyde-semantic-search.md` | proposal | primary — defines the technique, two design options (agent-side vs daemon-side), error shape if daemon-side, and five open questions |
 | (no stories file) | — | absent — proposal does not have a peer stories artifact; coverage map below derives acceptance signals from proposal sections instead, and the absence is flagged in § Open Questions |
-| `docs/specs/semantic-search.md` (v0.3.0) | spec | background — the canonical surface HyDE would amend; HyDE leaves request flow steps 3–6 unchanged and inserts a generation step in front of step 2 (the embedding call) |
+| `engineering/specs/semantic-search.md` (v0.3.0) | spec | background — the canonical surface HyDE would amend; HyDE leaves request flow steps 3–6 unchanged and inserts a generation step in front of step 2 (the embedding call) |
 | `src/search/semantic.rs` | code | background — current `search_semantic` body; sole entry point of the embed→kNN pipeline that HyDE intercepts |
 | `src/embedding.rs` | code | background — pattern to mirror for any future `GenerationClient` (HTTP client, retry policy, timeout, typed error class, `Embedder`-style trait, stub for tests) |
 | `notes/qmd-comparison.md` | comparison | background — qmd ships HyDE + a fine-tuned 1.7B query-expansion model; documents both the cross-pollination opportunity and the deliberate Hypomnema/qmd split (substrate-as-events vs search-quality) |
@@ -67,7 +67,7 @@ Publish a documented, agent-side HyDE recipe that uses the existing `search_sema
 - [ ] Recipe explicitly notes that the daemon is unchanged (no new request fields, no new daemon-side dep, no spec amendment) and that switching to daemon-side support is a future, conditional step.
 - [ ] An empirical-recall comparison exists (small, focused — single-vault, ~10–20 queries split between abstract/question-shaped and concrete-term), capturing: queries used, side-by-side top-K result diff, qualitative judgment on which mode produced the more relevant chunks, and a final go/no-go recommendation for Step 2.
 - [ ] The empirical note explicitly addresses whether the recall improvement justifies the added surface area of a daemon-side generation dependency. A "no" or "not yet" outcome is an acceptable, valuable result — it closes the question rather than committing to Step 2 prematurely.
-- [ ] No changes to `docs/specs/semantic-search.md`, `src/search/semantic.rs`, `src/embedding.rs`, `src/api/search.rs`, MCP server, CLI, or config schema. (Pure docs/notes deliverable. Negative-fingerprint check: `git diff --stat` for the round shows changes only under `notes/`.)
+- [ ] No changes to `engineering/specs/semantic-search.md`, `src/search/semantic.rs`, `src/embedding.rs`, `src/api/search.rs`, MCP server, CLI, or config schema. (Pure docs/notes deliverable. Negative-fingerprint check: `git diff --stat` for the round shows changes only under `notes/`.)
 - [ ] If the recipe lands inside a roadmap step rather than as a standalone backlog item, the round retro records the empirical-recall outcome so future rounds can use it.
 
 **Deferred decisions resolved in this step**:
@@ -113,10 +113,10 @@ Add an optional `query_mode` field to semantic search; when `hyde`, the daemon c
 - [ ] Stub generation backend for tests (mirror `StubEmbedder`) so semantic-search test surface stays deterministic.
 - [ ] Versioned, documented prompt template stored in code (not config) so the prompt is reviewable in PR diffs.
 - [ ] New error class `generation_unavailable` (HTTP 503 / structured MCP error) for unreachable / 5xx / empty-response generation; new `invalid_generation` (or reuse `generation_unavailable`) for empty or unusable generated text. No silent fallback.
-- [ ] Spec amendment: `docs/specs/semantic-search.md` documents `query_mode`, the request-flow diff, the new errors, and the prompt-template version field.
+- [ ] Spec amendment: `engineering/specs/semantic-search.md` documents `query_mode`, the request-flow diff, the new errors, and the prompt-template version field.
 - [ ] CLI: `hmn search semantic --mode hyde` (or `--query-mode hyde`) accepted; default `direct`.
 - [ ] MCP `search_semantic` tool input schema includes `query_mode`; tool description distinguishes the two modes.
-- [ ] Config docs (`docs/reference/configuration.md`) and CLI docs (`docs/reference/cli.md`) updated.
+- [ ] Config docs (`engineering/reference/configuration.md`) and CLI docs (`engineering/reference/cli.md`) updated.
 - [ ] Health probe: optional startup probe of the generation endpoint, mirroring `embed_health_probe` (warn-only, never fails the daemon).
 - [ ] Observability: log lines distinguish HyDE-mode requests from direct-mode requests so an operator can grep usage; optional debug field exposing the generated hypothetical document gated behind a request flag (decided at workplan-write — Q in proposal § Open Questions).
 - [ ] All stories from the future stories file pass acceptance criteria.
@@ -273,7 +273,7 @@ Rationale:
 
 5. **LDS layer impact (sketch)**:
    - Step N: `notes/` only — no LDS canonical surface touched.
-   - Step N+1 (if/when taken): `docs/specs/semantic-search.md` amendment (the `query_mode` field, the request-flow diff, the new errors, the prompt-template version field), `docs/reference/configuration.md` and `docs/reference/cli.md` updates, a new ADR ("Generation endpoint is operator-supplied; daemon prefers local"), and code changes across `src/search/semantic.rs`, `src/api/search.rs`, `src/mcp/`, `src/bin/hmn.rs`, `src/config.rs`, and a new `src/generation.rs` module.
+   - Step N+1 (if/when taken): `engineering/specs/semantic-search.md` amendment (the `query_mode` field, the request-flow diff, the new errors, the prompt-template version field), `engineering/reference/configuration.md` and `engineering/reference/cli.md` updates, a new ADR ("Generation endpoint is operator-supplied; daemon prefers local"), and code changes across `src/search/semantic.rs`, `src/api/search.rs`, `src/mcp/`, `src/bin/hmn.rs`, `src/config.rs`, and a new `src/generation.rs` module.
 
 6. **Cross-proposal note**: the recommendation deliberately echoes the round-8 intake's tone — "do the small, well-understood thing first; defer the larger surface until evidence supports it." Round 8 shipped cleanly because the input was complete and the surface was localized. HyDE Step N matches that profile; HyDE Step N+1 does not yet.
 

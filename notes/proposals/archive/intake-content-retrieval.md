@@ -21,11 +21,11 @@ Content retrieval gives consumers a direct-fetch operation: hand the daemon one 
 | `notes/proposals/content-retrieval-stories.md` | stories | primary — nine acceptance-criteria stories across four epics (core retrieval, multi-vault, transport, validation) |
 | `notes/proposals/archive/intake-search-result-payload-budget.md` | prior intake | background — explicitly deferred full-file retrieval to this proposal; clarifies the search/retrieval boundary |
 | `notes/roadmap/archive/roadmap-8.md` + `step-18-workplan.md` | shipped round | background — search-result payload budget (`include_text`, `preview_bytes`, `content_hash` in semantic results) shipped 2026-05-02; sets up the consumer flow that retrieval completes |
-| `docs/specs/content-search.md` | spec | background — same cross-vault fan-out and partial-results conventions retrieval will reuse |
-| `docs/specs/semantic-search.md` | spec | background — emits `content_hash` (round 8); retrieval consumes that identifier as the freshness anchor |
-| `docs/specs/filesystem-search.md` | spec | background — establishes `(path, content_hash)` discovery → retrieval pairing |
-| `docs/specs/vault-management.md` | spec | background — § Cross-Vault Search Semantics defines partial_results shape that retrieval mirrors |
-| `docs/specs/mcp-streamable-http.md` | spec | background — tool surface table needs `content_get` added (cross-spec follow-up, called out in proposal § Open Questions) |
+| `engineering/specs/content-search.md` | spec | background — same cross-vault fan-out and partial-results conventions retrieval will reuse |
+| `engineering/specs/semantic-search.md` | spec | background — emits `content_hash` (round 8); retrieval consumes that identifier as the freshness anchor |
+| `engineering/specs/filesystem-search.md` | spec | background — establishes `(path, content_hash)` discovery → retrieval pairing |
+| `engineering/specs/vault-management.md` | spec | background — § Cross-Vault Search Semantics defines partial_results shape that retrieval mirrors |
+| `engineering/specs/mcp-streamable-http.md` | spec | background — tool surface table needs `content_get` added (cross-spec follow-up, called out in proposal § Open Questions) |
 | ADR-0003 / 0004 / 0009 / 0012 / 0013 | decisions | background — index ownership, three peer search modes, multi-vault, MCP transports |
 
 ## Candidate Outcomes
@@ -80,8 +80,8 @@ Add a read-only content retrieval operation that fetches indexed file text by va
 - [ ] All rusqlite access wrapped in `tokio::task::spawn_blocking` per the load-bearing rule (no async-runtime SQL).
 - [ ] Negative-fingerprint clean: `rg 'fs::read|tokio::fs::read|File::open' src/api src/search` returns no matches attributable to the content-retrieval handler — the handler reads only from the index, never from the vault filesystem.
 - [ ] All nine stories pass acceptance criteria.
-- [ ] `docs/specs/content-retrieval.md` published as the canonical feature spec (promoted from `notes/proposals/content-retrieval.md`).
-- [ ] `docs/specs/mcp-streamable-http.md` tool surface table amended to list `content_get` as a read-only tool.
+- [ ] `engineering/specs/content-retrieval.md` published as the canonical feature spec (promoted from `notes/proposals/content-retrieval.md`).
+- [ ] `engineering/specs/mcp-streamable-http.md` tool surface table amended to list `content_get` as a read-only tool.
 - [ ] `cargo test` green; `cargo clippy -- -D warnings` clean.
 - [ ] Manual-testing fixture exercises single-file retrieval, multi-file batch with mixed hits/misses, default-scope multi-vault fan-out, explicit `--vault` scoping, and explicit paused-vault retrieval.
 
@@ -89,7 +89,7 @@ Add a read-only content retrieval operation that fetches indexed file text by va
 
 - Decision: Response content encoding documentation
   - Source: Proposal § Open Questions (lossy UTF-8 decode at index time)
-  - Why this step: `files.content` already stores UTF-8 with lossy substitution applied at index time. The retrieval response just returns that string. Decide whether to document the lossy-decode behavior in the canonical spec or defer to a future "index quality" surface. **Intake recommendation**: document it in `docs/specs/content-retrieval.md` § Implementation Notes — it's a meaningful caveat for consumers comparing retrieved bytes to on-disk bytes.
+  - Why this step: `files.content` already stores UTF-8 with lossy substitution applied at index time. The retrieval response just returns that string. Decide whether to document the lossy-decode behavior in the canonical spec or defer to a future "index quality" surface. **Intake recommendation**: document it in `engineering/specs/content-retrieval.md` § Implementation Notes — it's a meaningful caveat for consumers comparing retrieved bytes to on-disk bytes.
 
 - Decision: `path_not_found` vs `content_not_indexed` distinction
   - Source: Proposal § Open Questions
@@ -138,7 +138,7 @@ Rationale: The handler is structurally a smaller version of `search_content` —
 | Story 7: CLI `hmn content get` | Step N | planned | New subcommand; loopback HTTP call to daemon |
 | Story 8: MCP tool `content_get` (stdio + HTTP) | Step N | planned | Both transports register via shared backend trait; bypasses `enable_write_tools` |
 | Story 9: Reject invalid paths (`..`, leading `/`) | Step N | planned | Validation at request boundary, before any index lookup |
-| Proposal § Open Question: lossy UTF-8 decode docs | Step N | planned | Document in `docs/specs/content-retrieval.md` § Implementation Notes |
+| Proposal § Open Question: lossy UTF-8 decode docs | Step N | planned | Document in `engineering/specs/content-retrieval.md` § Implementation Notes |
 | Proposal § Open Question: `content_not_indexed` separate code | Step N | planned | Confirm reachability during workplan; mint code only if real |
 | Proposal § Open Question: symlink handling | Step N | planned | Verify indexer path-recording behavior; document |
 | Proposal § Open Question: amend `mcp-streamable-http.md` tool table | Step N | planned | Bundle as a doc-only criterion in this step |
@@ -189,13 +189,13 @@ Rationale: The handler is structurally a smaller version of `search_content` —
   - Why it matters: Round 8's intake explicitly deferred full-file retrieval to this proposal. Consumers will see two text-bearing surfaces — `search_semantic` with `include_text: "full"` and `content_get` — and we want to make sure the retrieval design doesn't accidentally fork the contract.
   - Blocks roadmap? No
   - Suggested owner: Workplan author
-  - **Intake recommendation**: **No constraint.** The two surfaces serve different purposes and stay separate by design. `include_text` is a search-result text-budget knob — it shapes what discovery returns. `content_get` IS the retrieval and always returns the indexed text in full (there is no "preview" for retrieval; if you wanted a preview, you would have used search). The shared identifier across both surfaces is `content_hash` — round 8 added it to semantic results, and content retrieval already returns it. That hash is the freshness anchor that ties search-time and retrieval-time observations to the same indexed row. Recommend the workplan call this out explicitly in `docs/specs/content-retrieval.md` § Integration Points so the design pair is documented for future readers.
+  - **Intake recommendation**: **No constraint.** The two surfaces serve different purposes and stay separate by design. `include_text` is a search-result text-budget knob — it shapes what discovery returns. `content_get` IS the retrieval and always returns the indexed text in full (there is no "preview" for retrieval; if you wanted a preview, you would have used search). The shared identifier across both surfaces is `content_hash` — round 8 added it to semantic results, and content retrieval already returns it. That hash is the freshness anchor that ties search-time and retrieval-time observations to the same indexed row. Recommend the workplan call this out explicitly in `engineering/specs/content-retrieval.md` § Integration Points so the design pair is documented for future readers.
 
 - Question: Should the response document the lossy UTF-8 decode behavior (`files.content` is decoded with substitution at index time)?
   - Why it matters: Consumers comparing retrieved bytes to fresh on-disk bytes for non-UTF-8 files will see substitutions in the retrieval response. Without a documented note this is surprising.
   - Blocks roadmap? No
   - Suggested owner: Workplan author
-  - **Intake recommendation**: Yes. Document in `docs/specs/content-retrieval.md` § Implementation Notes alongside the existing "source of truth is the index" rule. Cite the corresponding line in `docs/specs/content-search.md` to keep the wording consistent.
+  - **Intake recommendation**: Yes. Document in `engineering/specs/content-retrieval.md` § Implementation Notes alongside the existing "source of truth is the index" rule. Cite the corresponding line in `engineering/specs/content-search.md` to keep the wording consistent.
 
 - Question: Is the per-item failure mode `content_not_indexed` (row exists in `files`, but `content` is NULL/empty) actually reachable?
   - Why it matters: If reachable, it warrants its own error code so consumers can distinguish "index doesn't know about this path" from "index knows but doesn't have the content." If unreachable, adding a code is dead schema.
@@ -207,7 +207,7 @@ Rationale: The handler is structurally a smaller version of `search_content` —
   - Why it matters: Determines whether consumers can retrieve a symlinked file by its symlink path or only by its target path.
   - Blocks roadmap? No
   - Suggested owner: Workplan author (verify against the filesystem walker)
-  - **Intake recommendation**: Verify and document in `docs/specs/content-retrieval.md` § Implementation Notes. No design change either way; users deserve to know which key works.
+  - **Intake recommendation**: Verify and document in `engineering/specs/content-retrieval.md` § Implementation Notes. No design change either way; users deserve to know which key works.
 
 - Question: Should the round number host any orthogonal work, or run as a single-step round?
   - Why it matters: Round 8 was deliberately a single-step round and shipped cleanly. Round-9 could similarly be content-retrieval-only, or could pair retrieval with another small item (e.g., the FTS5 BM25 content-search proposal that's also in `notes/proposals/`).
@@ -227,7 +227,7 @@ Rationale:
 
 2. **Design fits inside the v0 envelope.** Content retrieval is read-only by construction — it queries `files.content` from the per-vault index and never touches the vault filesystem. The "no writes to vault" v0 rule is automatically satisfied; no story implies a write. The "no Hypomnema state inside the watched vault" rule is satisfied (the daemon reads from its own per-vault `index.sqlite`, which lives in the data dir, not under the watched path).
 
-3. **LDS layer impact is well-bounded.** New canonical spec at `docs/specs/content-retrieval.md` (promoted from the proposal). Tool-surface-table amendment in `docs/specs/mcp-streamable-http.md`. No new ADR needed — ADR-0004 already established the three-search-modes-as-peers shape, and content retrieval is explicitly *additive* to those peers, not a fourth peer. No changes to existing ADRs.
+3. **LDS layer impact is well-bounded.** New canonical spec at `engineering/specs/content-retrieval.md` (promoted from the proposal). Tool-surface-table amendment in `engineering/specs/mcp-streamable-http.md`. No new ADR needed — ADR-0004 already established the three-search-modes-as-peers shape, and content retrieval is explicitly *additive* to those peers, not a fourth peer. No changes to existing ADRs.
 
 4. **Risk is genuinely low.** No new dependencies. No SQL schema changes. No index changes. No async/SQLite re-architecture. The handler is structurally a smaller version of `search_content` — same fan-out pattern, same partial-results conventions, same `spawn_blocking` discipline. The trait method is additive; the HTTP route, MCP tool, and CLI subcommand follow established patterns.
 

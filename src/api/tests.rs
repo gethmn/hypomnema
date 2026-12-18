@@ -1053,7 +1053,7 @@ async fn search_filesystem_invalid_request_body_returns_400() {
 
 // ===== Cross-vault search tests =====
 //
-// Pinned to `docs/specs/vault-management.md § Cross-Vault Search Semantics`
+// Pinned to `engineering/specs/vault-management.md § Cross-Vault Search Semantics`
 // (workplan § A's eight resolutions). Fixtures use `for_tests_full` to set
 // up multiple active vaults plus optional paused/errored row stubs without
 // spinning up a live `VaultManager::open` (which would need a registry +

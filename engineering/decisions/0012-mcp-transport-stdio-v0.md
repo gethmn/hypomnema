@@ -86,4 +86,4 @@ HTTP-MCP → `hmnd` (long-lived listener); socket-MCP (deferred) → `hmnd`
 (long-lived listener). Brand identity (`serverInfo.name = "hypomnema"`,
 this ADR § Resolution 4) and the `HypomnemaBackend` trait extraction
 that underpins both `hmn`-side and `hmnd`-side MCP servers are recorded
-in ADR-0013 + [`docs/specs/mcp-streamable-http.md`](../specs/mcp-streamable-http.md).
+in ADR-0013 + [`engineering/specs/mcp-streamable-http.md`](../specs/mcp-streamable-http.md).

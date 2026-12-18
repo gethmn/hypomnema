@@ -18,7 +18,7 @@ Markdown notes.
 - **Skills (pattern guides):** [`.claude/skills/`](./.claude/skills/)
 
 Current boundaries are tracked in
-[`docs/product/vision.md`](./docs/product/vision.md). Commonly discussed
+[`engineering/product/vision.md`](./engineering/product/vision.md). Commonly discussed
 features that are **not implemented yet** include structured
 frontmatter/tag/backlink metadata, durable/replayable event history,
 semantic indexing for non-Markdown formats, MCP `vault_watch`, and the

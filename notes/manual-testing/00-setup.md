@@ -92,7 +92,7 @@ Default location: `~/.config/hypomnema/config.toml` (override with
 The runbook drives a two-vault setup; both vaults are registered at
 runtime via `hmn vault create` (see step 7 below). The config file
 itself does **not** name any vault — vaults are runtime state per
-[ADR-0010](../../docs/decisions/0010-vault-definitions-as-runtime-state.md).
+[ADR-0010](../../engineering/decisions/0010-vault-definitions-as-runtime-state.md).
 The single ergonomic knob is `default_vault_name`, used by `hmn vault
 create` (when `--name` is omitted) and by `hmn vault status` (when
 the selector is omitted).
@@ -117,7 +117,7 @@ level = "info"
 ```
 
 All other keys take defaults — see
-[`docs/reference/configuration.md`](../../docs/reference/configuration.md)
+[`engineering/reference/configuration.md`](../../engineering/reference/configuration.md)
 for the full schema. `mcp.http.enabled = true` is the shipped default;
 the explicit line above documents the round-4 transport for clarity
 and also serves as the toggle point for the disabling exercise in
@@ -131,7 +131,7 @@ and also serves as the toggle point for the disabling exercise in
 > `default_vault_name`) and logs a deprecation `WARN`. Once
 > `vaults.sqlite` is populated the warning stops. Remove the `[vault]`
 > block from the config when convenient — see
-> [`configuration.md` § Legacy `[vault]` block migration](../../docs/reference/configuration.md#legacy-vault-block-migration).
+> [`configuration.md` § Legacy `[vault]` block migration](../../engineering/reference/configuration.md#legacy-vault-block-migration).
 > The runbook below assumes you start from an empty `vaults.sqlite` and
 > register the two fixture vaults explicitly.
 
