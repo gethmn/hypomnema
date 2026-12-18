@@ -24,7 +24,8 @@ Specifications:
 [`engineering/specs/vault-management.md`](../../engineering/specs/vault-management.md);
 HTTP wire shapes:
 [`engineering/specs/vault-management.md` § Control-Plane HTTP Wire Shapes](../../engineering/specs/vault-management.md#control-plane-http-wire-shapes).
-The MCP tool surface (12 tools — 3 search + 9 vault) is documented
+The MCP tool surface (14 tools — 3 search, `content_get`,
+`debug_chunks` and 9 vault) is documented
 in [`04-mcp.md`](./04-mcp.md) and
 [`06-mcp-http.md`](./06-mcp-http.md).
 

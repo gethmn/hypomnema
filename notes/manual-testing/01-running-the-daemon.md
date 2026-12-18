@@ -170,7 +170,6 @@ stored row, no work to do.
   ```bash
   hmn --daemon-url http://127.0.0.1:7777 status
   ```
-  Or set `HYPOMNEMA_DAEMON_URL`.
 - **`hmn` exits with code 3** — config error reading client-side
   settings. Confirm the same `--config` path the daemon used.
 - **`hmn vault status` exits with code 5** — vault not found. Run

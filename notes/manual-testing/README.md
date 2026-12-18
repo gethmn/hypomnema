@@ -32,7 +32,7 @@ it adapts the setup steps below without the fixture vaults.
    filter; partial-results diagnostic for paused/errored vaults
    and unknown vault selectors).
 5. [`04-mcp.md`](./04-mcp.md) — drive `hmn mcp` (stdio transport)
-   via JSON-RPC, exercise all 12 tools (3 search + 9 vault), run
+   via JSON-RPC, exercise the search and vault tools, run
    the Claude Code agent-host integration test.
 6. [`05-vault-management.md`](./05-vault-management.md) — exercise
    the full nine-op `hmn vault {create,list,status,pause,resume,
@@ -73,8 +73,8 @@ vaults. Treat that file as canonical for this runbook.
 | MCP transport — stdio (round 1) | ✅ | `04` — `hmn mcp` + Claude Code agent-host path |
 | `hmn vault {create,list,status,terminate}` | ✅ | `05` (round 3, step 10) |
 | `hmn vault {pause,resume,reset,rename,rescan}` | ✅ | `05` (round 3, step 11) |
-| MCP tool surface — 12 tools (3 search + 9 vault) | ✅ | `04`, `06` |
-| MCP transport — HTTP (Streamable HTTP, round 4) | ✅ | `06` — same 12 tools served at `/mcp`; Origin allow-list; default-on |
+| MCP tool surface — 14 tools (3 search, `content_get`, `debug_chunks`, 9 vault) | ✅ | `04`, `06` |
+| MCP transport — HTTP (Streamable HTTP, round 4) | ✅ | `06` — same 14 tools served at `/mcp`; Origin allow-list; default-on |
 | MCP transport — Unix socket (deferred) | ❌ | not shipped; daemon-side `mcp.transport = "socket"` produces a startup WARN per `04` §6 |
 
 ## Version-skew warning

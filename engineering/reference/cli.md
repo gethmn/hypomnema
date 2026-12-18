@@ -195,6 +195,17 @@ notes/design/watchers.md  (score: 0.71)
 
 When the daemon's response carries a top-level `hint` (e.g. `"semantic index is building"` — see [`engineering/specs/semantic-search.md`](../specs/semantic-search.md) § Edge Cases — Empty index), the CLI prints it on its own line, parenthesized: `(semantic index is building)`. The hint appears after the result blocks if both are present; in the empty-index case the hint stands alone. When the embedding service is unreachable or returns an unexpected dimension at query time, the daemon returns HTTP 503 with envelope code `embedding_unavailable`; the CLI surfaces the message and exits non-zero.
 
+#### `content get`
+
+Fetch the full indexed content of one or more files by vault-relative path. The daemon reads the content from the index, not from the vault folder.
+
+**Usage**:
+```
+hmn content get PATH... [--vault NAME|ID]...
+```
+
+Omit `--vault` to look in all active vaults. Repeat `--vault` to restrict the lookup to more than one vault. Pass `--json` to receive the daemon response unchanged. See [content-retrieval.md](../specs/content-retrieval.md) for the response shape and errors.
+
 #### `debug chunks`
 
 Inspect how one indexed Markdown file is chunked for semantic search. The work runs in `hmnd`; `hmn` only routes the request and renders the response.
@@ -335,13 +346,15 @@ Serve the MCP surface over stdio. Intended for MCP-capable agent hosts (e.g. Cla
 - Process exits when stdin is closed by the parent.
 - The MCP server identifies itself as `serverInfo.name = "hypomnema"`, `serverInfo.version = <crate version>` (brand-identity override per [ADR-0012](../decisions/0012-mcp-transport-stdio-v0.md)).
 
-Step 11 advertises twelve request/response tools — the three search modes (per [ADR-0004](../decisions/0004-three-search-modes-as-peers.md)) plus the nine vault control-plane operations. The live change stream adds `vault_watch` as a read-only long-lived control-plane operation pending rmcp streaming verification (Task 16.6); if no clean MCP framing is found, `vault_watch` remains absent from the MCP tool surface and this table will be updated accordingly:
+`hmn mcp` and the `/mcp` route on `hmnd` serve the same fourteen request/response tools: the three search modes (per [ADR-0004](../decisions/0004-three-search-modes-as-peers.md)), `content_get`, `debug_chunks`, and the nine vault control-plane operations. `vault_watch` is not served, because rmcp has no server-side push streaming from a tool call (verified in Task 16.6). Use the HTTP watch endpoints or `hmn vault watch` for live change events.
 
 | Tool | Maps to | Trust posture | Spec |
 |---|---|---|---|
 | `search_filesystem` | `POST /search/filesystem` | Read | [filesystem-search.md](../specs/filesystem-search.md) |
 | `search_content` | `POST /search/content` | Read | [content-search.md](../specs/content-search.md) |
 | `search_semantic` | `POST /search/semantic` | Read | [semantic-search.md](../specs/semantic-search.md) |
+| `content_get` | `POST /content/get` | Read | [content-retrieval.md](../specs/content-retrieval.md) |
+| `debug_chunks` | `POST /debug/chunks` | Read | [semantic-search.md](../specs/semantic-search.md) |
 | `vault_list` | `GET /vaults` | Read | [vault-management.md](../specs/vault-management.md) |
 | `vault_status` | `GET /vaults/{id_or_name}` | Read | [vault-management.md](../specs/vault-management.md) |
 | `vault_create` | `POST /vaults` | Write (gated) | [vault-management.md](../specs/vault-management.md) |
@@ -351,11 +364,11 @@ Step 11 advertises twelve request/response tools — the three search modes (per
 | `vault_rename` | `POST /vaults/{id_or_name}/rename` | Write (gated) | [vault-management.md](../specs/vault-management.md) |
 | `vault_rescan` | `POST /vaults/{id_or_name}/rescan` | Write (gated) | [vault-management.md](../specs/vault-management.md) |
 | `vault_terminate` | `DELETE /vaults/{id_or_name}` | Write (gated) | [vault-management.md](../specs/vault-management.md) |
-| `vault_watch` | live event stream (deferred — pending Task 16.6 rmcp verification) | Read | [change-events.md](../specs/change-events.md) |
+| `vault_watch` | not served (deferred until MCP streaming is designed) | Read | [change-events.md](../specs/change-events.md#mcp-subscription) |
 
-Tool inputs derive their JSON schemas from the same request types the HTTP API uses; tool outputs land in MCP `structuredContent` as the same `*SearchResponse` / `VaultRow` / `VaultListResponse` / `RescanResponseJson` / `TerminateVaultResponse` shapes the HTTP API returns. HTTP error envelopes (`invalid_glob`, `invalid_regex`, `invalid_prefix`, `invalid_request`, `embedding_unavailable`, `vault_not_found`, `vault_path_conflict`, `vault_name_conflict`, `vault_path_invalid`, `vault_errored`, `internal`) flow through unchanged as MCP `structuredError`. The `daemon_unreachable` code is new at the MCP layer for the case where the daemon isn't running.
+Tool inputs derive their JSON schemas from the same request types the HTTP API uses; tool outputs land in MCP `structuredContent` as the same `*SearchResponse` / `ContentGetResponse` / `DebugChunksResponse` / `VaultRow` / `VaultListResponse` / `RescanResponseJson` / `TerminateVaultResponse` shapes the HTTP API returns. HTTP error envelopes (`invalid_glob`, `invalid_regex`, `invalid_prefix`, `invalid_request`, `embedding_unavailable`, `vault_not_found`, `vault_path_conflict`, `vault_name_conflict`, `vault_path_invalid`, `vault_errored`, `internal`) flow through unchanged as MCP `structuredError`. The `daemon_unreachable` code is new at the MCP layer for the case where the daemon isn't running.
 
-`vault_status` accepts an optional `target` field (vault name or surrogate ID); when omitted, the tool resolves to `default_vault_name` from the daemon's config — matching the CLI's `hmn vault status` ergonomics. `vault_create` mirrors `hmn vault create` (an optional `name` defaulting to `default_vault_name`, a required `path`). The five lifecycle tools (`vault_pause` / `vault_resume` / `vault_reset` / `vault_rename` / `vault_rescan`) each take a required `target` field; `vault_reset` accepts an optional `rebuild` boolean (default `false`); `vault_rename` requires `new_name`. Idempotency guarantees match the HTTP layer (pause-on-paused / resume-on-active return the existing row). `vault_watch` is deferred pending Task 16.6 rmcp streaming verification; if it ships, it will accept `target?: string` or `all?: bool` and stream live events only with no `since` argument unless durable replay is designed.
+`vault_status` accepts an optional `target` field (vault name or surrogate ID); when omitted, the tool resolves to `default_vault_name` from the daemon's config — matching the CLI's `hmn vault status` ergonomics. `vault_create` mirrors `hmn vault create` (an optional `name` defaulting to `default_vault_name`, a required `path`). The five lifecycle tools (`vault_pause` / `vault_resume` / `vault_reset` / `vault_rename` / `vault_rescan`) each take a required `target` field; `vault_reset` accepts an optional `rebuild` boolean (default `false`); `vault_rename` requires `new_name`. Idempotency guarantees match the HTTP layer (pause-on-paused / resume-on-active return the existing row). `vault_watch` is deferred until MCP streaming is designed; if it ships, it will accept `target?: string` or `all?: bool` and stream live events only with no `since` argument unless durable replay is designed.
 
 **Write-tool gating**. The seven write tools (`vault_create`, `vault_pause`, `vault_resume`, `vault_reset`, `vault_rename`, `vault_rescan`, `vault_terminate`) are advertised by default and may be disabled via `[mcp] enable_write_tools = false` in the daemon's config (see [configuration.md § `[mcp]`](./configuration.md#mcp)). When the gate is closed, `tools/call` against any of the seven returns a structured `write_tools_disabled` error envelope naming the gated tool and the config knob to flip; the read tools remain available. The gate is single-flag at the daemon level — per-tool gating is round-4+ if a use-case surfaces. See [`engineering/specs/vault-management.md` § MCP Tool Surface](../specs/vault-management.md#mcp-tool-surface).
 
@@ -390,8 +403,10 @@ Tool inputs derive their JSON schemas from the same request types the HTTP API u
 | Variable | Used by | Description | Equivalent Option |
 |----------|---------|-------------|-------------------|
 | `HYPOMNEMA_CONFIG` | both | Path to config file | `--config` |
-| `HYPOMNEMA_DATA_DIR` | `hmnd` | Override the daemon data directory | (no flag; config file only, TBD) |
-| `HYPOMNEMA_DAEMON_URL` | `hmn` | Base URL of the daemon (overrides `[http].bind`) | `--daemon-url` |
+| `HYPOMNEMA_LOG_FORMAT` | both | `json` writes one JSON object per log line. Any other value keeps the default text format. `hmn mcp` ignores it. | — |
+| `RUST_LOG` | both | A `tracing` filter directive that replaces the whole log filter, including the `[logging]` levels and `-v` | `[logging]` options, `-v` |
+
+No other environment variable is read. The daemon URL and the data directory have no environment override: use `--daemon-url` and `[storage].data_dir`.
 
 ---
 
