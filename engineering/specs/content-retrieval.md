@@ -1,7 +1,7 @@
 # Content Retrieval Specification
 
-**Version**: 1.0.0
-**Date**: 2026-05-02
+**Version**: 1.0.1
+**Date**: 2026-12-22
 **Status**: Approved
 
 ---
@@ -102,12 +102,13 @@ All validation is applied before any index lookup runs.
 
 | Rule | HTTP status | Error code |
 |---|---|---|
-| `paths` is empty | 422 | `invalid_request` |
-| `vaults` is provided but empty | 422 | `invalid_request` |
+| `paths` is empty | 400 | `invalid_request` |
+| `vaults` is provided but empty | 400 | `invalid_request` |
 | Any path starts with `/` (absolute path) | 422 | `invalid_path` |
 | Any path contains a `..` segment (including internal `notes/../escape.md`) | 422 | `invalid_path` |
 | Any path is an empty string | 422 | `invalid_path` |
-| A vault name in `vaults` does not match any known vault | 404 | `vault_not_found` |
+
+A vault name in `vaults` that matches no known vault is not a validation error. It produces a `vault_not_found` entry in `partial_results.failed` (see [Cross-Vault Fan-Out Behavior](#cross-vault-fan-out-behavior)).
 
 Paths beginning with `./` are accepted; the `./` prefix is stripped during normalization before the index lookup. Paths are not further normalized (e.g., double slashes are collapsed but the path is otherwise taken as-is).
 
@@ -123,7 +124,7 @@ When no `vaults` filter is provided, retrieval fans out across all currently act
 
 **Result ordering**: deterministic across identical requests — sorted by `(path ASC, vault_id ASC)` globally across all vaults. The order is not request-input-order.
 
-**HTTP status on per-item errors**: 200 OK even when all items in the batch are `path_not_found`. A 4xx or 5xx is returned only for request-level validation failures or total vault retrieval failures, not for per-path misses.
+**HTTP status on per-item errors**: 200 OK even when all items in the batch are `path_not_found`. A 4xx or 5xx is returned only for request-level validation failures and daemon-level failures (`registry_corrupt`, `internal`), not for per-path misses or per-vault failures.
 
 ---
 
@@ -139,13 +140,15 @@ These rules mirror the cross-vault conventions defined in [vault-management.md �
 
 ### Explicit scope (`vaults` filter names a paused or errored vault)
 
-- **Paused vault explicitly requested**: retrieval is **attempted** from the vault's `index.sqlite` (the index is preserved across pause/resume). If the index is readable, results are returned normally. An entry is added to `partial_results.skipped` with `status: "paused"` to signal the vault is not actively watching.
-- **Errored vault explicitly requested**: same as paused — attempt retrieval; if the index is readable, return results with a `partial_results.skipped` entry (`status: "errored"`).
-- **Vault index unreadable** (e.g., corrupted or inaccessible SQLite file): the vault appears in `partial_results.failed` with code `vault_retrieval_failed` and the underlying error message. No per-path items are emitted for this vault.
+- **Paused or errored vault explicitly requested**: skipped, as in the default scope. Retrieval is not attempted, and an entry is added to `partial_results.skipped` with `status: "paused"` or `status: "errored"`. This is the same rule the search tools follow ([vault-management.md § Cross-Vault Search Semantics](./vault-management.md#cross-vault-search-semantics)).
+
+### Active vault that fails
+
+When an active vault's index lookup fails (for example, a corrupted or inaccessible SQLite file), or the vault has no live runner, the vault appears in `partial_results.failed` with code `vault_search_failed` and the underlying error message. No per-path items are emitted for this vault.
 
 ### All-vaults-failed case
 
-If the default scope is used and every active vault fails to serve results (all land in `partial_results.failed`), the response is HTTP 503 with top-level code `vault_retrieval_failed` and the failure detail in `partial_results.failed`.
+When every vault in scope fails, the response is still HTTP 200. `results` is empty and every failure is listed in `partial_results.failed`. There is no top-level error code for this case.
 
 ---
 
@@ -182,9 +185,9 @@ All text returned by `content_get` comes exclusively from the `files.content` co
 | Code | Scope | HTTP status | Description |
 |---|---|---|---|
 | `path_not_found` | Per item | 200 | The requested path does not exist in the vault's index. The batch continues; other items are unaffected. |
-| `vault_not_found` | Request | 404 | A vault named in the `vaults` filter does not match any known vault (by name or surrogate ID). |
-| `vault_retrieval_failed` | Per vault or top-level | 200 (per vault) / 503 (all vaults failed) | The vault's `index.sqlite` was unreachable or returned an unexpected error. Per-vault: the vault appears in `partial_results.failed`. Top-level: all targeted vaults failed. |
-| `invalid_request` | Request | 422 | `paths` is empty, or `vaults` is provided but empty. |
+| `vault_not_found` | Per vault | 200 | A vault named in the `vaults` filter does not match any known vault (by name or surrogate ID). The vault appears in `partial_results.failed`. |
+| `vault_search_failed` | Per vault | 200 | The vault's `index.sqlite` was unreachable or returned an unexpected error, or the active vault has no live runner. The vault appears in `partial_results.failed`. |
+| `invalid_request` | Request | 400 | `paths` is empty, `vaults` is provided but empty, or the request body is not valid JSON for `ContentGetRequest`. |
 | `invalid_path` | Request | 422 | A path in `paths` is absolute, contains a `..` segment, or is an empty string. Validation fails fast on the first invalid path. |
 
 ---
@@ -197,7 +200,7 @@ All text returned by `content_get` comes exclusively from the `files.content` co
 - **Request body**: JSON object matching `ContentGetRequest`
 - **Response body**: JSON object matching `ContentGetResponse`
 - **Success status**: 200 OK (even when all items are `path_not_found`)
-- **Error statuses**: 422 for validation errors, 404 for unknown vault, 503 when all vaults failed
+- **Error statuses**: 400 for `invalid_request`, 422 for `invalid_path`, 500 for `registry_corrupt` and `internal`
 
 ### MCP
 
@@ -228,3 +231,4 @@ The CLI constructs a `ContentGetRequest` and POSTs to the daemon's `/content/get
 | Version | Date | Changes |
 |---|---|---|
 | 1.0.0 | 2026-05-02 | Initial canonical spec. Promoted from `notes/proposals/content-retrieval.md`. Resolved deferred decisions: lossy UTF-8 documented, `content_not_indexed` confirmed unreachable (invariant documented), symlink path handling verified and documented (symlink path stored verbatim). |
+| 1.0.1 | 2026-12-22 | Corrected error behavior to match the code: `invalid_request` is 400, not 422; an unknown vault in `vaults` is a per-vault `vault_not_found` entry, not a 404; per-vault failures use `vault_search_failed`, and `vault_retrieval_failed` does not exist; when all vaults fail the response is 200, not 503; a paused or errored vault named in `vaults` is skipped, not read. |

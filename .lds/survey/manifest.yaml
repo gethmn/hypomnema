@@ -1,5 +1,5 @@
 version: 1
-head: 82ef6a2
+head: a3dfc75
 dirty: true
 files:
   .claude/skills/filesystem-watching/SKILL.md:
@@ -255,8 +255,8 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/reference/cli.md:
-    sha256: 5d9b721a9c9728d5a9da4bb29c6cc0c5a12fb3a23127827e4451db0226fc5ac6
-    lines: 428
+    sha256: 18757f0c36c8cebb00ed98ee2a3f74f7fc607c82011dc88c27bee3eb3ed51b3e
+    lines: 460
     kind: lds-page
     cited_by: ['notes/manual-testing/README.md:83', 'notes/project-planning-workflow-notes.md:214', 'notes/project-planning-workflow-notes.md:441', 'notes/project-planning-workflow-notes.md:498', 'notes/project-planning-workflow-notes.md:803', 'notes/proposals/archive/semantic-search-document-results.md:443', 'notes/proposals/hyde-semantic-search.md:71', 'notes/proposals/intake-hyde-semantic-search.md:119', 'notes/proposals/intake-hyde-semantic-search.md:276', 'notes/roadmap/archive/roadmap-14.md:48', 'notes/roadmap/archive/roadmap-14.md:86', 'notes/roadmap/archive/step-01-workplan.md:362', 'notes/roadmap/archive/step-01-workplan.md:419', 'notes/roadmap/archive/step-02-workplan.md:364', 'notes/roadmap/archive/step-02-workplan.md:427', 'notes/roadmap/archive/step-03-workplan.md:381', 'notes/roadmap/archive/step-03-workplan.md:462', 'notes/roadmap/archive/step-04-workplan.md:577', 'notes/roadmap/archive/step-04-workplan.md:662', 'notes/roadmap/archive/step-05-workplan.md:1356']
     cited_more: 26
@@ -293,8 +293,8 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/specs/content-retrieval.md:
-    sha256: 1571e4de8d40afd72ee70a9a0b6a6e88ea58ad1010ecb0e5e7eb511711bd2441
-    lines: 230
+    sha256: 8f2ff3ea548071ae30a81736d5e8b85614f13e880f80c6896ffba64fbf656e80
+    lines: 234
     kind: lds-page
     cited_by: ['notes/proposals/archive/intake-content-retrieval.md:83', 'notes/proposals/archive/intake-content-retrieval.md:92', 'notes/proposals/archive/intake-content-retrieval.md:141', 'notes/proposals/archive/intake-content-retrieval.md:192', 'notes/proposals/archive/intake-content-retrieval.md:198', 'notes/proposals/archive/intake-content-retrieval.md:210', 'notes/proposals/archive/intake-content-retrieval.md:230', 'notes/proposals/archive/intake-semantic-search-document-results.md:10', 'notes/proposals/archive/intake-semantic-search-document-results.md:25', 'notes/proposals/archive/intake-semantic-search-document-results.md:114', 'notes/proposals/archive/semantic-search-document-results.md:441', 'notes/roadmap/archive/roadmap-14.md:87', 'notes/roadmap/archive/roadmap-9.md:61', 'notes/roadmap/archive/step-19-workplan.md:27', 'notes/roadmap/archive/step-19-workplan.md:36', 'notes/roadmap/archive/step-19-workplan.md:315', 'notes/roadmap/archive/step-19-workplan.md:519', 'notes/roadmap/archive/step-25-workplan.md:227']
     disposition: stay
@@ -345,8 +345,8 @@ files:
     disposition: stay
     note: already in a layer folder
   engineering/specs/vault-management.md:
-    sha256: 3eea372b59c92dea48a3a4b860fb0d42848268e7777399f2a07dcaad5e34fb1f
-    lines: 804
+    sha256: ad18878a94d50a96fe686114b77463b332d80b5126c9e738d2cfdf58a5183950
+    lines: 805
     kind: lds-page
     cited_by: ['notes/backlog.md:27', 'notes/backlog.md:29', 'notes/backlog.md:30', 'notes/manual-testing/02-watcher-and-outbox.md:218', 'notes/manual-testing/04-mcp.md:193', 'notes/manual-testing/05-vault-management.md:24', 'notes/manual-testing/05-vault-management.md:26', 'notes/manual-testing/06-mcp-http.md:307', 'notes/project-planning-workflow-notes.md:742', 'notes/project-planning-workflow-notes.md:829', 'notes/project-planning-workflow-notes.md:1022', 'notes/project-planning-workflow-notes.md:1049', 'notes/proposals/archive/intake-content-retrieval.md:27', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:24', 'notes/proposals/archive/intake-fts5-bm25-content-search.md:200', 'notes/proposals/archive/spec-generator-handoff.md:3', 'notes/proposals/async-bootstrap-indexing.md:39', 'notes/proposals/async-bootstrap-indexing.md:200', 'notes/roadmap/archive/roadmap-2.md:112', 'notes/roadmap/archive/roadmap-3.md:20']
     cited_more: 57
