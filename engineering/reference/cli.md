@@ -366,11 +366,43 @@ Serve the MCP surface over stdio. Intended for MCP-capable agent hosts (e.g. Cla
 | `vault_terminate` | `DELETE /vaults/{id_or_name}` | Write (gated) | [vault-management.md](../specs/vault-management.md) |
 | `vault_watch` | not served (deferred until MCP streaming is designed) | Read | [change-events.md](../specs/change-events.md#mcp-subscription) |
 
-Tool inputs derive their JSON schemas from the same request types the HTTP API uses; tool outputs land in MCP `structuredContent` as the same `*SearchResponse` / `ContentGetResponse` / `DebugChunksResponse` / `VaultRow` / `VaultListResponse` / `RescanResponseJson` / `TerminateVaultResponse` shapes the HTTP API returns. HTTP error envelopes (`invalid_glob`, `invalid_regex`, `invalid_prefix`, `invalid_request`, `embedding_unavailable`, `vault_not_found`, `vault_path_conflict`, `vault_name_conflict`, `vault_path_invalid`, `vault_errored`, `internal`) flow through unchanged as MCP `structuredError`. The `daemon_unreachable` code is new at the MCP layer for the case where the daemon isn't running.
+Tool inputs derive their JSON schemas from the same request types the HTTP API uses; tool outputs land in MCP `structuredContent` as the same `*SearchResponse` / `ContentGetResponse` / `DebugChunksResponse` / `VaultRow` / `VaultListResponse` / `RescanResponseJson` / `TerminateVaultResponse` shapes the HTTP API returns. HTTP error envelopes flow through unchanged: a failed tool call returns a result with `isError: true` and `{"error": {"code": …, "message": …}}` in `structuredContent`. See [MCP error codes](#mcp-error-codes) below for the full list.
 
 `vault_status` accepts an optional `target` field (vault name or surrogate ID); when omitted, the tool resolves to `default_vault_name` from the daemon's config — matching the CLI's `hmn vault status` ergonomics. `vault_create` mirrors `hmn vault create` (an optional `name` defaulting to `default_vault_name`, a required `path`). The five lifecycle tools (`vault_pause` / `vault_resume` / `vault_reset` / `vault_rename` / `vault_rescan`) each take a required `target` field; `vault_reset` accepts an optional `rebuild` boolean (default `false`); `vault_rename` requires `new_name`. Idempotency guarantees match the HTTP layer (pause-on-paused / resume-on-active return the existing row). `vault_watch` is deferred until MCP streaming is designed; if it ships, it will accept `target?: string` or `all?: bool` and stream live events only with no `since` argument unless durable replay is designed.
 
 **Write-tool gating**. The seven write tools (`vault_create`, `vault_pause`, `vault_resume`, `vault_reset`, `vault_rename`, `vault_rescan`, `vault_terminate`) are advertised by default and may be disabled via `[mcp] enable_write_tools = false` in the daemon's config (see [configuration.md § `[mcp]`](./configuration.md#mcp)). When the gate is closed, `tools/call` against any of the seven returns a structured `write_tools_disabled` error envelope naming the gated tool and the config knob to flip; the read tools remain available. The gate is single-flag at the daemon level — per-tool gating is round-4+ if a use-case surfaces. See [`engineering/specs/vault-management.md` § MCP Tool Surface](../specs/vault-management.md#mcp-tool-surface).
+
+##### MCP error codes
+
+A tool returns one of these codes in `structuredContent.error.code`. The HTTP status applies when the same request goes to the HTTP API. The last two codes exist only at the MCP layer.
+
+| Code | HTTP status | Returned by | Cause |
+|---|---|---|---|
+| `invalid_request` | 400 | any tool that takes input | The input fails validation: an empty required list, an unknown `mode` or `show_text` value, an out-of-range `limit`, an option combination that is not allowed, or a `debug_chunks` path that exists in more than one active vault and no `vault` is given. |
+| `invalid_glob` | 400 | `search_filesystem` | The `glob` does not parse. |
+| `invalid_regex` | 400 | `search_content` | `regex` is `true` and `query` is not a valid Rust regex. |
+| `invalid_prefix` | 400 | the three search tools | `prefix` is absolute or contains a `..` segment. |
+| `invalid_query` | 400 | `search_content` | Ranked mode only: `query` is empty, or FTS5 cannot parse it. |
+| `invalid_path` | 422 | `content_get`, `debug_chunks` | A path is empty, absolute, or contains a `..` segment. |
+| `path_not_found` | 404 | `debug_chunks` | No active vault in scope has the path in its index. (`content_get` reports a missing path per item instead; see below.) |
+| `embedding_unavailable` | 503 | `search_semantic` | The embedding service is unreachable, or returns a vector of the wrong dimension. |
+| `vault_not_found` | 404 | vault tools that take `target`, `debug_chunks` | No vault matches the name or ID. `debug_chunks` also returns it when the named vault is not active, or when no vault is active. |
+| `vault_path_conflict` | 409 | `vault_create` | Another vault already uses the path. |
+| `vault_name_conflict` | 409 | `vault_create`, `vault_rename` | Another vault already uses the name. |
+| `vault_path_invalid` | 422 | `vault_create`, `vault_rename` | The path is not absolute, does not exist, or contains the data directory. Also returned for a name that is not valid, and for a missing name when `default_vault_name` is empty. |
+| `vault_errored` | 503 | `vault_resume`, `vault_reset` | The vault path is still not accessible, so the vault stays `errored`. |
+| `debug_chunks_failed` | 500 | `debug_chunks` | The daemon could not read the stored chunks. |
+| `registry_corrupt` | 500 | any tool | The daemon could not read the vault registry. |
+| `internal` | 500 | any tool | Any other daemon failure. The daemon log has the detail. |
+| `daemon_unreachable` | — | any tool (stdio only) | `hmn mcp` could not connect to `hmnd`. The message names the daemon URL. |
+| `write_tools_disabled` | — | the seven write tools | `[mcp] enable_write_tools = false`. |
+
+`vault_op_conflict` (409) is in the HTTP error catalog of [vault-management.md § Error Handling](../specs/vault-management.md#error-handling), but no operation returns it today.
+
+Some failures do not fail the tool call. The call succeeds, and the response lists the failure:
+
+- **The three search tools and `content_get`** list a vault that fails in `partial_results.failed`, with code `vault_not_found` (a `vaults` entry that matches no vault) or `vault_search_failed` (an active vault whose lookup fails). Paused and errored vaults appear in `partial_results.skipped`, with no code.
+- **`content_get`** returns `path_not_found` per item, in `results[].error.code`, for a path that one vault's index does not have.
 
 **Example MCP host configuration**:
 

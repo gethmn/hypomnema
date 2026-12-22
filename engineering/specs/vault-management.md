@@ -1,7 +1,7 @@
 # Vault Management Specification
 
-**Version**: 1.3.1
-**Date**: 2026-12-18
+**Version**: 1.3.2
+**Date**: 2026-12-22
 **Status**: Approved
 
 ---
@@ -728,7 +728,7 @@ Daemon refuses to start; logs the `registry_corrupt` error. Operator restores `v
 | Vault op conflict (non-blocking) | 409 | `vault_op_conflict` | Reserved for non-blocking conflict cases (e.g., `terminate` racing with an in-flight `create` where waiting would deadlock). Step 10 should rarely emit this; step 11's `pause`-during-`rescan` is the more likely surface. |
 | Registry corrupt / read failure | 500 | `registry_corrupt` | Operator restores from backup; daemon refuses to serve until restored. |
 | Default-name collision (auto-resolution → existing vault) | 409 | `vault_name_conflict` | Operator passes `--name` or terminates the existing default vault. |
-| Search-side: `vaults` filter is empty array | 422 | `invalid_request` | Filter must be non-empty if specified; absent (`None`) is the all-active default. |
+| Search-side: `vaults` filter is empty array | 400 | `invalid_request` | Filter must be non-empty if specified; absent (`None`) is the all-active default. |
 | MCP write tool invoked when gated off | — (MCP envelope) | `write_tools_disabled` | Structured error envelope returned by the tool body. Read-only tools unaffected. |
 
 The error envelope shape `{"error": {"code": "<code>", "message": "<human text>"}}` matches the existing shape used by the search APIs.
@@ -802,3 +802,4 @@ Same operations as HTTP, registered as tools. Read-only tools always advertised;
 | 1.2.0 | 2026-04-30 | Added `watch` / `vault_watch` as a live-only event subscription and removed JSONL outbox semantics from the public v0 contract. |
 | 1.3.0 | 2026-04-30 | Task 16.6 rmcp verification: marked `vault_watch` as deferred in MCP tool surface table and overview; updated `watch` operation request description and overview sentence to note MCP deferral; confirmed HTTP/CLI watch is the v0 streaming surface. |
 | 1.3.1 | 2026-12-18 | § MCP Tool Surface: corrected the gating paragraph to match the code. Gated write tools stay in `tools/list`; only `tools/call` is refused. |
+| 1.3.2 | 2026-12-22 | § Error Handling: an empty `vaults` filter returns `invalid_request` with HTTP 400, not 422, as the code does. |
