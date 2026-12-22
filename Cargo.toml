@@ -32,7 +32,7 @@ r2d2 = "0.8"
 r2d2_sqlite = "0.24"
 regex = "1"
 reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "http2", "stream"] }
-rmcp = { version = "1.7", features = ["server", "transport-io", "transport-streamable-http-server", "macros", "schemars"] }
+rmcp = { version = "3.17", features = ["server", "transport-io", "transport-streamable-http-server", "macros", "schemars"] }
 rusqlite = { version = "0.31", features = ["bundled"] }
 sqlite-vec = "=0.1.9"
 serde = { version = "1.0.228", features = ["derive"] }
@@ -43,7 +43,7 @@ toml = "1.1.2"
 tracing = "0.1.44"
 tracing-subscriber = { version = "0.3.23", features = ["env-filter", "json"] }
 uuid = { version = "1.10", features = ["v7", "serde"] }
-walkdir = "2.5"
+walkdir = "3.0"
 
 [dev-dependencies]
 tempfile = "3.10"
