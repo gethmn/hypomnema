@@ -383,6 +383,11 @@ mod tests {
 
     const SETTLE: Duration = Duration::from_millis(500);
     const DEBOUNCE_MS: u64 = 50;
+    // Upper bound for an event the test expects. `recv` returns as soon as
+    // the event arrives, so a fast machine never waits this long; a slow CI
+    // runner gets time to finish the debounce and reindex. A lost event
+    // still fails the test. Checks that expect *no* event keep `SETTLE`.
+    const EVENT_DEADLINE: Duration = Duration::from_secs(10);
 
     fn config_for(vault_path: &Path, data_dir: &Path) -> Config {
         let mut config = Config::default_for_smoke_test(fs::canonicalize(vault_path).unwrap());
@@ -476,8 +481,9 @@ mod tests {
 
     async fn recv_file_changed(
         rx: &mut broadcast::Receiver<StreamEvent>,
+        wait: Duration,
     ) -> Option<FileChangedEvent> {
-        match tokio::time::timeout(SETTLE, rx.recv()).await {
+        match tokio::time::timeout(wait, rx.recv()).await {
             Ok(Ok(StreamEvent::FileChanged(ev))) => Some(ev),
             Ok(Ok(other)) => panic!("unexpected stream event: {other:?}"),
             Ok(Err(e)) => panic!("event receive failed: {e:?}"),
@@ -513,7 +519,7 @@ mod tests {
             .unwrap()
             .write_all(b"\nmore smoke\n")
             .unwrap();
-        let event_create_or_modify = recv_file_changed(&mut rx)
+        let event_create_or_modify = recv_file_changed(&mut rx, EVENT_DEADLINE)
             .await
             .expect("watched vault should publish a create-or-modify event");
 
@@ -527,7 +533,7 @@ mod tests {
             .unwrap()
             .write_all(b"\nmore smoke again\n")
             .unwrap();
-        let event_modify = recv_file_changed(&mut rx)
+        let event_modify = recv_file_changed(&mut rx, EVENT_DEADLINE)
             .await
             .expect("watched vault should publish a modify event");
         assert_eq!(event_modify.path, "smoke.md");
@@ -536,7 +542,7 @@ mod tests {
         // Delete.
         fs::remove_file(&file).unwrap();
         tokio::time::sleep(SETTLE).await;
-        let event_delete = recv_file_changed(&mut rx)
+        let event_delete = recv_file_changed(&mut rx, EVENT_DEADLINE)
             .await
             .expect("watched vault should publish a delete event");
         assert_eq!(event_delete.path, "smoke.md");
@@ -567,7 +573,7 @@ mod tests {
         fs::write(&kept, b"# kept\n").unwrap();
         tokio::time::sleep(SETTLE).await;
 
-        let ev = recv_file_changed(&mut rx)
+        let ev = recv_file_changed(&mut rx, SETTLE)
             .await
             .expect("kept.md should emit a watcher event");
         assert_eq!(ev.path, "kept.md");
@@ -577,7 +583,7 @@ mod tests {
         fs::write(&ignored, b"# pkg\n").unwrap();
         tokio::time::sleep(SETTLE).await;
 
-        let no_ev = recv_file_changed(&mut rx).await;
+        let no_ev = recv_file_changed(&mut rx, SETTLE).await;
         assert!(
             no_ev.is_none(),
             "node_modules/pkg.md must be silenced by .gitignore; got event: {no_ev:?}"
@@ -612,7 +618,7 @@ mod tests {
         fs::write(&important, b"# important\n").unwrap();
         tokio::time::sleep(SETTLE).await;
 
-        let ev = recv_file_changed(&mut rx).await.expect(
+        let ev = recv_file_changed(&mut rx, SETTLE).await.expect(
             "drafts/important.md must emit a watcher event (config re-include beats .gitignore)",
         );
         assert_eq!(ev.path, "drafts/important.md");
@@ -621,7 +627,7 @@ mod tests {
         fs::write(vault.join("drafts/other.md"), b"# other\n").unwrap();
         tokio::time::sleep(SETTLE).await;
 
-        let no_ev = recv_file_changed(&mut rx).await;
+        let no_ev = recv_file_changed(&mut rx, SETTLE).await;
         assert!(
             no_ev.is_none(),
             "drafts/other.md must be silenced by .gitignore; got event: {no_ev:?}"

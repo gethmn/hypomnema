@@ -44,6 +44,11 @@ use tokio::task::JoinHandle;
 
 const DEBOUNCE_MS: u64 = 50;
 const SETTLE: Duration = Duration::from_millis(4 * DEBOUNCE_MS);
+// Upper bound for an event a test expects. `recv` returns as soon as the
+// event arrives, so a fast machine never waits this long; a slow CI runner
+// gets time to finish the debounce and reindex. A lost event still fails the
+// test. Checks that expect *no* event keep the fixed `SETTLE` window.
+const EVENT_DEADLINE: Duration = Duration::from_secs(10);
 
 fn make_config(data_dir: PathBuf) -> Config {
     Config {
@@ -295,14 +300,16 @@ async fn two_vaults_index_in_isolation() {
 
     // Modify a file only in vault A.
     fs::write(vault_a.join("a.md"), b"# a-modified-bytes\n").unwrap();
+    let first_a = tokio::time::timeout(EVENT_DEADLINE, rx_a.recv())
+        .await
+        .expect("vault A's bus should publish at least one event")
+        .expect("vault A event receive failed");
+    // Give a stray event, to A or wrongly to B, the same window to arrive.
     tokio::time::sleep(SETTLE).await;
 
-    let events_a = drain_events(&mut rx_a);
+    let mut events_a = vec![first_a];
+    events_a.extend(drain_events(&mut rx_a));
     let events_b = drain_events(&mut rx_b);
-    assert!(
-        !events_a.is_empty(),
-        "vault A's bus should publish at least one event"
-    );
     assert_eq!(
         events_b.len(),
         0,
