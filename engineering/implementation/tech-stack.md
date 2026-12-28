@@ -246,7 +246,7 @@ Step 5 (filesystem + content over HTTP) was the natural early shipping gate and 
 
 ### CI
 
-Tests run under `cargo-nextest` locally and in CI. The GitHub Actions pipeline (`.github/workflows/ci.yml`) runs `fmt`, `clippy`, and `nextest` on every push to `main` and every PR, across Ubuntu and macOS. See [`engineering/specs/ci-pipeline.md`](../specs/ci-pipeline.md) for the full pipeline specification.
+Tests run under `cargo-nextest` locally and in CI. The GitHub Actions pipeline (`.github/workflows/ci.yml`) runs `fmt`, `clippy`, and `nextest` on every push to `main` and every PR. Pull requests run `nextest` on Ubuntu only; push to `main`, a weekly schedule and manual dispatch run it on Ubuntu and macOS. See [`engineering/specs/ci-pipeline.md`](../specs/ci-pipeline.md) for the full pipeline specification.
 
 ---
 

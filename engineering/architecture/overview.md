@@ -290,7 +290,7 @@ Hypomnema binds to localhost by default today. No authentication on the HTTP end
 | Deployability | Two self-contained binaries (sqlite-vec is statically linked into both) | Rust statically-linked build ([ADR-0002](../decisions/0002-rust-over-python.md)); daemon (`hmnd`) and CLI client (`hmn`) ship together ([ADR-0008](../decisions/0008-two-binary-daemon-plus-cli.md)); sqlite-vec via the [`sqlite-vec`](https://crates.io/crates/sqlite-vec) Rust crate registered at startup ([ADR-0007](../decisions/0007-sqlite-vec-over-alternatives.md) § Amendments) |
 | Agent ergonomics | An agent can compose filesystem → content → semantic searches naturally | All three as peer MCP operations ([ADR-0004](../decisions/0004-three-search-modes-as-peers.md)) |
 | Vault isolation | Cross-vault state leakage prevented; per-vault terminate is safe | Per-vault data subdirectory (`<data_dir>/vaults/<id>/`); vault-id-keyed schema; control-plane operations serialized per-vault ([ADR-0009](../decisions/0009-multi-vault-per-daemon.md), [ADR-0010](../decisions/0010-vault-definitions-as-runtime-state.md)) |
-| CI quality gate | Every push to `main` and every PR runs format, lint, and test (Ubuntu + macOS) before merge | GitHub Actions CI pipeline; see [`engineering/specs/ci-pipeline.md`](../specs/ci-pipeline.md) |
+| CI quality gate | Every PR runs format, lint, and test (Ubuntu) before merge; every push to `main` and a weekly schedule add the macOS test run | GitHub Actions CI pipeline; see [`engineering/specs/ci-pipeline.md`](../specs/ci-pipeline.md) |
 
 ---
 
