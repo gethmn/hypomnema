@@ -1,7 +1,7 @@
 # CI Pipeline Specification
 
-**Version**: 1.0.0
-**Date**: 2026-04-28
+**Version**: 1.1.0
+**Date**: 2026-12-28
 **Status**: Shipped
 
 ---
@@ -12,7 +12,7 @@
 
 ## Overview
 
-This spec defines the GitHub Actions CI pipeline for Hypomnema. Every push to `main` and every pull request targeting `main` triggers three parallel quality-gate jobs: `format` (formatting check), `lint` (clippy), and `test` (nextest on Ubuntu + macOS matrix). CI is the round-5-shipping piece; release automation is a round-6+ workstream tracked in the backlog.
+This spec defines the GitHub Actions CI pipeline for Hypomnema. Every push to `main`, every pull request targeting `main`, a weekly schedule and a manual dispatch trigger three parallel quality-gate jobs: `format` (formatting check), `lint` (clippy), and `test` (nextest). Pull requests run `test` on Ubuntu only; the other triggers run it on Ubuntu and macOS (see [macOS Off the Pull-Request Path](#macos-off-the-pull-request-path)). CI is the round-5-shipping piece; release automation is a round-6+ workstream tracked in the backlog.
 
 The design follows Hypomnema's "solo-local-cli" scope profile: Unix-focused, no external dependencies beyond GitHub infrastructure, SHA-pinned actions for supply chain security, `rust-toolchain.toml` as the single source of truth for the toolchain version.
 
@@ -32,21 +32,37 @@ The design follows Hypomnema's "solo-local-cli" scope profile: Unix-focused, no 
 - Push to `main` branch
 - Pull request targeting `main` branch
 - Manual workflow dispatch (`workflow_dispatch`)
+- Weekly schedule: Monday 15:00 UTC (`cron: "0 15 * * 1"`), on `main`
 
 **Execution Flow:**
 1. **Parallel quality-gate jobs** (fail-fast disabled):
    - `format` — `cargo fmt --all -- --check` on `ubuntu-latest`
    - `lint` — `cargo clippy --all-targets -- -D warnings` on `ubuntu-latest`
-   - `test` — `cargo nextest run --profile ci` on `ubuntu-latest` + `macos-latest` (matrix; `fail-fast: false`)
+   - `test` — `cargo nextest run --profile ci` (matrix; `fail-fast: false`)
 
 2. **Platform matrix** for test job:
-   - `ubuntu-latest` (primary)
-   - `macos-latest` (secondary)
+   - `ubuntu-latest` (primary): every trigger
+   - `macos-latest` (secondary): push to `main`, the weekly schedule and manual dispatch; not pull requests
 
 3. **Fast feedback optimization**:
    - Jobs run in parallel
    - Format/lint jobs complete quickly (~1–2 minutes)
-   - Test job runs on both platforms with Cargo build caching via `Swatinem/rust-cache`
+   - Test job runs with Cargo build caching via `Swatinem/rust-cache`
+
+### macOS Off the Pull-Request Path
+
+Pull requests do not run the macOS test job. GitHub-hosted macOS (arm64) runners can wait in the queue for a long time: from 2026-12-21, macOS jobs often waited 5 or 10 minutes, and GitHub cancelled some after 15 minutes with "The job was not acquired by Runner of type hosted even after multiple attempts". A cancelled job makes a pull request look broken when nothing is wrong.
+
+macOS still runs:
+- On each push to `main` (each merge).
+- Every Monday at 15:00 UTC, on `main`, so `main` gets a macOS check also in a week with no merges.
+- On demand. To check a branch on macOS before merge, run `gh workflow run CI --ref <branch>`.
+
+**Trade-off**: a macOS-only failure is found after the merge, not before it. The macOS-specific code is mostly the file watcher (`notify` with the `macos_kqueue` feature). For a change in that area, run the workflow on the branch before merge.
+
+**When the macOS job fails on `main`**:
+- When the job was cancelled before any step ran (no runner), re-run the failed job.
+- When a test failed, fix forward on `main` with a new pull request, and check that pull request with `gh workflow run CI --ref <branch>`.
 
 ### Secondary Workflow: Dependabot Integration
 
@@ -69,6 +85,11 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
+  # Weekly full run (Ubuntu + macOS) on main, Monday 15:00 UTC, so main
+  # gets a macOS check even in a week with no merges (for example, after a
+  # runner image or toolchain change).
+  schedule:
+    - cron: "0 15 * * 1"
 
 permissions:
   contents: read
@@ -78,9 +99,9 @@ jobs:
     name: format
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable (rust-toolchain.toml drives the actual version)
-      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2.9.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           shared-key: format
       - name: cargo fmt --check
@@ -90,9 +111,9 @@ jobs:
     name: lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable (rust-toolchain.toml drives the actual version)
-      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2.9.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           shared-key: lint
       - name: cargo clippy
@@ -103,13 +124,17 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # Pull requests run Ubuntu only. GitHub's hosted macOS runners can
+        # queue for 15 minutes and then cancel the job, so macOS runs on
+        # push to main, the weekly schedule, and manual dispatch
+        # (`gh workflow run CI --ref <branch>` checks a branch on macOS).
+        os: ${{ github.event_name == 'pull_request' && fromJSON('["ubuntu-latest"]') || fromJSON('["ubuntu-latest", "macos-latest"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable (rust-toolchain.toml drives the actual version)
-      - uses: Swatinem/rust-cache@e18b497796c12c097a38f9edb9d0641fb99eee32 # v2.9.1
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           shared-key: test-${{ matrix.os }}
       - uses: taiki-e/install-action@a987447a36adfd8769c91cf36dd91c79b8452fe0 # nextest (named alias)
@@ -117,7 +142,7 @@ jobs:
         run: cargo nextest run --profile ci
       - name: Upload JUnit XML
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: nextest-junit-${{ matrix.os }}
           path: target/nextest/ci/junit.xml
@@ -228,6 +253,8 @@ path = "junit.xml"
 
 ### Successful CI Run Output
 
+A push to `main`, the weekly schedule or a manual dispatch shows four checks. A pull request shows the first three only.
+
 ```
 ✅ format (ubuntu-latest) - 1m 23s
 ✅ lint (ubuntu-latest) - 2m 15s
@@ -281,7 +308,7 @@ Note: `release.yml` is explicitly out of scope for round 5. Release automation i
 **Problem**: Tests might pass on developer's macOS but fail on Ubuntu CI, or vice versa.
 
 **Mitigation**:
-- Test matrix includes both platforms
+- Test matrix includes both platforms on push to `main`, the weekly schedule and manual dispatch; pull requests run Ubuntu only (see [macOS Off the Pull-Request Path](#macos-off-the-pull-request-path))
 - `fail-fast: false` so both platforms complete even if one fails
 - Platform differences in temp directory handling already accounted for in test suite
 
@@ -322,7 +349,7 @@ Note: `release.yml` is explicitly out of scope for round 5. Release automation i
 
 **GitHub Actions Reliability**:
 - Network timeouts: Automatic retry for transient failures (GitHub-hosted runner behavior)
-- Runner availability: GitHub-hosted runners (high availability)
+- Runner availability: GitHub-hosted runners. Ubuntu runners start in seconds. macOS runners can queue for 15 minutes and then be cancelled with no step run; this is why macOS is off the pull-request path. Re-run a cancelled job.
 - Authentication: Default `GITHUB_TOKEN` only (no secret management required)
 
 **Rust Toolchain Reliability**:
@@ -363,7 +390,7 @@ The CI workflow runs the same commands the Justfile runs locally. The `--profile
 ### External GitHub Features
 
 **PR/Issue Integration**:
-- Status checks visible in PR interface: `format`, `lint`, `test (ubuntu-latest)`, `test (macos-latest)`
+- Status checks visible in PR interface: `format`, `lint`, `test (ubuntu-latest)`. `test (macos-latest)` appears on push, schedule and manual-dispatch runs only.
 - Test failure details linked from PR status
 - Workflow re-run capability for transient failures
 
@@ -374,7 +401,7 @@ The CI workflow runs the same commands the Justfile runs locally. The `--profile
 Recommended GitHub UI configuration for `main` branch protection. This is operator guidance — enforcing branch protection is a GitHub UI action, not a code action.
 
 **Recommended settings**:
-- **Required status checks before merging**: `format`, `lint`, `test (ubuntu-latest)`, `test (macos-latest)` (all four)
+- **Required status checks before merging**: `format`, `lint`, `test (ubuntu-latest)`. Do not require `test (macos-latest)`: it does not run on pull requests, so a required macOS check would block every merge.
 - **Require branches to be up to date before merging**: enabled
 - **Require conversation resolution before merging**: enabled
 - **Require linear history**: recommended (matches the project's commit-per-task-per-playbook discipline)
@@ -401,7 +428,7 @@ Recommended GitHub UI configuration for `main` branch protection. This is operat
 
 ### Action Selection Rationale
 
-**Pinned actions** (following Xcind security practices; SHA values verified at workplan-write 2026-04-28):
+**Pinned actions** (following Xcind security practices; SHA values verified at workplan-write 2026-04-28). Dependabot has since moved these pins; `.github/workflows/ci.yml` (copied in § Workflow Configuration) has the current SHAs:
 
 | Action | SHA | Comment | Notes |
 |--------|-----|---------|-------|
@@ -470,6 +497,7 @@ If any SHA has advanced between workplan-write and task-execution, take the new 
 
 | Version | Date | Changes |
 |---------|------|---------|
+| 1.1.0 | 2026-12-28 | Moved the macOS test job off the pull-request path: pull requests run `test` on Ubuntu only; push to `main`, a new weekly schedule (Monday 15:00 UTC) and manual dispatch run Ubuntu and macOS. New § macOS Off the Pull-Request Path. Branch-protection guidance now requires three checks, not four. § Workflow Configuration now copies the current `ci.yml`, with the Dependabot-updated action SHAs. |
 | 1.0.2 | 2026-05-03 | Round 11 / Step 22 static bundling: removed the sqlite-vec extension install step from the `test` job; sqlite-vec is now statically linked via the `sqlite-vec` Rust crate, and CI requires only the platform C toolchain (provided by `ubuntu-latest` and `macos-latest`). |
 | 1.0.1 | 2026-04-29 | Task 13.5 iteration: added a sqlite-vec extension install step to the `test` job (later removed in 1.0.2 — see above). Status updated to Shipped. |
 | 1.0.0 | 2026-04-28 | Promoted from `notes/proposals/ci-cd-pipeline.md` (was Draft 1.0.0 dated 2026-04-28). Round-5 step 13 workplan resolutions applied: Resolution A (SHA-pinned actions with verified commit hashes including `actions/upload-artifact`), Resolution B (`.config/nextest.toml` `[profile.ci]` with JUnit XML, immediate-final output, 0 retries), Resolution C (`rust-toolchain.toml` drives toolchain via `dtolnay/rust-toolchain` action — no `with:` overrides), Resolution D (Dependabot weekly + grouped minor/patch + `cargo` + `github-actions` ecosystems), Resolution E (CI-only scope; release automation / OSSF Scorecard / Windows CI framing stays in archived proposal). § Branch Protection promoted from sub-section to top-level section. Forward-references and cross-links updated to LDS-relative paths. |
